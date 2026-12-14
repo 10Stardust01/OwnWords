@@ -87,6 +87,8 @@ jobs:
           node second_pass/ownwords/v2/ui/access.test.cjs
           node second_pass/ownwords/v2/ui/build.cjs "$RUNNER_TEMP/ownwords-v2"
           node --check "$RUNNER_TEMP/ownwords-v2/bundle.js"
+      - name: Paired neural diagnostic fixtures and mock transport
+        run: node second_pass/ownwords/v2/evaluation/paired.test.cjs
       - name: Check no tracked data was changed
         if: always()
         run: git diff --exit-code

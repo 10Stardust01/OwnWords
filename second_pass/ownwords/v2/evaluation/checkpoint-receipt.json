@@ -1,0 +1,45 @@
+{
+  "status": "downloaded-and-decompressed-on-user-machine",
+  "experiment_id": "e3117050-8010-4e9a-bcff-73fda1c54700",
+  "source": "User supplied local Python inspection output; archive bytes not independently available to assistant.",
+  "compression": "Zstandard",
+  "compressed_sha256": "d0081f8f47f752b81021704f66b0b974defc9adafc237dd357b1e428dcb16ea0",
+  "archive_format": "tar",
+  "adapter": {
+    "file": "adapter_model.safetensors",
+    "bytes": 339776632,
+    "peft_type": "LORA",
+    "task_type": "CAUSAL_LM",
+    "r": 64,
+    "lora_alpha": 128,
+    "lora_dropout": 0.05000000074505806,
+    "base_model_name_or_path": "togethercomputer/Qwen3.5-4B",
+    "revision": null,
+    "target_modules": [
+      "down_proj",
+      "v_proj",
+      "up_proj",
+      "o_proj",
+      "q_proj",
+      "gate_proj",
+      "k_proj"
+    ]
+  },
+  "other_files": [
+    "README.md",
+    "adapter_config.json",
+    "chat_template.jinja",
+    "config.json",
+    "preprocessor_config.json",
+    "processor_config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "trainer_state.json"
+  ],
+  "limitations": [
+    "Archive checksum is locally computed, not compared against a provider-supplied checksum.",
+    "Tensor payload integrity, exact base revision and inference not yet verified.",
+    "No weights published or new training launched."
+  ]
+}

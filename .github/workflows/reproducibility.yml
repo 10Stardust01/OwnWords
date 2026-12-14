@@ -80,6 +80,8 @@ jobs:
         run: node second_pass/ownwords/v2/inference/neural-reader.test.cjs
       - name: Deterministic curriculum and lineage tests
         run: python -B second_pass/ownwords/v2/training/test_curriculum.py
+      - name: Reviewed Adaptive Data pilot intake (synthetic fixtures)
+        run: python -B second_pass/ownwords/v2/training/test_pilot_curriculum.py
       - name: Check no tracked data was changed
         if: always()
         run: git diff --exit-code

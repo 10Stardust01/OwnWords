@@ -1,0 +1,62 @@
+name: Independent reproducibility
+on:
+  push:
+    branches: [engineering/reproducibility]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    name: OwnWords offline verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - name: Verify the existing application and recorded experiments
+        run: python -B second_pass/ownwords/verify.py
+      - name: Confirm tracked files remain unchanged
+        if: always()
+        run: git diff --exit-code
+  handover:
+    name: Regenerate final handover study
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - name: Regenerate every branch and compare archived predictions
+        run: node handover/study/branches.cjs --verify
+      - name: Refit selector and verify replay results
+        run: python -B handover/study/replay.py
+      - name: Confirm tracked files remain unchanged
+        if: always()
+        run: git diff --exit-code
+  historical:
+    name: Historical archive integrity and replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify first-pass archive checksums
+        run: sha256sum --check SHA256SUMS.txt
+      - name: Verify second-pass archive checksums
+        if: always()
+        working-directory: second_pass
+        run: sha256sum --check MANIFEST.sha256
+      - name: Verify original second-pass results
+        if: always()
+        run: python -B second_pass/verify.py

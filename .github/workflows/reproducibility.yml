@@ -60,3 +60,22 @@ jobs:
       - name: Verify original second-pass results
         if: always()
         run: python -B second_pass/verify.py
+  v2:
+    name: V2 planner and train-only curriculum
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - name: Exact slate and value-of-information tests
+        run: node second_pass/ownwords/v2/core/planner.test.cjs
+      - name: Deterministic curriculum and lineage tests
+        run: python -B second_pass/ownwords/v2/training/test_curriculum.py
+      - name: Check no tracked data was changed
+        if: always()
+        run: git diff --exit-code

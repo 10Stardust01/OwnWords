@@ -12,7 +12,8 @@
     "maxIterations": 3,
     "bestWinRate": 0.6383,
     "targetWinRate": 0.7,
-    "downloadAvailable": false
+    "downloadAvailable": false,
+    "statusAtFirstPoll": "running"
   },
   "initialRecipe": {
     "model": "Qwen/Qwen3.5-4B",
@@ -29,6 +30,47 @@
   "limitations": [
     "Provider win rate not independent evaluation. Later iterations may change recipe.",
     "No independent paired model inference yet.",
-    "For matched-data causal comparison freeze identical actual training recipe; AutoScientist search differences would confound comparison."
-  ]
+    "For matched-data causal comparison freeze identical actual training recipe; AutoScientist search differences would confound comparison.",
+    "The exact stock base revision and checkpoint format must be confirmed from the export; API does not expose stock revision. No weights or inference artifacts yet."
+  ],
+  "finalProviderResult": {
+    "id": "e3117050-8010-4e9a-bcff-73fda1c54700",
+    "dataset_id": "cca0c313-0779-4edc-9960-9421ff89efb3",
+    "model": "Qwen/Qwen3.5-4B",
+    "status": "succeeded",
+    "created_at": "2026-12-14T19:43:22.199Z",
+    "completed_at": "2026-12-14T20:21:55.750Z",
+    "iterations_completed": 2,
+    "max_iterations": 3,
+    "target_win_rate": 0.7,
+    "best_win_rate": 0.75,
+    "score_metric": "win_rate",
+    "best_accuracy": null,
+    "training_method": "instruction",
+    "alignment_dpo_fraction": null,
+    "best_hyperparams": {
+      "lora_r": 64,
+      "n_epochs": 3,
+      "batch_size": "max",
+      "lora_alpha": 128,
+      "lora_dropout": 0.05,
+      "min_lr_ratio": 0.1,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0001,
+      "max_grad_norm": 1,
+      "train_on_inputs": false,
+      "lr_scheduler_type": "cosine",
+      "scheduler_num_cycles": 0.5,
+      "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+      "training_type": "lora"
+    },
+    "column_mapping": {
+      "prompt": "original_prompt",
+      "completion": "original_completion"
+    },
+    "warm_start": null,
+    "download_available": true,
+    "error": null
+  }
 }

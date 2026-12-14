@@ -11,3 +11,9 @@ python -B second_pass/ownwords/v2/training/test_curriculum.py
 python -B second_pass/ownwords/v2/training/curriculum.py --out /tmp/ownwords-candidate
 ```
 Do not upload the candidate until reviewed and separately approved. Next integrate reader adapters and authoritative revision state, add reviewed on-policy and Adaptive Data repairs, freeze an independent evaluation and price the actual model order. The existing platform hold remains in force.
+
+## Inference boundary and writer authority
+
+`core/bridge.cjs` validates the handover protocol and independently checks locks, separators, prefixes, bans, ticket, model artifact and timing. `core/controller.cjs` owns revisions, profile/model epochs, candidate activation and one-use explicit review. `inference/count-reader.cjs` connects the actual existing local count model to this protocol. It is base-only and must never be labeled as the adapted neural model. The completion prompt follows the curriculum's JSON field order and labeled turn format. Completion is end-of-text only in this increment; the future UI must suppress it for selections and unsupported caret positions. Gesture freshness is an input contract, not a claim of physical-device validation.
+
+Run `node second_pass/ownwords/v2/core/bridge.test.cjs` for the fixture, stale response, confirmation and local reader integration checks. No neural serving, UI wiring, external deployment or platform operation has taken place.

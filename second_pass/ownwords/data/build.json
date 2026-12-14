@@ -1,0 +1,87 @@
+{
+  "dev": {
+    "edit_histogram": {
+      "1": 965,
+      "2": 284,
+      "3": 46,
+      "4": 18
+    },
+    "groups": 269,
+    "marked": 1743,
+    "removed": {
+      "over_32_slots": 3,
+      "repeated_target_within_split": 3,
+      "review": 11,
+      "target_seen_in_prior_split": 25
+    },
+    "rows": 3940,
+    "slots": 10461,
+    "target_count": 1314,
+    "tasks": {
+      "initial": 1314,
+      "marked": 1313,
+      "prefix": 1313
+    }
+  },
+  "sha256": {
+    "canary.jsonl": "a9dce67aad569e96b96126ba3a784b927aaf5c53fbd6facddfb0dfed0cec7564",
+    "canary.keys.jsonl": "525cbdfcaa1014270b1ff49ae0c6094d56a5b457efd398e439c895a9c06da181",
+    "dev.gold.jsonl": "2f46377e02ce489e4ca33b6c964322383af6c5ffa7d0fead18381a994842b812",
+    "dev.inputs.jsonl": "1669d2403891eae8346878bd7990381757b8d94afef9d58811c4e3fabf40bcd3",
+    "excluded.jsonl": "044c9fb688d8b5fdefab88a9d80d732ee293fdcec62172622e4d83901b4be0d7",
+    "test.gold.jsonl": "1ea6bbf8b3153f94e6c8dfa90d987fd82f2914f2c266fa8aa1f17007cc91bab4",
+    "test.inputs.jsonl": "effdfecbc38746d5e948c15bf3b0a59e9711f4c387ab3f91962eb85349f670f6",
+    "train.jsonl": "e7ec858a9d9a2249c38bdca291eaedb67640393ad4d34c2e672c4918bb4d733c",
+    "train.lineage.jsonl": "6cf0ed1030e4d0b609228bad339c4e66d4e605430f2dafb69c30d56a9171e315"
+  },
+  "source_sha256": "c260b5fa367ce6bc56eec5b5e3070abdae21fb74dabf9be17920026c5c3571be",
+  "test": {
+    "edit_histogram": {
+      "1": 942,
+      "2": 267,
+      "3": 69,
+      "4": 18
+    },
+    "groups": 269,
+    "marked": 1755,
+    "removed": {
+      "invalid": 1,
+      "over_32_slots": 4,
+      "repeated_target_within_split": 5,
+      "review": 10,
+      "target_seen_in_prior_split": 40
+    },
+    "rows": 3888,
+    "slots": 10494,
+    "target_count": 1296,
+    "tasks": {
+      "initial": 1296,
+      "marked": 1296,
+      "prefix": 1296
+    }
+  },
+  "train": {
+    "edit_histogram": {
+      "1": 3066,
+      "2": 877,
+      "3": 155,
+      "4": 55
+    },
+    "groups": 843,
+    "marked": 5505,
+    "removed": {
+      "copied_history": 1,
+      "over_32_slots": 7,
+      "repeated_target_within_split": 53,
+      "review": 16
+    },
+    "rows": 12460,
+    "slots": 32896,
+    "target_count": 4154,
+    "tasks": {
+      "initial": 4154,
+      "marked": 4153,
+      "prefix": 4153
+    }
+  }
+}

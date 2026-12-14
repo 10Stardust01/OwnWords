@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-13",
+  "source": "Adaption MCP read-only listings and estimate. No launch.",
+  "estimate_request": {
+    "rows": 100,
+    "estimate": true,
+    "dataset_prompt": "Generate English analyst requests about deduplicating records and counting distinct entities in service reports. Include terse corrections and realistic ambiguous requests. Synthetic records only."
+  },
+  "list_datasets": {
+    "datasets": [],
+    "next_cursor": null
+  },
+  "list_autoscientist_runs": {
+    "runs": [],
+    "next_cursor": null
+  },
+  "list_stacks": {
+    "object": "list",
+    "data": [],
+    "first_id": null,
+    "last_id": null,
+    "has_more": false
+  },
+  "list_stack_models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "gemma-4-26b-a4b-it",
+        "title": "Gemma 4 26B A4B Instruct",
+        "modality": "multimodal",
+        "input_credits_per_million_tokens": 0.077,
+        "output_credits_per_million_tokens": 0.26
+      },
+      {
+        "id": "gemma-4-31b-it",
+        "title": "Gemma 4 31B Instruct",
+        "modality": "multimodal",
+        "input_credits_per_million_tokens": 0.09,
+        "output_credits_per_million_tokens": 0.34
+      },
+      {
+        "id": "glm-5.2",
+        "title": "GLM 5.2",
+        "modality": "text",
+        "input_credits_per_million_tokens": 1.4,
+        "output_credits_per_million_tokens": 4.4
+      },
+      {
+        "id": "glm-5.3-flash",
+        "title": "GLM 5.3 Flash",
+        "modality": "text",
+        "input_credits_per_million_tokens": 0.15,
+        "output_credits_per_million_tokens": 0.5
+      },
+      {
+        "id": "qwen3.5-397b",
+        "title": "Qwen 3.5 397B",
+        "modality": "multimodal",
+        "input_credits_per_million_tokens": 0.55,
+        "output_credits_per_million_tokens": 3.5
+      },
+      {
+        "id": "qwen3.8-27b",
+        "title": "Qwen 3.8 27B",
+        "modality": "multimodal",
+        "input_credits_per_million_tokens": 0.039,
+        "output_credits_per_million_tokens": 1.25
+      },
+      {
+        "id": "nemotron-SEA-LION-v4.8-120b-a12b",
+        "title": "Nemotron-SEA-LION-v4.8-120B-A12B",
+        "modality": "text",
+        "input_credits_per_million_tokens": 0.08,
+        "output_credits_per_million_tokens": 0.45
+      },
+      {
+        "id": "qwen-SEA-LION-v5-397b-a17b-plus",
+        "title": "Qwen-SEA-LION-v5-397B-A17B-Plus",
+        "modality": "multimodal",
+        "input_credits_per_million_tokens": 0.55,
+        "output_credits_per_million_tokens": 3.5
+      },
+      {
+        "id": "deepseek-v4-flash",
+        "title": "DeepSeek V4 Flash",
+        "modality": "text",
+        "input_credits_per_million_tokens": 0.045,
+        "output_credits_per_million_tokens": 0.14
+      },
+      {
+        "id": "deepseek-v4.1-flash-1017",
+        "title": "deepseek-v4.1-flash-1017",
+        "modality": null,
+        "input_credits_per_million_tokens": 0.15,
+        "output_credits_per_million_tokens": 0.6
+      }
+    ]
+  },
+  "list_training_models": {
+    "models": [
+      {
+        "id": "google/gemma-3-4b-pt",
+        "display_name": "Gemma 3 4B PT",
+        "model_size": "4B",
+        "context_length": 131072,
+        "methods": [
+          "sft"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": false
+      },
+      {
+        "id": "google/gemma-4-31B-it",
+        "display_name": "Gemma 4 (31B Instruct)",
+        "model_size": "31B",
+        "context_length": 262144,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true
+      },
+      {
+        "id": "google/gemma-4-31B-it-VLM",
+        "display_name": "Gemma 4 (31B) VLM",
+        "model_size": "31B",
+        "context_length": 262144,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": false
+      },
+      {
+        "id": "openai/gpt-oss-120b",
+        "display_name": "gpt-oss (120B)",
+        "model_size": "120B",
+        "context_length": 131072,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true
+      },
+      {
+        "id": "openai/gpt-oss-20b",
+        "display_name": "gpt-oss (20B)",
+        "model_size": "20B",
+        "context_length": 131072,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true
+      },
+      {
+        "id": "meta-llama/Llama-3.3-70B-Instruct-Reference",
+        "display_name": "Llama 3.3 (70B Instruct)",
+        "model_size": "70B",
+        "context_length": 131072,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": false
+      },
+      {
+        "id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+        "display_name": "Llama 4 Scout (17B-16E Instruct)",
+        "model_size": "109B",
+        "context_length": 10485760,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": false
+      },
+      {
+        "id": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "display_name": "Mixtral 8x7B Instruct (v0.1)",
+        "model_size": "46.7B",
+        "context_length": 32768,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": false
+      },
+      {
+        "id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+        "display_name": "NVIDIA Nemotron 3 Nano Omni 30B A3B Reasoning BF16",
+        "model_size": "30B",
+        "context_length": 131072,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true
+      },
+      {
+        "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+        "display_name": "NVIDIA Nemotron 3 Super 120B A12B BF16",
+        "model_size": "120B",
+        "context_length": 262144,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": false
+      },
+      {
+        "id": "Qwen/Qwen3-4B-Base",
+        "display_name": "Qwen3 4B Base",
+        "model_size": "4B",
+        "context_length": 32768,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true
+      },
+      {
+        "id": "Qwen/Qwen3.5-122B-A10B",
+        "display_name": "Qwen3.5 122B A10B",
+        "model_size": "122B",
+        "context_length": 262144,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true
+      },
+      {
+        "id": "Qwen/Qwen3.5-2B",
+        "display_name": "Qwen3.5 2B",
+        "model_size": "2B",
+        "context_length": 262144,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true
+      },
+      {
+        "id": "Qwen/Qwen3.5-4B",
+        "display_name": "Qwen3.5 4B",
+        "model_size": "4B",
+        "context_length": 262144,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true
+      },
+      {
+        "id": "Qwen/Qwen3.5-9B",
+        "display_name": "Qwen 3.5 (9B)",
+        "model_size": "9B",
+        "context_length": 262144,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": false
+      },
+      {
+        "id": "Qwen/Qwen3.6-27B",
+        "display_name": "Qwen3.6 27B",
+        "model_size": "27B",
+        "context_length": 262144,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true
+      },
+      {
+        "id": "Qwen/Qwen3.6-35B-A3B",
+        "display_name": "Qwen3.6 35B A3B",
+        "model_size": "35B",
+        "context_length": 262144,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true
+      }
+    ]
+  },
+  "generate_dataset": {
+    "estimate": true,
+    "rows": 100,
+    "name": "Invented dataset",
+    "training_type": "instruction_dataset",
+    "domains": [
+      "data_analysis_visualization"
+    ],
+    "subdomains": [
+      "data_analysis_visualization.data_cleaning",
+      "data_analysis_visualization.exploratory_analysis",
+      "data_analysis_visualization.business_intelligence"
+    ],
+    "id": null,
+    "status": null,
+    "created_at": null,
+    "dataset_description": null,
+    "constraints": null,
+    "constraints_status": null,
+    "estimated_credits": 10,
+    "available_credits": 1250,
+    "next_action": null
+  }
+}

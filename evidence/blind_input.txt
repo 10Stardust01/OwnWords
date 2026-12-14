@@ -1,0 +1,42 @@
+Read the reporting request. Extract four separate choices. Use unknown for every missing or undecided choice. Retired rules no longer apply. Current defaults apply unless the request overrides them.
+unit: updates for each change, tickets for distinct cases, people for distinct requesters.
+status: solved if restricted to resolved entries, any if open entries explicitly count too.
+author: human if only manual changes qualify, any if automation is allowed too.
+history: latest if only the final update of each case is considered before filters, full if all revisions are considered.
+Example: Count cases with any resolved update ever, no matter who wrote it.
+unit=tickets status=solved author=any history=full
+Example: Count each filer once. Discard automatic changes.
+unit=people status=unknown author=human history=unknown
+Read each item independently. Return one line per item with index and unit=... status=... author=... history=... No commentary.
+5 Use the current end state for each case before selection. The number of entries written by humans is what I want.
+10 Old spec said count edits by staff. Now start at the last touch of each ticket and give me the number of different tickets marked resolved.
+19 Defaults are one per case, human only, solved only, full log. Remove the state and writer restrictions. Leave counting unit undecided.
+29 For each case, first remove all but its newest record. Then select those showing resolved. Don't choose a counting unit yet.
+18 Defaults are one per case, human only, solved only, full log. Remove the state restriction. Leave writer scope and counting unit undecided.
+11 Old spec said count edits by staff. Now start at the last touch of each ticket and give me the number of different tickets marked resolved by staff at that touch.
+2 Across cases, count the people who raised them once apiece. Resolved records only. Automation is fine too.
+14 Use one tally per update. A human write counts regardless of whether the issue was open or solved. Go through the entire log.
+13 A bot could have done the last edit. Take only the last edit on each case, then discard bot changes. Count each customer only once.
+25 Default is to count tickets that have ever shown solved, whoever wrote the entry. Someone suggested final status only. We voted that change through.
+1 One count per case, please. Check every change on each. Count it if any one change left the case solved and someone on staff wrote it.
+22 Start with each case's last record. How many of these entries show solved? Don't care who or what put them there.
+31 The template counts customers based on all their human edits over the whole timeline in any status. Change to cases. Keep the author and status settings, clear the time choice as undecided.
+8 Defaults are per requester, solved only, all writers, entire history. Switch to each case's final snapshot first and include open ones.
+9 Defaults are per requester, solved only, all writers, entire history. Switch to each case's final snapshot first.
+27 Give me people opening cases, counting a repeat filer just once, provided the change came from an agent and not a workflow.
+21 I want the number of cases filed. Every line in the audit log is eligible without restrictions on writer or resolution.
+7 From the complete trail, keep resolved entries unless generated automatically. We still haven't picked the unit.
+12 A bot could have done the last edit. Ignore bot changes themselves but look all the way back. Count each customer only once.
+3 Across cases, count tickets once apiece. Resolved records only. Automation is fine too.
+15 Use one tally per issue. A human write counts regardless of whether the issue was open or solved. Go through the entire log.
+24 Default is to count tickets that have ever shown solved, whoever wrote the entry. Someone suggested final status only. We voted that change down.
+0 One count per case, please. Check the final change on each first. Count it only if it left the case solved and someone on staff wrote it.
+4 Use the current end state for each case before selection. The number of entries written by humans is what I want, whatever state they left it in.
+20 I want headcount of those who filed cases. Every line in the audit log is eligible without restrictions on writer or resolution.
+26 Give me people opening cases, counting a repeat filer just once, no matter whether the change came from an agent or a workflow.
+28 For each case, first remove all but its newest record. Then select those showing resolved that a person logged. Don't choose a counting unit yet.
+17 Our old rule was tickets that ended solved, manual changes only. Scrap it completely. We haven't decided what we want to measure now.
+23 Start with each case's last record. How many of these entries show solved? We haven't agreed which authors qualify.
+6 From the complete trail, keep resolved entries even if generated automatically. We still haven't picked the unit.
+16 Our old rule was tickets that ended solved, manual changes only. Scrap it completely. What we want to measure now is the number of edits.
+30 The template counts customers based on all their human edits over the whole timeline in any status. Change to cases. Keep the author setting only, clear the other filters and time choice as undecided.

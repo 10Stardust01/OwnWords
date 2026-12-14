@@ -1,0 +1,32 @@
+{
+  "1": {
+    "power": 0.5,
+    "cutoff": 1,
+    "actions": 11698,
+    "seen": 1445
+  },
+  "0.05": {
+    "power": 1,
+    "cutoff": 0.015,
+    "actions": 8161,
+    "seen": 22474
+  },
+  "0.1": {
+    "power": 0,
+    "cutoff": 0.1,
+    "actions": 8853,
+    "seen": 12028
+  },
+  "0.25": {
+    "power": 0,
+    "cutoff": 0.3,
+    "actions": 10016,
+    "seen": 4802
+  },
+  "0.5": {
+    "power": 0.5,
+    "cutoff": 0.7,
+    "actions": 10813,
+    "seen": 2765
+  }
+}

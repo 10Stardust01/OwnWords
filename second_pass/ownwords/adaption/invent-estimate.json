@@ -1,0 +1,6 @@
+{
+  "estimate": true,
+  "rows": 100,
+  "dataset_prompt": "Create synthetic English everyday dialogue pairs for an assistive keyboard. Use fictional conversations and no personal data. Include uncommon idioms, informal tone, changed plans, explicit negations, and near misses. Each prompt contains prior turns and word initials. Completion is the intended complete reply, one word per initial.",
+  "training_type": "instruction_dataset"
+}

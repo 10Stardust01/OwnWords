@@ -1,0 +1,98 @@
+{
+  "node": "v24.19.0",
+  "totalMs": 31101.6528,
+  "peakRSSKiB": 291504,
+  "files": {
+    "keys.cjs": "e46d717ff0f9cef89d5e6d0f8a9903c24cbb9cca836f7e63578ee08986387dfb",
+    "keyboard.js": "72df1428fa978fbc25b4be82daa8724f9708927e576f43d05914441ed62278d7",
+    "calibration.js": "ca01986106f5f37b369fe0299dd90e7e31abcb1252c8e562d9d81db834702895",
+    "fit.cjs": "156cdb5943cb1db635eaf2fe3ad3710ca514efc3df8e83bbbec1f5db4530cd34",
+    "baseline.cjs": "e18f9ad1297f4deda70eebbc7b0409f8f9184034b3d8a09e90f21df9d7e9b8db",
+    "../model/weights.js": "177453b7606974555b43c5d247324d18de9356b0b4540fdea97027008c8fffee",
+    "prepare.py": "265829569c52cf90be25f9d9b89f3325a1f2381926b084c5a821b2f99a24307f"
+  },
+  "noContext": {
+    "calls": 23802,
+    "totalMs": 1759.7900000000782,
+    "medianMs": 0.032199999997828854,
+    "p95Ms": 0.29360000000087894
+  },
+  "contextOnly": {
+    "calls": 23219,
+    "totalMs": 2118.53309999989,
+    "medianMs": 0.0464999999999236,
+    "p95Ms": 0.3370999999988271
+  },
+  "calibrated": {
+    "calls": 23196,
+    "totalMs": 2294.3288999999345,
+    "medianMs": 0.05349999999998545,
+    "p95Ms": 0.35540000000037253
+  },
+  "reviewed": {
+    "calls": 22928,
+    "totalMs": 4313.217000000004,
+    "medianMs": 0.11820000000079744,
+    "p95Ms": 0.49130000000150176
+  },
+  "cachedGain": {
+    "calls": 23118,
+    "totalMs": 1180.5626999997642,
+    "medianMs": 0.012199999999211286,
+    "p95Ms": 0.2632999999987078
+  },
+  "cachedOne": {
+    "calls": 26042,
+    "totalMs": 851.3351999999525,
+    "medianMs": 0.0076999999982945155,
+    "p95Ms": 0.16979999999966822
+  },
+  "cachedTwo": {
+    "calls": 24123,
+    "totalMs": 818.6731000000167,
+    "medianMs": 0.007799999999406282,
+    "p95Ms": 0.18059999999968568
+  },
+  "calibratedOne": {
+    "calls": 26210,
+    "totalMs": 2538.567299999934,
+    "medianMs": 0.052100000000791624,
+    "p95Ms": 0.3690999999998894
+  },
+  "calibratedTwo": {
+    "calls": 24283,
+    "totalMs": 2325.8778999999304,
+    "medianMs": 0.0522000000000844,
+    "p95Ms": 0.34170000000085565
+  },
+  "calibratedGain": {
+    "calls": 23196,
+    "totalMs": 2253.600600000054,
+    "medianMs": 0.052999999999883585,
+    "p95Ms": 0.34460000000035507
+  },
+  "light": {
+    "calls": 23198,
+    "totalMs": 2490.144500000176,
+    "medianMs": 0.057200000001103035,
+    "p95Ms": 0.38810000000012224
+  },
+  "focused": {
+    "calls": 24269,
+    "totalMs": 2561.627600000064,
+    "medianMs": 0.056300000000192085,
+    "p95Ms": 0.377199999998993
+  },
+  "sparse": {
+    "calls": 25960,
+    "totalMs": 2615.9820999997346,
+    "medianMs": 0.053800000000137516,
+    "p95Ms": 0.37260000000060245
+  },
+  "minimal": {
+    "calls": 27631,
+    "totalMs": 2689.229499999869,
+    "medianMs": 0.052399999996850966,
+    "p95Ms": 0.3643000000010943
+  }
+}

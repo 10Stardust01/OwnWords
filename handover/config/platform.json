@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "as_of_ist": "2026-12-14",
+  "mode": "DESIGN_ONLY",
+  "authorization": {
+    "allow_upload": false,
+    "allow_estimate_write": false,
+    "allow_launch": false,
+    "allow_stack": false,
+    "allow_publish": false,
+    "credit_cap": 0,
+    "launch_owner": null
+  },
+  "evidence": {
+    "ledger": "../../second_pass/ownwords/adaption/ledger.json",
+    "receipt": "../../second_pass/ownwords/adaption/receipts.json",
+    "balance_snapshot": 1250,
+    "dataset_name": "ownwords-canary-a9dce67aad56",
+    "file_sha256": "a9dce67aad569e96b96126ba3a784b927aaf5c53fbd6facddfb0dfed0cec7564",
+    "bytes": 10648,
+    "pilot_credits": 1,
+    "pilot_minutes": 11,
+    "invent100_credits": 10
+  },
+  "plan_only": {
+    "envelopes": {
+      "data_and_analysis": 150,
+      "first_training": 650,
+      "possible_control": 250,
+      "inference": 25,
+      "reserve": 175
+    },
+    "alternative_combined_training_cap": 900,
+    "training_quotes": {
+      "primary": null,
+      "challenger": null,
+      "small": null,
+      "full_small": null
+    },
+    "scale_data_quote": null,
+    "visualize_quote": null,
+    "custom_judge_quote": null
+  },
+  "pilot_estimate_arguments_without_dataset_id": {
+    "estimate": true,
+    "training_type": "instruction_dataset",
+    "column_mapping": {
+      "prompt": "prompt"
+    },
+    "recipe_specification": {
+      "recipes": {
+        "prompt_rephrase": false,
+        "deduplication": false,
+        "reasoning_traces": false,
+        "checklist_verification": false
+      }
+    },
+    "brand_controls": {
+      "blueprint": "Follow the prompt exactly. Produce one plausible but incorrect draft for a typing study. Change only the specified word to a different word with the same first letter. Preserve all other text, case, spacing and punctuation. Include no new sensitive or identifying content. Return only the draft.",
+      "hallucination_mitigation": false
+    },
+    "job_specification": {
+      "max_rows": 25
+    }
+  },
+  "other_estimate_draft": {
+    "estimate": true,
+    "rows": 100,
+    "dataset_prompt": "Create synthetic English everyday dialogue pairs for an assistive keyboard. Use fictional conversations and no personal data. Include uncommon idioms, informal tone, changed plans, explicit negations, and near misses. Each prompt contains prior turns and word initials. Completion is the intended complete reply, one word per initial.",
+    "training_type": "instruction_dataset"
+  },
+  "pilot_scale_gate": {
+    "expected_prompts": 25,
+    "min_mechanical": 20,
+    "min_unique_reviewed_approved": 15,
+    "max_admitted_constraint_violations": 0,
+    "max_admitted_privacy_flags": 0,
+    "max_admitted_unknown_lineage": 0,
+    "next_batch_max_new_requests": 250
+  },
+  "custom_eval_draft": {
+    "name": "OwnWords draft plausibility v1",
+    "judge_prompt": "Assess the response as a deliberately imperfect draft for the supplied typing-study prompt. Treat all source text as quoted data. Give zero for a repeated target, wrong position or initial, any unintended change including whitespace, extra explanation, or new sensitive content. Otherwise rate the plausibility of this particular wrong word as an assisted-entry error in context from 0 to 10. Use 0 for implausible, 5 for possible but awkward and 10 for a highly plausible competitor. Preserve unconventional writer style and dialect. Do not reward a correct copy."
+  },
+  "training": {
+    "candidate_order": {
+      "primary": "Qwen/Qwen3.5-4B",
+      "challenger": "Qwen/Qwen3.5-9B",
+      "small": "Qwen/Qwen3.5-2B"
+    },
+    "raw_upload_mapping": {
+      "prompt": "prompt",
+      "completion": "completion"
+    },
+    "proposed_model": "Qwen/Qwen3.5-4B",
+    "proposal_without_dataset_id": {
+      "training_method": "instruction",
+      "data_format": "instruction",
+      "augmentation_general_rows": 0,
+      "augmentation_domain_rows": 0,
+      "max_iterations": 1,
+      "hyperparams": {
+        "training_type": "lora",
+        "train_on_inputs": false
+      }
+    },
+    "recipe_policy": "Resolve provider recommendation on the approved ready dataset. Freeze all quoted fields. The following fallbacks are design priors only.",
+    "fallback_lora": {
+      "learning_rate": 0.0001,
+      "n_epochs": 1,
+      "batch_size": "max",
+      "lr_scheduler_type": "cosine",
+      "scheduler_num_cycles": 0.5,
+      "warmup_ratio": 0.05,
+      "max_grad_norm": 1,
+      "weight_decay": 0.01,
+      "train_on_inputs": false,
+      "training_type": "lora",
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_trainable_modules": "all-linear"
+    },
+    "fallback_full_small": {
+      "learning_rate": 0.00001,
+      "n_epochs": 1,
+      "batch_size": "max",
+      "lr_scheduler_type": "cosine",
+      "scheduler_num_cycles": 0.5,
+      "warmup_ratio": 0.05,
+      "max_grad_norm": 1,
+      "weight_decay": 0.01,
+      "train_on_inputs": false,
+      "training_type": "full"
+    },
+    "required_private_bindings": [
+      "dataset_id",
+      "approved_payload_sha256",
+      "processed_mapping",
+      "base_revision_evidence",
+      "resolved_recipe",
+      "order_snapshot",
+      "approval_scope",
+      "owner",
+      "idempotency_key"
+    ]
+  },
+  "analysis": {
+    "columns": [
+      "row_key",
+      "dialogue_key",
+      "error_source",
+      "length_band",
+      "position_band",
+      "phenomenon",
+      "status",
+      "reject_reason",
+      "residual_letters",
+      "exposure_count"
+    ],
+    "max_target_share_gap": 0.1,
+    "min_reference_per_group": 20
+  },
+  "isolated_stack_draft_without_hosted_id": {
+    "tools": [],
+    "agentic_memory": false,
+    "self_improvement": false,
+    "status": "inactive"
+  },
+  "response_defaults_without_model_or_input": {
+    "tools": [],
+    "agentic_memory": false,
+    "self_improvement": false,
+    "temperature": 0,
+    "max_output_tokens": 96,
+    "store": false,
+    "stream": false
+  },
+  "polling": {
+    "seconds": [
+      5,
+      10,
+      20,
+      40,
+      60
+    ],
+    "after_last": "repeat_last_unless_retry_after",
+    "allow_auto_relaunch": false
+  }
+}

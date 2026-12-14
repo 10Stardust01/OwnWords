@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; img-src 'self' data:; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>OwnWords · Write on your terms</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model/weights.js"></script><script defer src="model/engine.js"></script>
+<script defer src="eval/calibration.js"></script><script defer src="eval/keyboard.js"></script>
+<script defer src="timing/values.js"></script><script defer src="timing.js"></script>
+<script defer src="clarify/clarify.js"></script>
+<script defer src="policy.js"></script><script defer src="app.js"></script>
+</head><body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M6 4Q6 3 8 3H16Q18 3 18 5V21L12 17 6 21Z"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m5 0h9M3 18h4m5 0h9M3 12h10m5 0h3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="15.5" cy="12" r="2.3"/><circle cx="9.5" cy="18" r="2.3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M9 5H21V19H9L2 12Z M12 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="context" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 3v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Zm3 5h8m-8 4h5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1 0 10H9M9 5l-5 5 5 5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M10 3q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9ZM19 2v5m-2.5-2.5h5"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2M10 9h.2M14 9h.2M18 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M8 15h8"/></symbol>
+</defs></svg>
+<a class="skip" href="#write">Skip to writing</a>
+<header><div class="frame head">
+<div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true" width="40" height="40"><path fill="#4e42cc" d="M2 20C2 8 10 2 22 2s18 8 18 18c0 11-8 18-19 18-3 0-5-1-7-1L5 40l1-10Q2 26 2 20"/><path fill="none" stroke="#fff" d="M11 18v4m6-10v16m7-13v10m6-8v5" stroke-linecap="round" stroke-width="3"/><circle cx="35" cy="6" r="5" fill="#d8f582" stroke="white" stroke-width="2"/></svg>OwnWords</div>
+<div class="actions"><button id="phrases" class="ghost"><svg><use href="#book"/></svg>My phrases</button><button id="settings" class="ghost"><svg><use href="#tune"/></svg>Access</button><button id="help" class="circle" aria-label="How to use OwnWords">?</button></div>
+</div></header>
+<main class="frame" id="write">
+<div class="row heading"><div class="tabs" role="group" aria-label="Input mode"><button id="short" aria-pressed="true"><svg><use href="#star"/></svg>Initials</button><button id="long" aria-pressed="false"><svg><use href="#keys"/></svg>Full text</button></div>
+<div class="actions"><button id="repairDemo" class="soft">Try a repair</button><button id="example" class="link">Examples</button><button id="reset" class="link">Clear</button><button id="undoBtn" class="circle" aria-label="Undo last edit"><svg><use href="#undo"/></svg></button></div></div>
+<section class="paper" aria-label="Message editor">
+<button class="context" id="contextBtn"><svg><use href="#context"/></svg><span id="topic">Add context</span><span class="tag">Edit</span></button>
+<div id="entry">
+<div class="row"><label class="overline" for="input" id="cueLabel">One letter per word</label><span id="trial" class="trial">Example</span></div>
+<textarea id="input" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter initials"></textarea>
+</div>
+<div id="repair" hidden><div class="row"><span class="overline">Mark words to replace</span><button class="link" id="literal">Edit full text</button></div>
+<div id="chips" class="chips" aria-label="Words in draft"></div>
+<div id="repairTools" hidden><label for="hint" id="markLabel"></label><input id="hint" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Add letters" aria-label="Prefix for the current replacement"><button id="fill" class="soft">Use literally</button><button id="clarify" class="link" hidden></button><button id="cycle" class="link" hidden>Next marked word</button></div>
+</div>
+<div class="row status"><span id="guidance" role="status"></span><div class="actions"><button id="repairText" class="soft" hidden>Repair words</button><button id="review" class="primary">Review <svg><use href="#arrow"/></svg></button></div></div>
+</section>
+<div class="row subhead"><h2 id="sTitle">Possible messages</h2><button id="compare" class="link">Compare modes <svg><use href="#arrow"/></svg></button></div>
+<div id="suggestions" aria-labelledby="sTitle"></div>
+<section class="keyboard" aria-label="On-screen keyboard"><div id="keyboard"></div></section>
+<footer class="row"><span><i></i>On device <span id="assistLabel"></span></span><button id="statsBtn" class="link">Session <span id="count"></span></button><button id="scanToggle" class="link" aria-pressed="false">Switch scan</button></footer>
+<noscript>Enable JavaScript to use this offline keyboard.</noscript>
+</main>
+<dialog id="dialog" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button class="circle" id="close" aria-label="Close">&times;</button></div><div id="content"></div><div id="dialogSay" role="status" aria-live="polite" class="sr"></div></dialog>
+<div id="announce" role="status" aria-live="polite" class="sr"></div>
+</body></html>

@@ -1,0 +1,120 @@
+{
+  "version": "ow2-draft-1",
+  "stage": "proposed_not_run",
+  "scope": "literal English text, normative simulator",
+  "seed": 418123,
+  "freeze": {
+    "source_hash": null,
+    "split_hash": null,
+    "base_revision": null,
+    "export_hash": null,
+    "template_hash": null,
+    "system_hash": null,
+    "test_access": false
+  },
+  "runtime": {
+    "api": "/v1/propose",
+    "maxSlots": 32,
+    "maxContextTurns": 8,
+    "historyChars": 1024,
+    "memoryMax": 100,
+    "memoryRetrieve": 4,
+    "beam": 12,
+    "visible": 3,
+    "maxQuestions": 1,
+    "debounceMs": 120,
+    "completeDeadlineMs": 350,
+    "repairDeadlineMs": 1500,
+    "busyLimit": 1,
+    "maxNewTokens": 96,
+    "maxContextTokens": 2048,
+    "thinking": false,
+    "tools": [],
+    "hosted": false,
+    "precision": "same prespecified format per paired comparison",
+    "decode": "deterministic beam, length penalty 1, 3 returned, width 3",
+    "candidateCapPerResponse": 3
+  },
+  "curriculum": {
+    "sourceGroups": 843,
+    "folds": 5,
+    "upperRows": {
+      "initial": 4096,
+      "repairMarked": 4096,
+      "repairHint": 4096,
+      "complete": 4096,
+      "compare": 2048
+    },
+    "comparePairsMin": 512,
+    "compareWinMargin": 2,
+    "compareTieGap": 0.5,
+    "conditionedMaxWeight": 2,
+    "reviewPilot": [
+      25,
+      20,
+      15
+    ],
+    "nextMaxRows": 250
+  },
+  "planner": {
+    "prices": [
+      0,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1
+    ],
+    "defaultFullTextPrice": 0,
+    "entropyMinBits": 1,
+    "entropyMarginBits": 0.25,
+    "entropySwitchCostlyMarginBits": 4,
+    "historyHalfLifeConfirmed": 20,
+    "personalPriorMass": 20,
+    "shadowMinEpisodes": 40,
+    "slateSearchK": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ridge": 20
+  },
+  "experiment": {
+    "primaryPrice": 0.25,
+    "primaryEntry": "complete",
+    "primaryCohort": "fresh chronological conversation, no stored phrases",
+    "primaryPolicy": "one fixed shared controller and equal decoding",
+    "maxLetters": 240,
+    "decisionTickMs": 500,
+    "readEquivalentMs": 125,
+    "stepLimit": "4*graphemes+64",
+    "maxAutonomousCommunications": 0,
+    "bootstrapClusters": 10000,
+    "bootstrapSeed": 19412,
+    "minIndependentClusters": 200,
+    "power": 0.9,
+    "minimumEffect": 0.1,
+    "confidence": 0.95,
+    "minCheapImprovement": 0,
+    "allowedFailureRate": 0,
+    "allowedDisplayedViolations": 0,
+    "p95TimeRatioMax": 1.05,
+    "meanTimeRatioMax": 1,
+    "timeoutRateMax": 0.05,
+    "firstChoiceNameOrNegationRegressionMaxPP": 1,
+    "profileSeeds": [
+      11,
+      29,
+      47,
+      71,
+      97
+    ]
+  },
+  "prohibited": [
+    "training on evaluation gold",
+    "implicit confirmation",
+    "cross-profile recall",
+    "publishing review archive"
+  ]
+}

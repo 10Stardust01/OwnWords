@@ -1,0 +1,49 @@
+{
+  "canary_intake": "passed",
+  "corpus_and_rebuild": "passed",
+  "dev": {
+    "at_least_five_words_and_one_substitution_away_from_earlier_target": 6,
+    "exact_target_overlap_with_previous": 0,
+    "groups": 269,
+    "rows": 3940,
+    "target_overlap_prior_context_or_draft": 0,
+    "targets": 1314,
+    "targets_containing_uppercase": 1279,
+    "targets_with_repeated_spaces": 59,
+    "tasks": {
+      "initial": 1314,
+      "marked": 1313,
+      "prefix": 1313
+    }
+  },
+  "test": {
+    "at_least_five_words_and_one_substitution_away_from_earlier_target": 11,
+    "exact_target_overlap_with_previous": 0,
+    "groups": 269,
+    "rows": 3888,
+    "target_overlap_prior_context_or_draft": 0,
+    "targets": 1296,
+    "targets_containing_uppercase": 1261,
+    "targets_with_repeated_spaces": 61,
+    "tasks": {
+      "initial": 1296,
+      "marked": 1296,
+      "prefix": 1296
+    }
+  },
+  "train": {
+    "at_least_five_words_and_one_substitution_away_from_earlier_target": 0,
+    "exact_target_overlap_with_previous": 0,
+    "groups": 843,
+    "rows": 12460,
+    "target_overlap_prior_context_or_draft": 0,
+    "targets": 4154,
+    "targets_containing_uppercase": 4057,
+    "targets_with_repeated_spaces": 182,
+    "tasks": {
+      "initial": 4154,
+      "marked": 4153,
+      "prefix": 4153
+    }
+  }
+}

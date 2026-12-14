@@ -1,0 +1,86 @@
+{
+  "date_ist": "2026-12-14",
+  "note": "Account and upload identifiers removed. Estimate-only responses. Invent calls acted as balance checks.",
+  "after_upload": {
+    "status": "awaiting_input",
+    "row_count": 25,
+    "processed_rows": null,
+    "progress_percentage": null,
+    "columns": [
+      "prompt"
+    ],
+    "prompt_column": "prompt",
+    "completion_column": null,
+    "total_documents": null,
+    "total_pages": null
+  },
+  "adaptive_data": {
+    "run_id": null,
+    "dataset_id": null,
+    "estimatedMinutes": 11,
+    "estimatedCreditsConsumed": 1,
+    "estimate": true,
+    "blueprint": "Follow the prompt exactly. Produce one plausible but incorrect draft for a typing study. Change only the specified word to a different word with the same first letter. Preserve all other text, case, spacing and punctuation. Include no new sensitive or identifying content. Return only the draft.",
+    "multimodalPricingApplied": false,
+    "estimated_credits": 1,
+    "next_action": null
+  },
+  "invent_before": {
+    "estimate": true,
+    "rows": 100,
+    "name": "Invented dataset",
+    "training_type": "instruction_dataset",
+    "domains": [
+      "language"
+    ],
+    "subdomains": [
+      "language.vocabulary",
+      "language.grammar_syntax"
+    ],
+    "id": null,
+    "status": null,
+    "created_at": null,
+    "dataset_description": null,
+    "constraints": null,
+    "constraints_status": null,
+    "estimated_credits": 10,
+    "available_credits": 1250,
+    "next_action": null
+  },
+  "invent_after": {
+    "estimate": true,
+    "rows": 100,
+    "name": "Invented dataset",
+    "training_type": "instruction_dataset",
+    "domains": [
+      "language"
+    ],
+    "subdomains": [
+      "language.vocabulary"
+    ],
+    "id": null,
+    "status": null,
+    "created_at": null,
+    "dataset_description": null,
+    "constraints": null,
+    "constraints_status": null,
+    "estimated_credits": 10,
+    "available_credits": 1250,
+    "next_action": null
+  },
+  "selected_catalog_entry": {
+    "id": "Qwen/Qwen3.5-2B",
+    "display_name": "Qwen3.5 2B",
+    "model_size": "2B",
+    "context_length": 262144,
+    "methods": [
+      "sft",
+      "dpo"
+    ],
+    "training_types": [
+      "lora",
+      "full"
+    ],
+    "train_with_reasoning": true
+  }
+}

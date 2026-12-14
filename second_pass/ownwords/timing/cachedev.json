@@ -1,0 +1,538 @@
+{
+  "profiles": {
+    "cacheZero": {
+      "price": 0,
+      "power": 0,
+      "cutoff": 0,
+      "actions": 8241,
+      "seen": 22858
+    },
+    "cacheLight": {
+      "price": 0.05,
+      "power": 0,
+      "cutoff": 0,
+      "actions": 8241,
+      "seen": 22858
+    },
+    "cacheFocused": {
+      "price": 0.1,
+      "power": 0,
+      "cutoff": 0.12,
+      "actions": 8989,
+      "seen": 11266
+    },
+    "cacheSparse": {
+      "price": 0.25,
+      "power": 0,
+      "cutoff": 0.3,
+      "actions": 9871,
+      "seen": 5605
+    },
+    "cacheMinimal": {
+      "price": 0.5,
+      "power": 0,
+      "cutoff": 0.5,
+      "actions": 10474,
+      "seen": 3692
+    },
+    "cacheHigh": {
+      "price": 1,
+      "power": 0.5,
+      "cutoff": 1.5,
+      "actions": 12653,
+      "seen": 667
+    }
+  },
+  "files": {
+    "cache.cjs": "a1ae7a482911212e0724ffe2fa700402060dc1901458744236f253b5ecbe57e3",
+    "../eval/baseline.cjs": "e18f9ad1297f4deda70eebbc7b0409f8f9184034b3d8a09e90f21df9d7e9b8db"
+  },
+  "grid": [
+    {
+      "power": 0,
+      "cutoff": 0,
+      "actions": 8241,
+      "seen": 22858
+    },
+    {
+      "power": 0,
+      "cutoff": 0.005,
+      "actions": 8307,
+      "seen": 22305
+    },
+    {
+      "power": 0,
+      "cutoff": 0.01,
+      "actions": 8326,
+      "seen": 22152
+    },
+    {
+      "power": 0,
+      "cutoff": 0.015,
+      "actions": 8338,
+      "seen": 22042
+    },
+    {
+      "power": 0,
+      "cutoff": 0.02,
+      "actions": 8354,
+      "seen": 21919
+    },
+    {
+      "power": 0,
+      "cutoff": 0.03,
+      "actions": 8376,
+      "seen": 20792
+    },
+    {
+      "power": 0,
+      "cutoff": 0.04,
+      "actions": 8433,
+      "seen": 19304
+    },
+    {
+      "power": 0,
+      "cutoff": 0.05,
+      "actions": 8504,
+      "seen": 17971
+    },
+    {
+      "power": 0,
+      "cutoff": 0.06,
+      "actions": 8579,
+      "seen": 16644
+    },
+    {
+      "power": 0,
+      "cutoff": 0.08,
+      "actions": 8730,
+      "seen": 14360
+    },
+    {
+      "power": 0,
+      "cutoff": 0.1,
+      "actions": 8853,
+      "seen": 12678
+    },
+    {
+      "power": 0,
+      "cutoff": 0.12,
+      "actions": 8989,
+      "seen": 11266
+    },
+    {
+      "power": 0,
+      "cutoff": 0.15,
+      "actions": 9192,
+      "seen": 9530
+    },
+    {
+      "power": 0,
+      "cutoff": 0.2,
+      "actions": 9463,
+      "seen": 7721
+    },
+    {
+      "power": 0,
+      "cutoff": 0.25,
+      "actions": 9664,
+      "seen": 6523
+    },
+    {
+      "power": 0,
+      "cutoff": 0.3,
+      "actions": 9871,
+      "seen": 5605
+    },
+    {
+      "power": 0,
+      "cutoff": 0.4,
+      "actions": 10179,
+      "seen": 4523
+    },
+    {
+      "power": 0,
+      "cutoff": 0.5,
+      "actions": 10474,
+      "seen": 3692
+    },
+    {
+      "power": 0,
+      "cutoff": 0.6,
+      "actions": 10799,
+      "seen": 3064
+    },
+    {
+      "power": 0,
+      "cutoff": 0.7,
+      "actions": 11097,
+      "seen": 2611
+    },
+    {
+      "power": 0,
+      "cutoff": 0.8,
+      "actions": 11318,
+      "seen": 2219
+    },
+    {
+      "power": 0,
+      "cutoff": 0.9,
+      "actions": 11599,
+      "seen": 1862
+    },
+    {
+      "power": 0,
+      "cutoff": 1,
+      "actions": 12817,
+      "seen": 765
+    },
+    {
+      "power": 0,
+      "cutoff": 1.5,
+      "actions": 13468,
+      "seen": 0
+    },
+    {
+      "power": 0,
+      "cutoff": 2,
+      "actions": 13468,
+      "seen": 0
+    },
+    {
+      "power": 0,
+      "cutoff": 4,
+      "actions": 13468,
+      "seen": 0
+    },
+    {
+      "power": 0,
+      "cutoff": 100,
+      "actions": 13468,
+      "seen": 0
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0,
+      "actions": 8241,
+      "seen": 22858
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.005,
+      "actions": 8299,
+      "seen": 22361
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.01,
+      "actions": 8317,
+      "seen": 22218
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.015,
+      "actions": 8325,
+      "seen": 22122
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.02,
+      "actions": 8347,
+      "seen": 22025
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.03,
+      "actions": 8359,
+      "seen": 21853
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.04,
+      "actions": 8382,
+      "seen": 21351
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.05,
+      "actions": 8427,
+      "seen": 20338
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.06,
+      "actions": 8463,
+      "seen": 19206
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.08,
+      "actions": 8571,
+      "seen": 17253
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.1,
+      "actions": 8671,
+      "seen": 15800
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.12,
+      "actions": 8768,
+      "seen": 14342
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.15,
+      "actions": 8926,
+      "seen": 12803
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.2,
+      "actions": 9157,
+      "seen": 10510
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.25,
+      "actions": 9349,
+      "seen": 8740
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.3,
+      "actions": 9571,
+      "seen": 7430
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.4,
+      "actions": 9872,
+      "seen": 5982
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.5,
+      "actions": 10111,
+      "seen": 4998
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.6,
+      "actions": 10363,
+      "seen": 4319
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.7,
+      "actions": 10579,
+      "seen": 3653
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.8,
+      "actions": 10774,
+      "seen": 3186
+    },
+    {
+      "power": 0.5,
+      "cutoff": 0.9,
+      "actions": 11045,
+      "seen": 2699
+    },
+    {
+      "power": 0.5,
+      "cutoff": 1,
+      "actions": 11556,
+      "seen": 2029
+    },
+    {
+      "power": 0.5,
+      "cutoff": 1.5,
+      "actions": 12653,
+      "seen": 667
+    },
+    {
+      "power": 0.5,
+      "cutoff": 2,
+      "actions": 13244,
+      "seen": 156
+    },
+    {
+      "power": 0.5,
+      "cutoff": 4,
+      "actions": 13468,
+      "seen": 0
+    },
+    {
+      "power": 0.5,
+      "cutoff": 100,
+      "actions": 13468,
+      "seen": 0
+    },
+    {
+      "power": 1,
+      "cutoff": 0,
+      "actions": 8241,
+      "seen": 22858
+    },
+    {
+      "power": 1,
+      "cutoff": 0.005,
+      "actions": 8292,
+      "seen": 22407
+    },
+    {
+      "power": 1,
+      "cutoff": 0.01,
+      "actions": 8309,
+      "seen": 22267
+    },
+    {
+      "power": 1,
+      "cutoff": 0.015,
+      "actions": 8320,
+      "seen": 22201
+    },
+    {
+      "power": 1,
+      "cutoff": 0.02,
+      "actions": 8330,
+      "seen": 22098
+    },
+    {
+      "power": 1,
+      "cutoff": 0.03,
+      "actions": 8350,
+      "seen": 21954
+    },
+    {
+      "power": 1,
+      "cutoff": 0.04,
+      "actions": 8369,
+      "seen": 21744
+    },
+    {
+      "power": 1,
+      "cutoff": 0.05,
+      "actions": 8396,
+      "seen": 21393
+    },
+    {
+      "power": 1,
+      "cutoff": 0.06,
+      "actions": 8418,
+      "seen": 20813
+    },
+    {
+      "power": 1,
+      "cutoff": 0.08,
+      "actions": 8500,
+      "seen": 19572
+    },
+    {
+      "power": 1,
+      "cutoff": 0.1,
+      "actions": 8565,
+      "seen": 18137
+    },
+    {
+      "power": 1,
+      "cutoff": 0.12,
+      "actions": 8634,
+      "seen": 16868
+    },
+    {
+      "power": 1,
+      "cutoff": 0.15,
+      "actions": 8759,
+      "seen": 15357
+    },
+    {
+      "power": 1,
+      "cutoff": 0.2,
+      "actions": 8950,
+      "seen": 13481
+    },
+    {
+      "power": 1,
+      "cutoff": 0.25,
+      "actions": 9096,
+      "seen": 11914
+    },
+    {
+      "power": 1,
+      "cutoff": 0.3,
+      "actions": 9259,
+      "seen": 10399
+    },
+    {
+      "power": 1,
+      "cutoff": 0.4,
+      "actions": 9523,
+      "seen": 8583
+    },
+    {
+      "power": 1,
+      "cutoff": 0.5,
+      "actions": 9774,
+      "seen": 7208
+    },
+    {
+      "power": 1,
+      "cutoff": 0.6,
+      "actions": 10026,
+      "seen": 6185
+    },
+    {
+      "power": 1,
+      "cutoff": 0.7,
+      "actions": 10254,
+      "seen": 5325
+    },
+    {
+      "power": 1,
+      "cutoff": 0.8,
+      "actions": 10423,
+      "seen": 4707
+    },
+    {
+      "power": 1,
+      "cutoff": 0.9,
+      "actions": 10605,
+      "seen": 4224
+    },
+    {
+      "power": 1,
+      "cutoff": 1,
+      "actions": 10959,
+      "seen": 3464
+    },
+    {
+      "power": 1,
+      "cutoff": 1.5,
+      "actions": 11581,
+      "seen": 2173
+    },
+    {
+      "power": 1,
+      "cutoff": 2,
+      "actions": 12222,
+      "seen": 1284
+    },
+    {
+      "power": 1,
+      "cutoff": 4,
+      "actions": 13208,
+      "seen": 190
+    },
+    {
+      "power": 1,
+      "cutoff": 100,
+      "actions": 13468,
+      "seen": 0
+    }
+  ]
+}

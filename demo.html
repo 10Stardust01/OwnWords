@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricWitness · Interpretation lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#152e31;font:16px/1.55 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:32px 5%}header,nav,.split{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #ccd3ca;padding-bottom:18px}b{letter-spacing:-.025em}small,.tag{font:600 12px/1.5 monospace;letter-spacing:.06em;text-transform:uppercase;color:#516466}h1{font:normal clamp(35px,5vw,58px)/1.09 Georgia;margin:30px 0 12px;letter-spacing:-.035em}h2{font-size:21px;margin:12px 0}p{max-width:68ch;margin:10px 0 18px}section{background:white;border:1px solid #d8ded6;border-radius:14px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid section{margin:0}button{border:1px solid #849993;border-radius:8px;padding:10px 16px;font:600 14px system-ui;background:transparent;color:#183e3e;cursor:pointer}button:hover{background:#e0f0e7}button[aria-pressed=true]{background:#155f55;color:white}button:focus-visible{outline:3px solid #cf793a;outline-offset:3px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid #dee5de}th{font-weight:500;color:#657776}output{display:block;padding:14px 18px;background:#e0eee7;font-weight:600;border-radius:8px;margin-top:14px}#result.ask{background:#ffe8c7;color:#6f3814}code{font-size:15px;background:#eef1ed;padding:3px 6px}footer{font-size:14px;color:#536665}a{color:#135e55}nav{justify-content:flex-start}input{accent-color:#155f55}label{cursor:pointer} @media(max-width:700px){.grid{grid-template-columns:1fr}section{padding:14px}main{padding:18px 4%}}
+</style>
+<main>
+<header><b>MetricWitness</b><small>Offline study 01 / December 2026</small></header>
+<h1>When does “solved” count?</h1>
+<p>Two definitions agree today. Decide whether that is enough to answer the question or save a rule for every future report.</p>
+<section>
+<div class="split"><small>Analyst request · constructed example</small><nav><button id="once" aria-pressed="true">Answer once</button><button id="save" aria-pressed="false">Save weekly</button></nav></div>
+<h2>Count tickets marked solved, whoever made the update.</h2>
+<label><input id="reopen" type="checkbox"> Add a later update that reopens ticket 42</label>
+<table><thead><tr><th>Order</th><th>Ticket</th><th>Author</th><th>Status</th></tr></thead><tbody id="log"></tbody></table>
+<output id="result" aria-live="polite"></output>
+</section>
+<div class="grid">
+<section><small>Meaning A · TSAA</small><h2>Ever solved &nbsp; <span id="ever"></span></h2>Count each ticket once if any of its updates showed solved.</section>
+<section><small>Meaning B · TSAL</small><h2>Currently solved &nbsp; <span id="now"></span></h2>Look only at each ticket’s latest update, then count solved tickets.</section>
+</div>
+<section>
+<small>Smallest separating example · 2 rows</small><h2>One ticket was solved, then reopened. Should it count?</h2>
+<p>One update alone can never separate these definitions. This two-update history can.</p>
+<nav><button id="yes" aria-pressed="false">Yes, count 1</button><button id="no" aria-pressed="false">No, count 0</button><button id="reset">Clear choice</button></nav>
+<output id="card" aria-live="polite"></output>
+</section>
+<section>
+<small>Recorded model outputs · pilot cases 24 and 25</small><h2>Did the reader notice the amendment?</h2>
+<p>“Default is to count tickets that have ever shown solved, whoever wrote the entry. Someone suggested final status only.”</p>
+<nav><button id="down" aria-pressed="true">We voted that change down.</button><button id="through" aria-pressed="false">We voted that change through.</button></nav>
+<output id="replay" aria-live="polite"></output>
+<p>Qwen3.5 2B Q4, named fields, no training. The model returned full history both times. The answer on today’s original records conceals that failure.</p>
+</section>
+<footer>Local illustration. The two candidate rules above are supplied by the example. No live model, platform calls or saved changes. <a href="evidence/named.jsonl">Probe log</a> · <a href="ALGORITHMS.md">Proof and scope</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let saving=false,chosen=null,amended=false;
+function show(){
+ const rows=[[41,"Staff",true],[42,"Automation",true]];
+ if($('reopen').checked) rows.push([42,"Staff",false]);
+ $('log').innerHTML=rows.map(([t,a,s],i)=>'<tr><td>'+(i+1)+'</td><td>'+t+'</td><td>'+a+'</td><td>'+(s?'Solved':'Open')+'</td></tr>').join('');
+ const ever=new Set(rows.filter(x=>x[2]).map(x=>x[0])).size;
+ const now=[...new Map(rows.map(x=>[x[0],x[2]])).values()].filter(Boolean).length;
+ $('now').textContent=now;$('ever').textContent=ever;
+ const ask=chosen===null&&(saving||ever!==now);
+ $('result').className=ask?'ask':'';
+ $('result').textContent=ask?(saving?'Clarify before saving. A reopened ticket changes which rule is correct.':'Clarify before answering. The two counts differ.'):(chosen===null?'Answer for this log only · '+ever+' tickets. Both meanings agree.':(saving?'Draft weekly rule':'One-time count')+' · '+(chosen?'Ever solved · '+ever:'Currently solved · '+now));
+ $('card').textContent=chosen===null?'Select the intended behavior to see its three regression counts.':(chosen?'TSAA gives 2, 1, 1':'TSAL gives 2, 0, 1')+' on test cards I, II and III.';
+ $('replay').textContent='Recorded prediction TSAA · Expected '+(amended?'TSAL · Incorrect':'TSAA · Correct');
+ for(const [id,v] of Object.entries({once:!saving,save:saving,yes:chosen===true,no:chosen===false,through:amended,down:!amended}))$(id).setAttribute('aria-pressed',v);
+}
+for(const [id,fn] of Object.entries({once:()=>saving=false,save:()=>saving=true,yes:()=>chosen=true,no:()=>chosen=false,reset:()=>chosen=null,through:()=>amended=true,down:()=>amended=false})){
+ $(id).onclick=()=>{fn();show()}
+}
+$('reopen').onchange=show;show()
+</script></html>

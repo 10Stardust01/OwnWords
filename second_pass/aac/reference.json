@@ -1,0 +1,944 @@
+[
+ {
+  "dialog": "turk_test_255",
+  "position": 5,
+  "context": [
+   "what is she like",
+   "she's not very nice",
+   "well that's a huge let down",
+   "she's an amazing artist though",
+   "maybe you just caught her on a bad day"
+  ],
+  "cue": "nsrlh",
+  "target": [
+   "no",
+   "she",
+   "really",
+   "looks",
+   "horrible"
+  ]
+ },
+ {
+  "dialog": "turk_test_273",
+  "position": 1,
+  "context": [
+   "what kind of movies do you like"
+  ],
+  "cue": "ilhm",
+  "target": [
+   "i",
+   "love",
+   "horror",
+   "movies"
+  ]
+ },
+ {
+  "dialog": "turk_test_43",
+  "position": 2,
+  "context": [
+   "can we go to the store",
+   "damn it tommy daddy isn't made of fricken money okay"
+  ],
+  "cue": "ionapdmh",
+  "target": [
+   "i",
+   "only",
+   "needed",
+   "a",
+   "pencil",
+   "do",
+   "my",
+   "homework"
+  ]
+ },
+ {
+  "dialog": "turk_test_199",
+  "position": 2,
+  "context": [
+   "will you take me",
+   "if you pay for petrol"
+  ],
+  "cue": "idhapwt",
+  "target": [
+   "i",
+   "don't",
+   "have",
+   "a",
+   "problem",
+   "with",
+   "that"
+  ]
+ },
+ {
+  "dialog": "turk_test_29",
+  "position": 1,
+  "context": [
+   "are my reports normal"
+  ],
+  "cue": "iwsseltbio",
+  "target": [
+   "i",
+   "would",
+   "say",
+   "so",
+   "everything",
+   "looks",
+   "to",
+   "be",
+   "in",
+   "order"
+  ]
+ },
+ {
+  "dialog": "turk_test_201",
+  "position": 1,
+  "context": [
+   "water is to fish as land is to"
+  ],
+  "cue": "sbwoeayamt",
+  "target": [
+   "stegasauruses",
+   "but",
+   "why",
+   "on",
+   "earth",
+   "are",
+   "you",
+   "asking",
+   "me",
+   "this"
+  ]
+ },
+ {
+  "dialog": "turk_test_171",
+  "position": 2,
+  "context": [
+   "can you go out and play with my dog",
+   "as long as he doesn't bite me"
+  ],
+  "cue": "hwhf",
+  "target": [
+   "he",
+   "won't",
+   "he's",
+   "friendly"
+  ]
+ },
+ {
+  "dialog": "turk_test_110",
+  "position": 1,
+  "context": [
+   "how is mutton prepared here"
+  ],
+  "cue": "wpiwwwao",
+  "target": [
+   "we",
+   "prepare",
+   "it",
+   "with",
+   "white",
+   "wine",
+   "and",
+   "onions"
+  ]
+ },
+ {
+  "dialog": "turk_test_269",
+  "position": 2,
+  "context": [
+   "where are you going this weekend",
+   "headed to d c to offer my advice to the president again"
+  ],
+  "cue": "weaygtahtd",
+  "target": [
+   "what",
+   "exactly",
+   "are",
+   "you",
+   "going",
+   "to",
+   "advise",
+   "him",
+   "to",
+   "do"
+  ]
+ },
+ {
+  "dialog": "turk_test_247",
+  "position": 2,
+  "context": [
+   "have you ever gone camping",
+   "yes it's a lot of fun"
+  ],
+  "cue": "ihiwiwls",
+  "target": [
+   "i",
+   "hated",
+   "it",
+   "when",
+   "i",
+   "went",
+   "last",
+   "summer"
+  ]
+ },
+ {
+  "dialog": "turk_test_119",
+  "position": 3,
+  "context": [
+   "where are you my love",
+   "i'm on my way to you",
+   "how far away are you"
+  ],
+  "cue": "sitot4iball",
+  "target": [
+   "stuck",
+   "in",
+   "traffic",
+   "on",
+   "the",
+   "405",
+   "i'll",
+   "be",
+   "a",
+   "little",
+   "late"
+  ]
+ },
+ {
+  "dialog": "turk_test_37",
+  "position": 2,
+  "context": [
+   "will you be going on vacation this summer",
+   "no we are saving money to go on a trip this fall"
+  ],
+  "cue": "oayltgsip",
+  "target": [
+   "oh",
+   "are",
+   "you",
+   "looking",
+   "to",
+   "go",
+   "someplace",
+   "in",
+   "particular"
+  ]
+ },
+ {
+  "dialog": "turk_test_165",
+  "position": 5,
+  "context": [
+   "so where are we heading to",
+   "we are going to florida",
+   "what part of florida",
+   "i think the keys sound nice",
+   "we better get some suntan oil on the way down you know how i burn"
+  ],
+  "cue": "iasowkyfbbgs",
+  "target": [
+   "i'm",
+   "afraid",
+   "suntan",
+   "oil",
+   "won't",
+   "keep",
+   "you",
+   "from",
+   "burning",
+   "better",
+   "get",
+   "sunscreen"
+  ]
+ },
+ {
+  "dialog": "turk_test_210",
+  "position": 1,
+  "context": [
+   "what did you do today"
+  ],
+  "cue": "iwimg",
+  "target": [
+   "i",
+   "worked",
+   "in",
+   "my",
+   "garden"
+  ]
+ },
+ {
+  "dialog": "turk_test_174",
+  "position": 1,
+  "context": [
+   "want to head to the new restaurant for dinner"
+  ],
+  "cue": "tsgtm",
+  "target": [
+   "that",
+   "sounds",
+   "great",
+   "to",
+   "me"
+  ]
+ },
+ {
+  "dialog": "turk_test_103",
+  "position": 4,
+  "context": [
+   "do you know anybody",
+   "yes lots of people",
+   "how many of them are not white",
+   "that's a pretty mean allegation"
+  ],
+  "cue": "wydatq",
+  "target": [
+   "well",
+   "you",
+   "didn't",
+   "answer",
+   "the",
+   "question"
+  ]
+ },
+ {
+  "dialog": "turk_test_66",
+  "position": 2,
+  "context": [
+   "have you been taking your meds",
+   "mind your own business for once as soon as this month is finished i am moving out and finding a new roommate i am sick and tired of you"
+  ],
+  "cue": "iwjttbnsyls",
+  "target": [
+   "i",
+   "was",
+   "just",
+   "trying",
+   "to",
+   "be",
+   "nice",
+   "since",
+   "you",
+   "look",
+   "sick"
+  ]
+ },
+ {
+  "dialog": "turk_test_31",
+  "position": 3,
+  "context": [
+   "what can you cook",
+   "i can cook lots of things",
+   "do you know how to make lasagna"
+  ],
+  "cue": "nrbicmago",
+  "target": [
+   "not",
+   "really",
+   "but",
+   "i",
+   "can",
+   "make",
+   "a",
+   "great",
+   "omelet"
+  ]
+ },
+ {
+  "dialog": "turk_test_4",
+  "position": 5,
+  "context": [
+   "did you drink the last of the milk",
+   "nope it wasn't me milk makes me all phlegm y",
+   "you are really missing something chocolate milk is the bomb",
+   "maybe so but i didn't drink it",
+   "good more for me then"
+  ],
+  "cue": "itcamona",
+  "target": [
+   "i",
+   "tried",
+   "chocolate",
+   "almond",
+   "milk",
+   "once",
+   "never",
+   "again"
+  ]
+ },
+ {
+  "dialog": "turk_test_179",
+  "position": 2,
+  "context": [
+   "now i can communicate with you what's for dinner",
+   "meatloaf and mashed potatoes"
+  ],
+  "cue": "snilfti",
+  "target": [
+   "sounds",
+   "nice",
+   "i",
+   "look",
+   "forward",
+   "to",
+   "it"
+  ]
+ },
+ {
+  "dialog": "turk_test_214",
+  "position": 1,
+  "context": [
+   "can i see you at 6"
+  ],
+  "cue": "yif",
+  "target": [
+   "yes",
+   "i'm",
+   "free"
+  ]
+ },
+ {
+  "dialog": "turk_test_97",
+  "position": 2,
+  "context": [
+   "when will you be leaving",
+   "i'll leave in about half and hour"
+  ],
+  "cue": "aystettgts",
+  "target": [
+   "are",
+   "you",
+   "sure",
+   "that's",
+   "enough",
+   "time",
+   "to",
+   "get",
+   "through",
+   "security"
+  ]
+ },
+ {
+  "dialog": "turk_test_118",
+  "position": 1,
+  "context": [
+   "where do you work"
+  ],
+  "cue": "iwamingbiantsa",
+  "target": [
+   "i",
+   "work",
+   "at",
+   "mcdonald's",
+   "it's",
+   "nothing",
+   "great",
+   "but",
+   "it's",
+   "also",
+   "nothing",
+   "to",
+   "shout",
+   "about"
+  ]
+ },
+ {
+  "dialog": "turk_test_253",
+  "position": 1,
+  "context": [
+   "when are you going on vacation"
+  ],
+  "cue": "wlia",
+  "target": [
+   "we",
+   "leave",
+   "in",
+   "august"
+  ]
+ },
+ {
+  "dialog": "turk_test_218",
+  "position": 1,
+  "context": [
+   "what would you like to eat"
+  ],
+  "cue": "hapomceowbg",
+  "target": [
+   "how",
+   "about",
+   "pizza",
+   "or",
+   "maybe",
+   "cheeseburgers",
+   "either",
+   "one",
+   "would",
+   "be",
+   "good"
+  ]
+ },
+ {
+  "dialog": "turk_test_102",
+  "position": 3,
+  "context": [
+   "do you want to take a study break",
+   "sure i could use some coffee",
+   "great let's go to the coffee shop on main street"
+  ],
+  "cue": "cwsbtcstiwltgasaw",
+  "target": [
+   "can",
+   "we",
+   "stop",
+   "by",
+   "the",
+   "corner",
+   "store",
+   "too",
+   "i",
+   "would",
+   "like",
+   "to",
+   "get",
+   "a",
+   "sandwich",
+   "as",
+   "well"
+  ]
+ },
+ {
+  "dialog": "turk_test_211",
+  "position": 1,
+  "context": [
+   "how is your family"
+  ],
+  "cue": "mfifty",
+  "target": [
+   "my",
+   "family",
+   "is",
+   "fine",
+   "thank",
+   "you"
+  ]
+ },
+ {
+  "dialog": "turk_test_72",
+  "position": 3,
+  "context": [
+   "could you please call my attorney for me",
+   "if you can give me his number i will",
+   "yes one second let me just look it up"
+  ],
+  "cue": "hyftny",
+  "target": [
+   "have",
+   "you",
+   "found",
+   "the",
+   "number",
+   "yet"
+  ]
+ },
+ {
+  "dialog": "turk_test_68",
+  "position": 2,
+  "context": [
+   "how did you like the movie",
+   "it was great"
+  ],
+  "cue": "gltlkwgoglcalg",
+  "target": [
+   "great",
+   "like",
+   "the",
+   "lion",
+   "king",
+   "was",
+   "great",
+   "or",
+   "great",
+   "like",
+   "captain",
+   "america",
+   "level",
+   "great"
+  ]
+ },
+ {
+  "dialog": "turk_test_120",
+  "position": 4,
+  "context": [
+   "did you feed the cat",
+   "i tried to give her some scraps but she wouldn't eat",
+   "why dont you give her her food rather than scraps",
+   "i couldn't find it"
+  ],
+  "cue": "iitcwiui",
+  "target": [
+   "it's",
+   "in",
+   "the",
+   "cabinet",
+   "where",
+   "it",
+   "usually",
+   "is"
+  ]
+ },
+ {
+  "dialog": "turk_test_267",
+  "position": 4,
+  "context": [
+   "can you bring me some salt for the chicken",
+   "okay do you know which cabinet it is in",
+   "yeah it's the white one to the left",
+   "here you go"
+  ],
+  "cue": "wosaya",
+  "target": [
+   "what",
+   "other",
+   "spices",
+   "are",
+   "you",
+   "adding"
+  ]
+ },
+ {
+  "dialog": "turk_test_78",
+  "position": 4,
+  "context": [
+   "do you have any suggestions",
+   "wear less makeup",
+   "i don't think that is very constructive",
+   "sorry you asked my opinion"
+  ],
+  "cue": "wosdyh",
+  "target": [
+   "what",
+   "other",
+   "suggestions",
+   "do",
+   "you",
+   "have"
+  ]
+ },
+ {
+  "dialog": "turk_test_56",
+  "position": 2,
+  "context": [
+   "hello where is a good place to eat",
+   "try the steak house on the corner"
+  ],
+  "cue": "odtkhtcas",
+  "target": [
+   "okay",
+   "do",
+   "they",
+   "know",
+   "how",
+   "to",
+   "cook",
+   "a",
+   "steak"
+  ]
+ },
+ {
+  "dialog": "turk_test_58",
+  "position": 3,
+  "context": [
+   "did you see the football game last night",
+   "no football is like brain cancer",
+   "what do you mean when you say it's like brain cancer"
+  ],
+  "cue": "imiawottsyen",
+  "target": [
+   "i",
+   "mean",
+   "it's",
+   "a",
+   "waste",
+   "of",
+   "time",
+   "that",
+   "saps",
+   "your",
+   "energy",
+   "needlessly"
+  ]
+ },
+ {
+  "dialog": "turk_test_246",
+  "position": 5,
+  "context": [
+   "how long have you lived here for",
+   "i have lived here for two years",
+   "do you like the area",
+   "not really i wish that paper mill would go stick some other area",
+   "but you're the paper mill's owner"
+  ],
+  "cue": "cnotlinutm",
+  "target": [
+   "ceo",
+   "not",
+   "owner",
+   "the",
+   "location",
+   "is",
+   "not",
+   "up",
+   "to",
+   "me"
+  ]
+ },
+ {
+  "dialog": "turk_test_34",
+  "position": 3,
+  "context": [
+   "did you win the contest",
+   "no i lost once again",
+   "maybe you should take a break from it next year"
+  ],
+  "cue": "ylatcynj",
+  "target": [
+   "you",
+   "lose",
+   "all",
+   "the",
+   "contests",
+   "you",
+   "never",
+   "join"
+  ]
+ },
+ {
+  "dialog": "turk_test_212",
+  "position": 1,
+  "context": [
+   "do they sell tea"
+  ],
+  "cue": "ntosc",
+  "target": [
+   "no",
+   "they",
+   "only",
+   "sell",
+   "coffee"
+  ]
+ },
+ {
+  "dialog": "turk_test_127",
+  "position": 4,
+  "context": [
+   "may i see a menu",
+   "our menus are on the table along wall please help yourself",
+   "what would you recommend",
+   "i would recommend the steamed snails with ginger"
+  ],
+  "cue": "mghe",
+  "target": [
+   "my",
+   "gosh",
+   "how",
+   "exotic"
+  ]
+ },
+ {
+  "dialog": "turk_test_167",
+  "position": 5,
+  "context": [
+   "what is your phone number",
+   "i'll give it to you later",
+   "that's smart shouldn't give your number to strangers",
+   "just kidding i'll give it now",
+   "thanks i'll call"
+  ],
+  "cue": "lfti",
+  "target": [
+   "looking",
+   "forward",
+   "to",
+   "it"
+  ]
+ },
+ {
+  "dialog": "turk_test_125",
+  "position": 3,
+  "context": [
+   "can i go to the gym tonight",
+   "did you do your homework",
+   "i finished it during study hall"
+  ],
+  "cue": "tyycgttghagwo",
+  "target": [
+   "then",
+   "yes",
+   "you",
+   "can",
+   "go",
+   "to",
+   "the",
+   "gym",
+   "have",
+   "a",
+   "good",
+   "work",
+   "out"
+  ]
+ },
+ {
+  "dialog": "turk_test_9",
+  "position": 4,
+  "context": [
+   "would you like to have something to drink",
+   "i will have anything cold to drink",
+   "there's soda in the fridge",
+   "great thank you"
+  ],
+  "cue": "ywhy",
+  "target": [
+   "you're",
+   "welcome",
+   "help",
+   "yourself"
+  ]
+ },
+ {
+  "dialog": "turk_test_249",
+  "position": 2,
+  "context": [
+   "hello how are you",
+   "i am well now go make me a sandwich"
+  ],
+  "cue": "intm",
+  "target": [
+   "i'm",
+   "not",
+   "the",
+   "maid"
+  ]
+ },
+ {
+  "dialog": "turk_test_173",
+  "position": 5,
+  "context": [
+   "what is today's lunch special",
+   "a sandwich with cheese and salad",
+   "i'd like that please",
+   "coming right up",
+   "can i have a side of ranch please"
+  ],
+  "cue": "osayw",
+  "target": [
+   "okay",
+   "sure",
+   "anything",
+   "you",
+   "want"
+  ]
+ },
+ {
+  "dialog": "turk_test_25",
+  "position": 3,
+  "context": [
+   "you are late what happened",
+   "i got a flat tire",
+   "okay call me next time you're going to be late"
+  ],
+  "cue": "iwisat",
+  "target": [
+   "i",
+   "will",
+   "i'm",
+   "sorry",
+   "about",
+   "that"
+  ]
+ },
+ {
+  "dialog": "turk_test_148",
+  "position": 2,
+  "context": [
+   "do you like orchids",
+   "yes they are very elegant flowers"
+  ],
+  "cue": "dygty",
+  "target": [
+   "do",
+   "you",
+   "grow",
+   "them",
+   "yourself"
+  ]
+ },
+ {
+  "dialog": "turk_test_139",
+  "position": 1,
+  "context": [
+   "do you want to go biking tomorrow"
+  ],
+  "cue": "iicbypfmt",
+  "target": [
+   "if",
+   "i",
+   "can",
+   "borrow",
+   "your",
+   "pump",
+   "for",
+   "my",
+   "tires"
+  ]
+ },
+ {
+  "dialog": "turk_test_205",
+  "position": 5,
+  "context": [
+   "do you have any plans for tomorrow",
+   "yeah i need to go grocery shopping",
+   "can you buy me some pork chops and mac and cheese",
+   "sure is that all you need",
+   "yes i only need that"
+  ],
+  "cue": "rrydwpsocf",
+  "target": [
+   "really",
+   "ricky",
+   "you",
+   "don't",
+   "want",
+   "pepperoni",
+   "sticks",
+   "or",
+   "chicken",
+   "fingers"
+  ]
+ },
+ {
+  "dialog": "turk_test_47",
+  "position": 4,
+  "context": [
+   "did you know our flight was delayed",
+   "yes and i'm not happy about it",
+   "me neither but i am glad we leave first thing in the morning",
+   "i suppose is the airline putting us up in a hotel for a night"
+  ],
+  "cue": "adhotosotwwiwt",
+  "target": [
+   "a",
+   "dingy",
+   "hotel",
+   "on",
+   "the",
+   "other",
+   "side",
+   "of",
+   "town",
+   "was",
+   "what",
+   "i",
+   "was",
+   "told"
+  ]
+ }
+]

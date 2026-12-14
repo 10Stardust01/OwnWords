@@ -1,0 +1,33 @@
+{
+  "request": {
+    "requestId": "demo-17",
+    "revision": 3,
+    "profileEpoch": 0,
+    "modelEpoch": 1,
+    "model": "adapted",
+    "task": "repair",
+    "context": ["Which would you prefer?"],
+    "text": "I want coffee.",
+    "slots": [
+      {"id":"s0","lock":"I","prefix":"i","rejected":[]},
+      {"id":"s1","lock":"want","prefix":"w","rejected":[]},
+      {"id":"s2","lock":null,"prefix":"ch","rejected":["coffee"]}
+    ],
+    "memory": [],
+    "limit": 3,
+    "deadlineMs": 1500,
+    "candidates": []
+  },
+  "response": {
+    "requestId": "demo-17",
+    "revision": 3,
+    "profileEpoch": 0,
+    "modelEpoch": 1,
+    "model": "adapted",
+    "artifactSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "ok",
+    "proposals": [{"candidateId":"p1","text":"I want chai.","logScore":null}],
+    "preference": null,
+    "elapsedMs": 32
+  }
+}

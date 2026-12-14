@@ -1,0 +1,74 @@
+{
+  "as_of_ist": "2026-12-14",
+  "sole_launch_owner": "Participant or this Codex thread under a specific approval, never both",
+  "other_thread": "Analyze Weekly Challenge 2 acknowledged docs-only request and launch hold",
+  "authority": {
+    "approved": "one free 25-row public pilot upload and configuration estimate only",
+    "max_debit_credits": 0,
+    "publish": false,
+    "other_uploads": false
+  },
+  "before": {
+    "credits": 1250,
+    "datasets": 0,
+    "training_runs": 0,
+    "stacks": 0
+  },
+  "events": [
+    {
+      "action": "upload awaiting user input",
+      "name": "ownwords-canary-a9dce67aad56",
+      "created_utc": "2026-12-14T02:01:41.905Z",
+      "sha256": "a9dce67aad569e96b96126ba3a784b927aaf5c53fbd6facddfb0dfed0cec7564",
+      "bytes": 10648,
+      "http": 200,
+      "rows": 25,
+      "columns": [
+        "prompt"
+      ],
+      "processing_mode": "adapt"
+    },
+    {
+      "action": "Adaptive Data estimate only",
+      "configuration": "pilot-estimate.json",
+      "local_configuration_sha256": "db4bfdbd49a5d81ac89add632409bd5f667281875a83352550de288162b2222e",
+      "updated_utc": "2026-12-14T02:03:10.879Z",
+      "estimated_credits": 1,
+      "estimated_minutes": 11,
+      "run_id": null,
+      "estimate": true
+    },
+    {
+      "action": "Invent estimate only, alternate synthetic source",
+      "date_ist": "2026-12-14",
+      "configuration": "invent-estimate.json",
+      "local_configuration_sha256": "faf8e9534957f7f9b8d1a281dbd2487e3203d10cf8510bb6057d7f1f7d3e85b9",
+      "rows": 100,
+      "estimated_credits": 10,
+      "run_id": null,
+      "estimate": true
+    }
+  ],
+  "after": {
+    "credits": 1250,
+    "datasets": 1,
+    "pilot": "awaiting_input",
+    "training_runs": 0,
+    "stacks": 0,
+    "actual_debit_observed": 0,
+    "amount_reserved_by_project": 0
+  },
+  "pending_quotes": {
+    "full_dataset": null,
+    "Visualize": null,
+    "AutoScientist": null,
+    "inference": null
+  },
+  "contingent_allocation_only": {
+    "data_and_analysis": 150,
+    "first_training": 650,
+    "possible_control": 250,
+    "inference": 25,
+    "reserve": 175
+  }
+}

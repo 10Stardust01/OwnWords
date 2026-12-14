@@ -1,0 +1,292 @@
+{
+  "0.05": {
+    "cache": {
+      "actions": 28024,
+      "seen": 73831,
+      "hits": 7788,
+      "total": 31715.55
+    },
+    "fixed": {
+      "actions": 27930,
+      "seen": 73597,
+      "hits": 7960,
+      "total": 31609.85
+    },
+    "threshold": {
+      "actions": 27956,
+      "seen": 73083,
+      "hits": 7943,
+      "total": 31610.15
+    },
+    "fitted": {
+      "actions": 28700,
+      "seen": 55501,
+      "hits": 7752,
+      "total": 31475.05
+    },
+    "online": {
+      "actions": 28755,
+      "seen": 55147,
+      "hits": 7723,
+      "total": 31512.35
+    },
+    "type": {
+      "actions": 45168,
+      "seen": 0,
+      "hits": 0,
+      "total": 45168.0
+    },
+    "fitted_vs_cache": [
+      0.7583,
+      0.4155,
+      1.0894
+    ],
+    "fitted_vs_threshold": [
+      0.4274,
+      0.2335,
+      0.6138
+    ],
+    "online_vs_fitted": [
+      -0.1185,
+      -0.1953,
+      -0.046
+    ],
+    "online_vs_cache": [
+      0.6407,
+      0.2942,
+      0.969
+    ]
+  },
+  "0.1": {
+    "cache": {
+      "actions": 30558,
+      "seen": 36064,
+      "hits": 7009,
+      "total": 34164.4
+    },
+    "fixed": {
+      "actions": 27930,
+      "seen": 73597,
+      "hits": 7960,
+      "total": 35289.7
+    },
+    "threshold": {
+      "actions": 30146,
+      "seen": 39288,
+      "hits": 7240,
+      "total": 34074.8
+    },
+    "fitted": {
+      "actions": 30621,
+      "seen": 32823,
+      "hits": 7077,
+      "total": 33903.3
+    },
+    "online": {
+      "actions": 30682,
+      "seen": 32492,
+      "hits": 7043,
+      "total": 33931.2
+    },
+    "type": {
+      "actions": 45168,
+      "seen": 0,
+      "hits": 0,
+      "total": 45168.0
+    },
+    "fitted_vs_cache": [
+      0.7642,
+      0.4667,
+      1.0516
+    ],
+    "fitted_vs_threshold": [
+      0.5033,
+      0.3144,
+      0.679
+    ],
+    "online_vs_fitted": [
+      -0.0823,
+      -0.1797,
+      0.0123
+    ],
+    "online_vs_cache": [
+      0.6826,
+      0.4014,
+      0.9665
+    ]
+  },
+  "0.25": {
+    "cache": {
+      "actions": 33422,
+      "seen": 18051,
+      "hits": 5962,
+      "total": 37934.75
+    },
+    "fixed": {
+      "actions": 27930,
+      "seen": 73597,
+      "hits": 7960,
+      "total": 46329.25
+    },
+    "threshold": {
+      "actions": 33901,
+      "seen": 15479,
+      "hits": 5883,
+      "total": 37770.75
+    },
+    "fitted": {
+      "actions": 33952,
+      "seen": 15164,
+      "hits": 5671,
+      "total": 37743.0
+    },
+    "online": {
+      "actions": 34077,
+      "seen": 14899,
+      "hits": 5624,
+      "total": 37801.75
+    },
+    "type": {
+      "actions": 45168,
+      "seen": 0,
+      "hits": 0,
+      "total": 45168.0
+    },
+    "fitted_vs_cache": [
+      0.5055,
+      0.2118,
+      0.7946
+    ],
+    "fitted_vs_threshold": [
+      0.0735,
+      -0.0892,
+      0.2319
+    ],
+    "online_vs_fitted": [
+      -0.1557,
+      -0.2523,
+      -0.0583
+    ],
+    "online_vs_cache": [
+      0.3506,
+      0.0457,
+      0.6469
+    ]
+  },
+  "0.5": {
+    "cache": {
+      "actions": 35435,
+      "seen": 11961,
+      "hits": 5127,
+      "total": 41415.5
+    },
+    "fixed": {
+      "actions": 27930,
+      "seen": 73597,
+      "hits": 7960,
+      "total": 64728.5
+    },
+    "threshold": {
+      "actions": 36641,
+      "seen": 8786,
+      "hits": 4127,
+      "total": 41034.0
+    },
+    "fitted": {
+      "actions": 36700,
+      "seen": 8267,
+      "hits": 4212,
+      "total": 40833.5
+    },
+    "online": {
+      "actions": 36956,
+      "seen": 7986,
+      "hits": 4048,
+      "total": 40949.0
+    },
+    "type": {
+      "actions": 45168,
+      "seen": 0,
+      "hits": 0,
+      "total": 45168.0
+    },
+    "fitted_vs_cache": [
+      1.4053,
+      1.0859,
+      1.7148
+    ],
+    "fitted_vs_threshold": [
+      0.4886,
+      0.2878,
+      0.6839
+    ],
+    "online_vs_fitted": [
+      -0.2829,
+      -0.4175,
+      -0.151
+    ],
+    "online_vs_cache": [
+      1.1264,
+      0.8037,
+      1.4392
+    ]
+  },
+  "1": {
+    "cache": {
+      "actions": 42442,
+      "seen": 2294,
+      "hits": 710,
+      "total": 44736.0
+    },
+    "fixed": {
+      "actions": 27930,
+      "seen": 73597,
+      "hits": 7960,
+      "total": 101527.0
+    },
+    "threshold": {
+      "actions": 39540,
+      "seen": 4587,
+      "hits": 2244,
+      "total": 44127.0
+    },
+    "fitted": {
+      "actions": 40250,
+      "seen": 3321,
+      "hits": 1859,
+      "total": 43571.0
+    },
+    "online": {
+      "actions": 40522,
+      "seen": 3130,
+      "hits": 1779,
+      "total": 43652.0
+    },
+    "type": {
+      "actions": 45168,
+      "seen": 0,
+      "hits": 0,
+      "total": 45168.0
+    },
+    "fitted_vs_cache": [
+      2.6042,
+      2.2783,
+      2.929
+    ],
+    "fitted_vs_threshold": [
+      1.26,
+      1.0439,
+      1.4806
+    ],
+    "online_vs_fitted": [
+      -0.1859,
+      -0.3525,
+      -0.0322
+    ],
+    "online_vs_cache": [
+      2.4231,
+      2.096,
+      2.7484
+    ]
+  }
+}

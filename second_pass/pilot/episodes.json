@@ -1,0 +1,180 @@
+[
+  {
+    "name": "Supplement",
+    "domain": "month[202102,202103,202104,202105] gap[0,20,94,95,96,200]",
+    "spec": "A temporary supplement fills the nonnegative gap from the regular payment to the maximum. Beginning April 2021 its floor is 95. Return the supplement.",
+    "pr": 10876,
+    "merged": "2026-11-13T18:17:12Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/10876",
+    "paths": [
+      "policyengine_us/parameters/gov/usda/snap/emergency_allotment/minimum.yaml",
+      "policyengine_us/tests/policy/baseline/gov/usda/snap/snap_emergency_allotment.yaml"
+    ]
+  },
+  {
+    "name": "Net",
+    "domain": "elderly_or_disabled[0,1] all_cash_qualified[0,1] net[1300,1763,1764,1991]",
+    "spec": "January Idaho two-person income gate in the broad program. Assume resource and gross tests met. Net must be at most 1763 unless every member qualifies through designated cash programs. Return 1 if this gate passes else 0.",
+    "pr": 11244,
+    "merged": "2026-11-30T14:00:42Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/11244",
+    "paths": [
+      "policyengine_us/parameters/gov/hhs/tanf/non_cash/income_limit/net_applies/non_hheod.yaml",
+      "policyengine_us/tests/policy/baseline/gov/hhs/tanf/non_cash/meets_tanf_non_cash_net_income_test.yaml",
+      "policyengine_us/tests/policy/baseline/gov/usda/snap/integration.yaml"
+    ]
+  },
+  {
+    "name": "Sunset",
+    "domain": "month[202601,202606,202607,202612] assets[0,2500,4000,5000,5001]",
+    "spec": "Idaho noncash gateway only. Through June 2026, resources up to 5000 pass. The gateway ends July 2026, including for zero resources. Return 1 for gateway pass, 0 otherwise. Regular assistance is a separate matter.",
+    "pr": 11362,
+    "merged": "2026-11-30T19:39:14Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/11362",
+    "paths": [
+      "policyengine_us/parameters/gov/hhs/tanf/non_cash/asset_limit.yaml",
+      "policyengine_us/parameters/gov/hhs/tanf/non_cash/income_limit/gross.yaml",
+      "policyengine_us/parameters/gov/hhs/tanf/non_cash/income_limit/gross_hheod.yaml",
+      "policyengine_us/parameters/gov/hhs/tanf/non_cash/income_limit/net_applies/hheod.yaml",
+      "policyengine_us/parameters/gov/hhs/tanf/non_cash/income_limit/net_applies/non_hheod.yaml",
+      "policyengine_us/tests/policy/baseline/gov/hhs/tanf/non_cash/is_tanf_non_cash_eligible.yaml",
+      "policyengine_us/tests/policy/baseline/gov/hhs/tanf/non_cash/meets_tanf_non_cash_asset_test.yaml",
+      "policyengine_us/tests/policy/baseline/gov/usda/snap/eligibility/is_snap_eligible.yaml"
+    ]
+  },
+  {
+    "name": "Parents",
+    "domain": "parents[1,2] dependent_child[0,1] income_ok[0,1]",
+    "spec": "For this simplified Florida parent-group screen, require an income pass and a dependent child. Either one or two parents may be present. Return 1 for pass, otherwise 0.",
+    "pr": 11885,
+    "merged": "2026-12-08T05:12:27Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/11885",
+    "paths": [
+      "policyengine_us/parameters/gov/hhs/medicaid/eligibility/categories/parent/requires_deprivation.yaml",
+      "policyengine_us/tests/policy/baseline/gov/hhs/medicaid/eligibility/categories/parent/is_parent_for_medicaid_nfc.yaml"
+    ]
+  },
+  {
+    "name": "Cooling",
+    "domain": "year[2026,2027] cooling_season[0,1] heating_award[0,350,500] cooling_award[0,300,350]",
+    "spec": "Return cooling payment. In 2026 both services can pay. In 2027 one service can pay. A household with a positive heating award gets only heating unless service is taken in the cooling season. If there is no heating award or the cooling season is selected, the full cooling award applies.",
+    "pr": 11988,
+    "merged": "2026-12-09T15:48:50Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/11988",
+    "paths": [
+      "policyengine_us/parameters/gov/states/sc/oeo/liheap/payment/energy_cost_sources.yaml",
+      "policyengine_us/tests/policy/baseline/gov/states/sc/oeo/liheap/cooling/sc_liheap_cooling.yaml",
+      "policyengine_us/tests/policy/baseline/gov/states/sc/oeo/liheap/sc_liheap.yaml",
+      "policyengine_us/variables/gov/states/sc/oeo/liheap/cooling/sc_liheap_cooling.py",
+      "policyengine_us/variables/gov/states/sc/oeo/liheap/sc_liheap.py",
+      "policyengine_us/variables/gov/states/sc/oeo/liheap/sc_liheap_cooling_season_service.py",
+      "policyengine_us/variables/gov/states/sc/oeo/liheap/sc_liheap_energy_cost_in_rent.py",
+      "policyengine_us/variables/gov/states/sc/oeo/liheap/sc_liheap_service_season.py"
+    ]
+  },
+  {
+    "name": "Reset",
+    "domain": "month[202501,202506,202507,202508] fixture[0,1]",
+    "spec": "Two fixed repayment fixtures in cents. For fixture 0, payment is 10523 through June 2025 and 10529 thereafter. For fixture 1, payment is 26690 through June 2025 and 26702 thereafter. Return payment in cents.",
+    "pr": 11952,
+    "merged": "2026-12-10T08:29:18Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/11952",
+    "paths": [
+      "policyengine_us/parameters/gov/ed/student_loans/income_contingent_repayment/income_percentage_factor/married_or_head_of_household.yaml",
+      "policyengine_us/parameters/gov/ed/student_loans/income_contingent_repayment/income_percentage_factor/single.yaml",
+      "policyengine_us/tests/policy/baseline/gov/ed/student_loans/income_contingent_repayment/income_contingent_repayment_payment.yaml"
+    ]
+  },
+  {
+    "name": "Infant",
+    "domain": "month[202501,202503,202504,202512] income_pct[150,215,220,221,300,305,306,375,380,381]",
+    "spec": "Iowa infant parameter check. Through March 2025 the base ceiling is 375 percent, from April it is 300. Add five percentage points in both periods. Return 1 if the income percentage is within the inclusive effective ceiling, else 0.",
+    "pr": 11957,
+    "merged": "2026-12-10T08:32:53Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/11957",
+    "paths": [
+      "policyengine_us/parameters/gov/hhs/medicaid/eligibility/categories/infant/income_limit.yaml",
+      "policyengine_us/tests/policy/baseline/gov/hhs/medicaid/eligibility/categories/is_infant_for_medicaid.yaml",
+      "policyengine_us/variables/gov/hhs/medicaid/eligibility/categories/infant/is_infant_for_medicaid_fc.py",
+      "source_conflicts/candidates.yaml"
+    ]
+  },
+  {
+    "name": "Separate",
+    "domain": "filing[0,1] apart_all_year[0,1]",
+    "spec": "Return 1 for the special premium schedule and 0 for the individual schedule. Filing 0 is single, 1 married filing separately. Special applies only for separate filers who shared a home at some point in the reference year. For single filers use apart_all_year=0.",
+    "pr": 11958,
+    "merged": "2026-12-10T08:33:11Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/11958",
+    "paths": [
+      "policyengine_us/parameters/gov/hhs/medicare/part_b/irmaa/separate.yaml",
+      "policyengine_us/tests/policy/baseline/gov/hhs/medicare/eligibility/gross_medicare_part_b_premium.yaml",
+      "policyengine_us/variables/gov/hhs/medicare/eligibility/medicare_irmaa_lived_apart_all_tax_year.py",
+      "policyengine_us/variables/gov/hhs/medicare/eligibility/part_b/gross_medicare_part_b_premium.py"
+    ]
+  },
+  {
+    "name": "Link",
+    "domain": "age[17,18,19,20,21] linked_parent[0,1] claimed_dependent[0,1] covered[0,1]",
+    "spec": "One co-resident young person. The adult is responsible if named as a parent or if the young person is their tax dependent. Responsible adults pass this gate only if each such person under 21 has coverage. Otherwise the gate is vacuously true. Return 1 for pass else 0.",
+    "pr": 12044,
+    "merged": "2026-12-10T16:42:12Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/12044",
+    "paths": [
+      "policyengine_us/tests/policy/baseline/gov/hhs/medicaid/eligibility/categories/adult/meets_medicaid_adult_group_child_coverage_requirement.yaml",
+      "policyengine_us/variables/gov/hhs/medicaid/eligibility/categories/adult/meets_medicaid_adult_group_child_coverage_requirement.py",
+      "source_conflicts/candidates.yaml"
+    ]
+  },
+  {
+    "name": "Premium",
+    "domain": "income_pct[150,172,180,181,182,210,231,242,243,244,260] children[1,2,3]",
+    "spec": "Monthly per-child premium is zero below 181 percent, 10 from 181 through 242 and 20 from 243. Family maximum is twice the per-child rate. Return monthly family premium.",
+    "pr": 11902,
+    "merged": "2026-12-08T05:13:38Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/11902",
+    "paths": [
+      "policyengine_us/parameters/gov/states/ia/hhs/chip/premium/family_cap.yaml",
+      "policyengine_us/parameters/gov/states/ia/hhs/chip/premium/per_child.yaml",
+      "policyengine_us/tests/policy/baseline/gov/states/ia/hhs/chip/ia_chip_premium.yaml"
+    ]
+  },
+  {
+    "name": "Season",
+    "domain": "month[202601,202602,202603] income[20000,23475,23476,23700,23940,23941,25000]",
+    "spec": "One-person heating assistance screen. From February 2026 use 150 percent of 15960, in January use 150 percent of 15650. Return 1 if annual income is at or below the limit, otherwise 0.",
+    "pr": 12301,
+    "merged": "2026-12-13T04:25:00Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/12301",
+    "paths": [
+      "policyengine_us/parameters/gov/states/pa/dhs/liheap/eligibility/fpg_year_lag.yaml",
+      "policyengine_us/tests/policy/baseline/gov/states/pa/dhs/liheap/eligibility/pa_liheap_eligible.yaml",
+      "policyengine_us/tests/policy/baseline/gov/states/pa/dhs/liheap/eligibility/pa_liheap_income_limit.yaml",
+      "policyengine_us/variables/gov/states/pa/dhs/liheap/eligibility/pa_liheap_income_limit.py"
+    ]
+  },
+  {
+    "name": "Enhancement",
+    "domain": "protective[0,1] other_special[0,1]",
+    "spec": "October fixture, preschool care. Base is 5000 cents. Protective services take priority at 8946 cents. For other special needs use a 25 percent increase on base. Return cents. Flags are mutually exclusive.",
+    "pr": 12469,
+    "merged": "2026-12-13T05:30:53Z",
+    "url": "https://github.com/PolicyEngine/policyengine-us/pull/12469",
+    "paths": [
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/group_home/protective_services.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/licensed_center/protective_services.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/licensed_family_home/protective_services.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/msa/base.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/msa/counties.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/msa/in_effect.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/msa/protective_services.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/msa/time_share.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/registered_center/protective_services.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/six_or_fewer/protective_services.yaml",
+      "policyengine_us/parameters/gov/states/mo/dese/ccs/rates/special_needs_enhancement.yaml",
+      "policyengine_us/tests/policy/baseline/gov/states/mo/dese/ccs/court_supervision.yaml",
+      "policyengine_us/tests/policy/baseline/gov/states/mo/dese/ccs/integration.yaml",
+      "policyengine_us/tests/policy/baseline/gov/states/mo/dese/ccs/mo_ccs.yaml"
+    ]
+  }
+]

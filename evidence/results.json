@@ -1,0 +1,668 @@
+{
+  "seed_sha256": "22ffdc12aa2a025a22c2bffee895c7a3412d2f20c136fe29d292eacc890fb9f0",
+  "sql_checks": 19680,
+  "n_masks": 108,
+  "suite": {
+    "maximal": 117,
+    "patterns": 171,
+    "calls": {
+      "1": 11,
+      "2": 128,
+      "3": 4
+    },
+    "worlds": [
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          1,
+          0
+        ]
+      ]
+    ],
+    "keys": {
+      "ESHL": [
+        2,
+        0,
+        0
+      ],
+      "ESHA": [
+        2,
+        2,
+        0
+      ],
+      "ESAL": [
+        2,
+        0,
+        1
+      ],
+      "ESAA": [
+        2,
+        2,
+        1
+      ],
+      "EAHL": [
+        3,
+        0,
+        2
+      ],
+      "EAHA": [
+        3,
+        2,
+        2
+      ],
+      "EAAL": [
+        3,
+        1,
+        3
+      ],
+      "EAAA": [
+        3,
+        3,
+        3
+      ],
+      "TSHL": [
+        2,
+        0,
+        0
+      ],
+      "TSHA": [
+        2,
+        1,
+        0
+      ],
+      "TSAL": [
+        2,
+        0,
+        1
+      ],
+      "TSAA": [
+        2,
+        1,
+        1
+      ],
+      "TAHL": [
+        3,
+        0,
+        2
+      ],
+      "TAHA": [
+        3,
+        1,
+        2
+      ],
+      "TAAL": [
+        3,
+        1,
+        3
+      ],
+      "TAAA": [
+        3,
+        1,
+        3
+      ],
+      "PSHL": [
+        1,
+        0,
+        0
+      ],
+      "PSHA": [
+        1,
+        1,
+        0
+      ],
+      "PSAL": [
+        1,
+        0,
+        1
+      ],
+      "PSAA": [
+        1,
+        1,
+        1
+      ],
+      "PAHL": [
+        1,
+        0,
+        2
+      ],
+      "PAHA": [
+        1,
+        1,
+        2
+      ],
+      "PAAL": [
+        1,
+        1,
+        3
+      ],
+      "PAAA": [
+        1,
+        1,
+        3
+      ]
+    }
+  },
+  "controlled": {
+    "removed_groups": 0,
+    "unrestricted": {
+      "n": 240,
+      "pair_both": 0.0,
+      "mask_exact": 0.008333,
+      "semantic": 0.008333,
+      "omission": 0,
+      "extra": 0.991667,
+      "f1": 0.260142,
+      "once_correct": 0.321154,
+      "once_false_commit": 0.0,
+      "once_overask": 0.678846,
+      "save_correct": 0.7,
+      "save_false_commit": 0.0,
+      "save_overask": 0.3,
+      "episode_correct": 0.340526,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.659474,
+      "mean_questions": 2,
+      "certified_questions": 2.623965
+    },
+    "lex": {
+      "n": 240,
+      "pair_both": 1.0,
+      "mask_exact": 1,
+      "semantic": 1,
+      "omission": 0,
+      "extra": 0,
+      "f1": 1.0,
+      "once_correct": 1.0,
+      "once_false_commit": 0.0,
+      "once_overask": 0.0,
+      "save_correct": 1.0,
+      "save_false_commit": 0.0,
+      "save_overask": 0.0,
+      "episode_correct": 0.981111,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.018889,
+      "mean_questions": 0.923571,
+      "certified_questions": 1.982809
+    },
+    "linear": {
+      "n": 240,
+      "pair_both": 0.6416666666666667,
+      "mask_exact": 0.7375,
+      "semantic": 0.7375,
+      "omission": 0.241667,
+      "extra": 0.229167,
+      "f1": 0.77869,
+      "once_correct": 0.927484,
+      "once_false_commit": 0.06242,
+      "once_overask": 0.010096,
+      "save_correct": 0.875,
+      "save_false_commit": 0.125,
+      "save_overask": 0.0,
+      "episode_correct": 0.765556,
+      "episode_wrong": 0.217847,
+      "episode_conflict": 0.001042,
+      "episode_defer": 0.015556,
+      "mean_questions": 0.898016,
+      "certified_questions": 2.158226
+    },
+    "nearest": {
+      "n": 240,
+      "pair_both": 0.05,
+      "mask_exact": 0.15,
+      "semantic": 0.158333,
+      "omission": 0.704167,
+      "extra": 0.704167,
+      "f1": 0.353685,
+      "once_correct": 0.619872,
+      "once_false_commit": 0.237901,
+      "once_overask": 0.142228,
+      "save_correct": 0.608333,
+      "save_false_commit": 0.258333,
+      "save_overask": 0.133333,
+      "episode_correct": 0.376273,
+      "episode_wrong": 0.525405,
+      "episode_conflict": 0.081655,
+      "episode_defer": 0.016667,
+      "mean_questions": 0.908189,
+      "certified_questions": 2.447034
+    },
+    "oracle": {
+      "n": 240,
+      "pair_both": 1.0,
+      "mask_exact": 1,
+      "semantic": 1,
+      "omission": 0,
+      "extra": 0,
+      "f1": 1.0,
+      "once_correct": 1.0,
+      "once_false_commit": 0.0,
+      "once_overask": 0.0,
+      "save_correct": 1.0,
+      "save_false_commit": 0.0,
+      "save_overask": 0.0,
+      "episode_correct": 0.981111,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.018889,
+      "mean_questions": 0.923571,
+      "certified_questions": 1.982809
+    }
+  },
+  "reworded": {
+    "removed_groups": 1,
+    "unrestricted": {
+      "n": 238,
+      "pair_both": 0.0,
+      "mask_exact": 0.004202,
+      "semantic": 0.004202,
+      "omission": 0,
+      "extra": 0.995798,
+      "f1": 0.24586,
+      "once_correct": 0.374677,
+      "once_false_commit": 0.0,
+      "once_overask": 0.625323,
+      "save_correct": 0.689076,
+      "save_false_commit": 0.0,
+      "save_overask": 0.310924,
+      "episode_correct": 0.448709,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.551291,
+      "mean_questions": 2,
+      "certified_questions": 2.606491
+    },
+    "lex": {
+      "n": 238,
+      "pair_both": 0.0,
+      "mask_exact": 0.004202,
+      "semantic": 0.004202,
+      "omission": 0,
+      "extra": 0.995798,
+      "f1": 0.24586,
+      "once_correct": 0.374677,
+      "once_false_commit": 0.0,
+      "once_overask": 0.625323,
+      "save_correct": 0.689076,
+      "save_false_commit": 0.0,
+      "save_overask": 0.310924,
+      "episode_correct": 0.448709,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.551291,
+      "mean_questions": 2,
+      "certified_questions": 2.606491
+    },
+    "linear": {
+      "n": 238,
+      "pair_both": 0.008403361344537815,
+      "mask_exact": 0.02521,
+      "semantic": 0.029412,
+      "omission": 0.470588,
+      "extra": 0.957983,
+      "f1": 0.25997,
+      "once_correct": 0.531513,
+      "once_false_commit": 0.138009,
+      "once_overask": 0.330478,
+      "save_correct": 0.684874,
+      "save_false_commit": 0.121849,
+      "save_overask": 0.193277,
+      "episode_correct": 0.361735,
+      "episode_wrong": 0.340476,
+      "episode_conflict": 0.05077,
+      "episode_defer": 0.247019,
+      "mean_questions": 1.517507,
+      "certified_questions": 2.545321
+    },
+    "nearest": {
+      "n": 238,
+      "pair_both": 0.0,
+      "mask_exact": 0.008403,
+      "semantic": 0.008403,
+      "omission": 0.760504,
+      "extra": 0.94958,
+      "f1": 0.197692,
+      "once_correct": 0.484567,
+      "once_false_commit": 0.25307,
+      "once_overask": 0.262363,
+      "save_correct": 0.647059,
+      "save_false_commit": 0.105042,
+      "save_overask": 0.247899,
+      "episode_correct": 0.243032,
+      "episode_wrong": 0.616457,
+      "episode_conflict": 0.041842,
+      "episode_defer": 0.098669,
+      "mean_questions": 1.298004,
+      "certified_questions": 2.495492
+    },
+    "oracle": {
+      "n": 238,
+      "pair_both": 1.0,
+      "mask_exact": 1,
+      "semantic": 1,
+      "omission": 0,
+      "extra": 0,
+      "f1": 1.0,
+      "once_correct": 1.0,
+      "once_false_commit": 0.0,
+      "once_overask": 0.0,
+      "save_correct": 1.0,
+      "save_false_commit": 0.0,
+      "save_overask": 0.0,
+      "episode_correct": 0.980392,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.019608,
+      "mean_questions": 0.859064,
+      "certified_questions": 1.905671
+    }
+  },
+  "challenge": {
+    "removed_groups": 0,
+    "slots_runtime": {
+      "median_ms": 4835.0,
+      "total_tokens": 12930
+    },
+    "basic_runtime": {
+      "median_ms": 1852.0,
+      "total_tokens": 4640
+    },
+    "few_runtime": {
+      "median_ms": 3499.0,
+      "total_tokens": 10289
+    },
+    "rag_runtime": {
+      "median_ms": 4110.0,
+      "total_tokens": 11598
+    },
+    "named_runtime": {
+      "median_ms": 3153.5,
+      "total_tokens": 7392
+    },
+    "unrestricted": {
+      "n": 32,
+      "pair_both": 0.0,
+      "mask_exact": 0.03125,
+      "semantic": 0.03125,
+      "omission": 0,
+      "extra": 0.96875,
+      "f1": 0.234924,
+      "once_correct": 0.268029,
+      "once_false_commit": 0.0,
+      "once_overask": 0.731971,
+      "save_correct": 0.59375,
+      "save_false_commit": 0.0,
+      "save_overask": 0.40625,
+      "episode_correct": 0.238281,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.761719,
+      "mean_questions": 2,
+      "certified_questions": 2.631944
+    },
+    "lex": {
+      "n": 32,
+      "pair_both": 0.0,
+      "mask_exact": 0.03125,
+      "semantic": 0.03125,
+      "omission": 0.03125,
+      "extra": 0.96875,
+      "f1": 0.240227,
+      "once_correct": 0.268029,
+      "once_false_commit": 0.002404,
+      "once_overask": 0.729567,
+      "save_correct": 0.59375,
+      "save_false_commit": 0.0,
+      "save_overask": 0.40625,
+      "episode_correct": 0.285156,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.015625,
+      "episode_defer": 0.699219,
+      "mean_questions": 1.984375,
+      "certified_questions": 2.608507
+    },
+    "linear": {
+      "n": 32,
+      "pair_both": 0.0,
+      "mask_exact": 0.03125,
+      "semantic": 0.03125,
+      "omission": 0.53125,
+      "extra": 0.9375,
+      "f1": 0.297717,
+      "once_correct": 0.388221,
+      "once_false_commit": 0.157452,
+      "once_overask": 0.454327,
+      "save_correct": 0.625,
+      "save_false_commit": 0.03125,
+      "save_overask": 0.34375,
+      "episode_correct": 0.482639,
+      "episode_wrong": 0.31033,
+      "episode_conflict": 0.120226,
+      "episode_defer": 0.086806,
+      "mean_questions": 1.451389,
+      "certified_questions": 2.439236
+    },
+    "nearest": {
+      "n": 32,
+      "pair_both": 0.0,
+      "mask_exact": 0.03125,
+      "semantic": 0.0625,
+      "omission": 0.75,
+      "extra": 0.84375,
+      "f1": 0.252375,
+      "once_correct": 0.49399,
+      "once_false_commit": 0.246995,
+      "once_overask": 0.259014,
+      "save_correct": 0.46875,
+      "save_false_commit": 0.1875,
+      "save_overask": 0.34375,
+      "episode_correct": 0.338976,
+      "episode_wrong": 0.456163,
+      "episode_conflict": 0.163194,
+      "episode_defer": 0.041667,
+      "mean_questions": 1.072917,
+      "certified_questions": 2.488715
+    },
+    "oracle": {
+      "n": 32,
+      "pair_both": 1.0,
+      "mask_exact": 1,
+      "semantic": 1,
+      "omission": 0,
+      "extra": 0,
+      "f1": 1.0,
+      "once_correct": 1.0,
+      "once_false_commit": 0.0,
+      "once_overask": 0.0,
+      "save_correct": 1.0,
+      "save_false_commit": 0.0,
+      "save_overask": 0.0,
+      "episode_correct": 0.979167,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.020833,
+      "mean_questions": 0.78125,
+      "certified_questions": 2.075955
+    },
+    "blind": {
+      "n": 32,
+      "pair_both": 1.0,
+      "mask_exact": 1,
+      "semantic": 1,
+      "omission": 0,
+      "extra": 0,
+      "f1": 1.0,
+      "once_correct": 1.0,
+      "once_false_commit": 0.0,
+      "once_overask": 0.0,
+      "save_correct": 1.0,
+      "save_false_commit": 0.0,
+      "save_overask": 0.0,
+      "episode_correct": 0.979167,
+      "episode_wrong": 0.0,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.020833,
+      "mean_questions": 0.78125,
+      "certified_questions": 2.075955
+    },
+    "slots": {
+      "n": 32,
+      "pair_both": 0.0,
+      "mask_exact": 0.09375,
+      "semantic": 0.09375,
+      "omission": 0.40625,
+      "extra": 0.84375,
+      "f1": 0.434215,
+      "once_correct": 0.427885,
+      "once_false_commit": 0.024639,
+      "once_overask": 0.547476,
+      "save_correct": 0.5625,
+      "save_false_commit": 0.03125,
+      "save_overask": 0.40625,
+      "episode_correct": 0.625,
+      "episode_wrong": 0.28125,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.09375,
+      "mean_questions": 1.25,
+      "certified_questions": 2.335069
+    },
+    "basic": {
+      "n": 32,
+      "pair_both": 0.0,
+      "mask_exact": 0,
+      "semantic": 0,
+      "omission": 0.90625,
+      "extra": 0.9375,
+      "f1": 0.157073,
+      "once_correct": 0.303486,
+      "once_false_commit": 0.105168,
+      "once_overask": 0.591346,
+      "save_correct": 0.59375,
+      "save_false_commit": 0.0,
+      "save_overask": 0.40625,
+      "episode_correct": 0.22309,
+      "episode_wrong": 0.756076,
+      "episode_conflict": 0.020833,
+      "episode_defer": 0.0,
+      "mean_questions": 1.072917,
+      "certified_questions": 2.739583
+    },
+    "few": {
+      "n": 32,
+      "pair_both": 0.0,
+      "mask_exact": 0.03125,
+      "semantic": 0.03125,
+      "omission": 0.96875,
+      "extra": 0.8125,
+      "f1": 0.134429,
+      "once_correct": 0.532452,
+      "once_false_commit": 0.317308,
+      "once_overask": 0.15024,
+      "save_correct": 0.25,
+      "save_false_commit": 0.625,
+      "save_overask": 0.125,
+      "episode_correct": 0.111111,
+      "episode_wrong": 0.888889,
+      "episode_conflict": 0.0,
+      "episode_defer": 0.0,
+      "mean_questions": 0.34375,
+      "certified_questions": 2.739583
+    },
+    "rag": {
+      "n": 32,
+      "pair_both": 0.0,
+      "mask_exact": 0.03125,
+      "semantic": 0.03125,
+      "omission": 0.65625,
+      "extra": 0.875,
+      "f1": 0.271507,
+      "once_correct": 0.5,
+      "once_false_commit": 0.203125,
+      "once_overask": 0.296875,
+      "save_correct": 0.4375,
+      "save_false_commit": 0.1875,
+      "save_overask": 0.375,
+      "episode_correct": 0.417101,
+      "episode_wrong": 0.534288,
+      "episode_conflict": 0.048611,
+      "episode_defer": 0.0,
+      "mean_questions": 1.046875,
+      "certified_questions": 2.436632
+    },
+    "named": {
+      "n": 32,
+      "pair_both": 0.0,
+      "mask_exact": 0.09375,
+      "semantic": 0.125,
+      "omission": 0.75,
+      "extra": 0.71875,
+      "f1": 0.268121,
+      "once_correct": 0.671274,
+      "once_false_commit": 0.276442,
+      "once_overask": 0.052284,
+      "save_correct": 0.34375,
+      "save_false_commit": 0.59375,
+      "save_overask": 0.0625,
+      "episode_correct": 0.297309,
+      "episode_wrong": 0.661024,
+      "episode_conflict": 0.03125,
+      "episode_defer": 0.010417,
+      "mean_questions": 0.40625,
+      "certified_questions": 2.481771
+    }
+  }
+}

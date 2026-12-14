@@ -1,0 +1,38 @@
+# OwnWords release plan
+
+**Status on 14 December 2026**  
+The repository contains a locally trained count model, the browser engine and a reproducible evaluation. The proposed Adaption neural release is a separate artifact. Both public model uploads and final competition submission remain pending. No publication is authorized by this plan.
+
+## Choose the artifact before uploading
+
+| Component | What exists | Publication role |
+|---|---|---|
+| [Count weights](model/weights.js) and [decoder](model/engine.js) | Trained from the 859 original English training dialogues. The Node and browser code share the same parameters. | Public reference implementation after license review. Label this as the count baseline, with its own card. |
+| [Supervised training file](data/train.jsonl) | 12,460 initial and simulated correction states on 843 filtered training dialogues, with independent validation and lineage. | Input candidate for a separately authorized platform run. No weight update has been demonstrated by generating this file. |
+| Approved Adaption experiment | Pending exact data selection, canary, cost and training approvals, Visualize evidence, run and evaluation. | Record the actual base, treatment, export and evidence. Compare with the matched unmodified base and cached keyboard. |
+| Hugging Face and Kaggle | Neither model link is supplied as a completed deliverable. | Publish the same selected trained model on **both** model hubs. A local count model, dataset, application or notebook alone does not establish completion of the challenge workflow. |
+
+The official [challenge overview](https://hackculture.io/blog/build-your-own-ai-model-adaptive-intelligence-challenge) and [competition review](../../COMPETITION_INTELLIGENCE.md) explain the requirements. Check the private announcements and individual-entry conditions before submission. Plan around the captured 17 December 2026 cutoff at 11:59 PM and verify the portal time zone. Aim to complete public download checks on December 16.
+
+## Release gates
+
+1. **Authorize once.** The participant owns the decision. Assign one launch operator and one publisher. Check the shared credit ledger and existing IDs before retrying any platform action. Preserve the approved quote and actual debit privately. No paid launch or publication follows from an estimate.
+2. **Record the actual intervention.** Save hashes of the eligible train files, transformation settings, Visualize query, independently reconciled row counts, rejected and accepted examples, recipe, run ID, iteration selection and exported bytes. A planned integration and a local simulation cannot be reported as actual platform usage.
+3. **Freeze the comparison.** Pin the base commit, tokenizer, prompt, inference code, resource budget, model settings, analysis hash and independent cases. Use the same interface and decoding envelope for base and adaptation. Keep material failures. Report total selections, substitutions, spelling fallback, waiting and scan assumptions alongside recovery. Separate system results with memory from weight-only tests. Never relabel the existing count-model evaluation as a neural result.
+4. **Resolve redistribution.** Review the chosen model's actual license, any required notices, the applicable Adaption agreement, and permissions for every included row. Credit [Keith Vertanen](https://zenodo.org/records/23565608), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and describe transformations. The dataset license does not automatically govern software or a new neural checkpoint. Check generated row redistribution separately. If permission is unclear, keep those rows private and disclose the resulting reconstruction limitation.
+5. **Prove a clean reload.** [Adaption's model export](https://docs.adaptionlabs.ai/autoscientist/download-the-model/) may contain an adapter. Inspect archive paths and contents, weights, layer names, processor, chat template and base revision. Keep the original digest. Where permitted and compatible, attach the adapter to the exact unquantized base, apply [PEFT merging](https://huggingface.co/docs/peft/developer_guides/checkpoint), save complete sharded safetensors, and compare adapter and merged outputs on a pinned diagnostic set. Evaluate the actual distributable artifact. If only adapter weights work, obtain confirmation of adapter-only eligibility before relying on that release.
+6. **Create a public allowlist.** Include the complete loader and environment lock, model weights and index, tokenizer and processor assets, configuration, license and notices, model card, stable evaluation reference, public examples, changelog and checksums. Include only files necessary for use and verification. Exclude accounts, keys, signed URLs, personal communications, local phrase history, private notices, service logs, optimizer state, raw unreviewed predictions and active blind targets. The working ZIP is not the publication directory.
+
+## One immutable release, two model hubs
+
+After explicit publication approval, use an empty staging folder per hub. Keep a common byte-for-byte model payload. Build its SHA-256 manifest from binary reads of each allowlisted file using relative POSIX paths. Never hash the manifest into itself. Hub-specific cards and metadata are outside the common payload. Record the manifest digest and both remote identifiers in the public release record. Freeze that record, rather than changing the weights to add reciprocal URLs.
+
+**Hugging Face.** Create a public **model** repository in the authorized account, include a [model card](https://huggingface.co/docs/hub/models-cards) named README.md with the real base revision, license, language, limitations, dates, actual task tags and reproducible loader. Upload the verified folder using the [Hub upload procedure](https://huggingface.co/docs/huggingface_hub/guides/upload). Store the final repository URL and commit. Inspect all shards on the pinned revision.
+
+**Kaggle.** Create or inspect the [parent model](https://github.com/Kaggle/kaggle-cli/blob/main/docs/models.md), then a [framework-specific model variation](https://github.com/Kaggle/kaggle-cli/blob/main/docs/model_variations.md) and its [immutable version](https://github.com/Kaggle/kaggle-cli/blob/main/docs/model_variations_versions.md). Use the actual owner, framework, license and variation. Verify all required files, including nested processor assets. The referenced CLI defaults can omit nested directories. Preserve the exact version URL. A Kaggle dataset mirror cannot substitute for a downloadable model variation.
+
+**Independent checks.** From a clean environment, verify public visibility without owner access. Download both pinned versions independently. Reject HTML error pages, repository pointers and partial shards. Verify file hashes against the common payload. Load each in airplane mode with caches cleared after download. Reproduce one initial suggestion, one locked repair, one contradictory case that routes to literal entry and the release evaluation. Record results, test host and timestamps. A model URL alone is insufficient evidence.
+
+## Final handoff
+
+Use the [current card](MODEL_CARD.md) as the reference baseline documentation. Write a separate card for the approved neural export with its actual provenance, metrics and hashes. Include the public project repository commit, reproducible evaluation, model links, dataset attribution, disclosure of AI tools, third-party code and participant review. The participant checks every destination, submits once through HackCulture and retains the receipt. If a gate fails, keep the last verified artifact and explain the exact gap.

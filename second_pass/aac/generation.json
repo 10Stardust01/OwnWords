@@ -1,0 +1,20 @@
+{
+ "source": "Keith Vertanen, Multilingual Turk, original train split, CC BY 4.0",
+ "normalized_groups": 859,
+ "original_dialogues": 859,
+ "states": {
+  "initial": 4295,
+  "marked": 4247,
+  "prefix": 4246
+ },
+ "unique_targets": 4239,
+ "omitted": {
+  "no_repair": 48,
+  "fully_revealed": 1
+ },
+ "all_wrong": 819,
+ "simulated_misses": 24825,
+ "slots": 34114,
+ "candidate_rows": 12788,
+ "sha256": "a838ec991c313a3679e041783f5d1bd86eeb2bbfcd2a115126c3a6704faef2ee"
+}

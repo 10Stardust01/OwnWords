@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OwnWords inference bridge v1",
+  "description": "POST /v1/propose validates input and output separately at #/$defs/request and #/$defs/response. The root validates a paired fixture. Enforce ticket and model equality, distinct IDs, requested limit, constraints and finite numeric values in the controller. A and B refer to candidate order. All-zero digest denotes a fixture only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request","response"],
+  "properties": {"request":{"$ref":"#/$defs/request"},"response":{"$ref":"#/$defs/response"}},
+  "if": {"properties":{"request":{"properties":{"task":{"const":"compare"}}}}},
+  "then": {"properties":{"response":{"properties":{"proposals":{"maxItems":0}}}}},
+  "else": {"properties":{"response":{"properties":{"preference":{"type":"null"}}}}},
+  "$defs": {
+    "id": {"type":"string","minLength":1,"maxLength":128},
+    "nonempty": {"type":"string","minLength":1},
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","lock","prefix","rejected"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "lock": {"type":["string","null"],"minLength":1},
+        "prefix": {"type":"string"},
+        "rejected": {"type":"array","items":{"$ref":"#/$defs/nonempty"}}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidateId","text"],
+      "properties": {"candidateId":{"$ref":"#/$defs/id"},"text":{"$ref":"#/$defs/nonempty"}}
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidateId","text","logScore"],
+      "properties": {"candidateId":{"$ref":"#/$defs/id"},"text":{"$ref":"#/$defs/nonempty"},"logScore":{"type":["number","null"]}}
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId",
+        "revision",
+        "profileEpoch",
+        "modelEpoch",
+        "model",
+        "task",
+        "context",
+        "text",
+        "slots",
+        "memory",
+        "limit",
+        "deadlineMs",
+        "candidates"
+      ],
+      "properties": {
+        "requestId": {"$ref":"#/$defs/id"},
+        "revision": {"type":"integer","minimum":0},
+        "profileEpoch": {"type":"integer","minimum":0},
+        "modelEpoch": {"type":"integer","minimum":0},
+        "model": {"enum":["base","adapted"]},
+        "task": {"enum":["initial","repair","complete","compare"]},
+        "context": {"type":"array","items":{"type":"string"}},
+        "text": {"type":"string"},
+        "slots": {"type":"array","items":{"$ref":"#/$defs/slot"}},
+        "memory": {"type":"array","items":{"$ref":"#/$defs/nonempty"}},
+        "limit": {"type":"integer","minimum":1,"maximum":12},
+        "deadlineMs": {"type":"integer","minimum":1},
+        "candidates": {"type":"array","items":{"$ref":"#/$defs/candidate"}}
+      },
+      "if": {"properties":{"task":{"const":"compare"}}},
+      "then": {"properties":{"candidates":{"minItems":2,"maxItems":2,"uniqueItems":true}}},
+      "else": {"properties":{"candidates":{"maxItems":0}}}
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requestId","revision","profileEpoch","modelEpoch","model","artifactSha256","status","proposals","preference","elapsedMs"],
+      "properties": {
+        "requestId": {"$ref":"#/$defs/id"},
+        "revision": {"type":"integer","minimum":0},
+        "profileEpoch": {"type":"integer","minimum":0},
+        "modelEpoch": {"type":"integer","minimum":0},
+        "model": {"enum":["base","adapted"]},
+        "artifactSha256": {"type":"string","minLength":64,"maxLength":64,"pattern":"^[0-9a-f]{64}$"},
+        "status": {"enum":["ok","abstain","timeout","error"]},
+        "proposals": {"type":"array","items":{"$ref":"#/$defs/proposal"},"maxItems":12,"uniqueItems":true},
+        "preference": {"enum":["A","B","TIE",null]},
+        "elapsedMs": {"type":"number","minimum":0}
+      },
+      "if": {"properties":{"status":{"const":"ok"}}},
+      "then": {
+        "oneOf": [
+          {"properties":{"proposals":{"minItems":1},"preference":{"type":"null"}}},
+          {"properties":{"proposals":{"maxItems":0},"preference":{"type":"string"}}}
+        ]
+      },
+      "else": {"properties":{"proposals":{"maxItems":0},"preference":{"type":"null"}}}
+    }
+  }
+}

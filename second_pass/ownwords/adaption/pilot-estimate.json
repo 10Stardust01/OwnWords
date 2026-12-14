@@ -1,0 +1,22 @@
+{
+  "estimate": true,
+  "training_type": "instruction_dataset",
+  "column_mapping": {
+    "prompt": "prompt"
+  },
+  "recipe_specification": {
+    "recipes": {
+      "prompt_rephrase": false,
+      "deduplication": false,
+      "reasoning_traces": false,
+      "checklist_verification": false
+    }
+  },
+  "brand_controls": {
+    "blueprint": "Follow the prompt exactly. Produce one plausible but incorrect draft for a typing study. Change only the specified word to a different word with the same first letter. Preserve all other text, case, spacing and punctuation. Include no new sensitive or identifying content. Return only the draft.",
+    "hallucination_mitigation": false
+  },
+  "job_specification": {
+    "max_rows": 25
+  }
+}

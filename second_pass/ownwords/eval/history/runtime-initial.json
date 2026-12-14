@@ -1,0 +1,136 @@
+{
+  "node": "v24.19.0",
+  "platform": "win32",
+  "arch": "x64",
+  "files": {
+    "../model/weights.js": "177453b7606974555b43c5d247324d18de9356b0b4540fdea97027008c8fffee",
+    "../model/engine.js": "38e6beaf2734eb151836607a7a63d8edc680f7b35fa2da2507a304140768c809",
+    "baseline.cjs": "e18f9ad1297f4deda70eebbc7b0409f8f9184034b3d8a09e90f21df9d7e9b8db",
+    "run.cjs": "7522dd1d39119c9fbc989249dcca6048bf794dfc3a0b97f2cfe63e14a9630738"
+  },
+  "loadedMs": 72.8288,
+  "initialRSS": 73089024,
+  "peakRSSKiB": 312368,
+  "processor": "Intel(R) Core(TM) Ultra 7 155H",
+  "processingMs": 40740.611000000004,
+  "ngram": {
+    "calls": 48110,
+    "totalMs": 1828.0977000001076,
+    "medianMs": 0.007100000000718865,
+    "p95Ms": 0.21709999999984575
+  },
+  "cached": {
+    "calls": 46748,
+    "totalMs": 1584.8601999999569,
+    "medianMs": 0.008300000001327135,
+    "p95Ms": 0.1790999999993801
+  },
+  "forward": {
+    "calls": 46351,
+    "totalMs": 3362.165899999502,
+    "medianMs": 0.04750000000058208,
+    "p95Ms": 0.2236000000000331
+  },
+  "forwardML": {
+    "calls": 46891,
+    "totalMs": 2700.941999999514,
+    "medianMs": 0.040899999999965075,
+    "p95Ms": 0.15579999999999927
+  },
+  "personal.first": {
+    "calls": 2800,
+    "totalMs": 5658.812500000072,
+    "medianMs": 1.741399999999885,
+    "p95Ms": 4.333599999999933
+  },
+  "personal.mark": {
+    "calls": 2611,
+    "totalMs": 3348.8348000000765,
+    "medianMs": 1.0100000000020373,
+    "p95Ms": 3.364399999998568
+  },
+  "personal.hint": {
+    "calls": 2607,
+    "totalMs": 2270.0408000000516,
+    "medianMs": 0.657999999999447,
+    "p95Ms": 2.4887000000016997
+  },
+  "frequency.first": {
+    "calls": 1400,
+    "totalMs": 662.331599999934,
+    "medianMs": 0.3951999999990221,
+    "p95Ms": 1.0341000000007625
+  },
+  "frequency.mark": {
+    "calls": 1396,
+    "totalMs": 458.24619999995775,
+    "medianMs": 0.25940000000264263,
+    "p95Ms": 0.7914999999993597
+  },
+  "frequency.hint": {
+    "calls": 1396,
+    "totalMs": 351.7459000000381,
+    "medianMs": 0.2007999999987078,
+    "p95Ms": 0.6620999999977357
+  },
+  "static.first": {
+    "calls": 1400,
+    "totalMs": 2940.8866000000507,
+    "medianMs": 1.7644000000000233,
+    "p95Ms": 4.6208000000042375
+  },
+  "static.mark": {
+    "calls": 1284,
+    "totalMs": 1686.4589000000506,
+    "medianMs": 1.0091000000029453,
+    "p95Ms": 3.50170000000071
+  },
+  "static.hint": {
+    "calls": 1282,
+    "totalMs": 1107.4186000000263,
+    "medianMs": 0.6399999999994179,
+    "p95Ms": 2.4606999999996333
+  },
+  "context.first": {
+    "calls": 1400,
+    "totalMs": 2879.307500000001,
+    "medianMs": 1.7551999999996042,
+    "p95Ms": 4.513099999996484
+  },
+  "context.mark": {
+    "calls": 1290,
+    "totalMs": 1614.838100000039,
+    "medianMs": 0.9791999999979453,
+    "p95Ms": 3.326099999998405
+  },
+  "context.hint": {
+    "calls": 1287,
+    "totalMs": 1081.870300000055,
+    "medianMs": 0.6186999999990803,
+    "p95Ms": 2.503899999996065
+  },
+  "likelihood.first": {
+    "calls": 1400,
+    "totalMs": 2715.070200000013,
+    "medianMs": 1.6640999999999622,
+    "p95Ms": 4.320700000000215
+  },
+  "likelihood.mark": {
+    "calls": 1285,
+    "totalMs": 1575.0222000001577,
+    "medianMs": 0.9441999999980908,
+    "p95Ms": 3.22979999999734
+  },
+  "likelihood.hint": {
+    "calls": 1283,
+    "totalMs": 1050.5470000000005,
+    "medianMs": 0.587600000000748,
+    "p95Ms": 2.399599999997008
+  },
+  "session": {
+    "calls": 576,
+    "totalMs": 387.03049999997893,
+    "medianMs": 0.5693000000028405,
+    "p95Ms": 1.30630000000383
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OwnWords · Correction replay</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;background:#f6f5f0;color:#202734;margin:0}
+main{max-width:1010px;margin:0 auto;padding:24px 5% 60px}header,nav,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}header{padding:12px 0 22px;border-bottom:1px solid #ccd3d3}header b{font-size:22px;letter-spacing:-1px}
+small,.label{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;color:#51576d}h1{font:normal clamp(36px,6vw,62px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:32px 0 8px}
+h2{font-size:21px;line-height:1.3;margin:4px 0 12px}p{max-width:75ch;margin:8px 0 20px}
+button{font:600 15px/1.3 system-ui;min-height:46px;padding:10px 16px;border:1px solid #bdc6cd;border-radius:8px;color:#263341;background:#fff;cursor:pointer}nav{justify-content:flex-start}button[aria-pressed=true]{background:#334483;color:white;border-color:#334483}
+button:hover{box-shadow:0 0 0 2px #9aaade}button:focus-visible,input:focus-visible{outline:3px solid #e38740;outline-offset:4px}
+section{padding:24px;margin:16px 0;background:white;border:1px solid #d8d9d8;border-radius:16px}
+#draft,#target{font:normal 24px/1.5 Georgia,serif}mark{background:#ffe0bf;border-radius:5px;color:#662e05;padding:1px 4px;text-decoration:underline;text-decoration-thickness:1px}
+#target{color:#225c4e}code{letter-spacing:2px;background:#f4f3ee;padding:2px 6px;overflow-wrap:anywhere}
+label{display:flex;align-items:center;gap:8px;font-weight:550;padding:9px 0}input[type=checkbox]{width:21px;height:21px;accent-color:#334483}
+ul{list-style:none;padding:0;margin:0}li{border:1px solid #ddd;padding:10px;margin:6px 0;border-radius:7px}li.ok{background:#e4f4eb;border-color:#8dbba7}li b{color:#105d47}output{display:block;padding:10px 0;font-weight:600}
+.line{display:grid;grid-template-columns:160px 1fr 88px;gap:10px;align-items:center;margin-top:14px;font-size:14px}.line i{height:15px;border-radius:3px;background:#5669b0;display:block}.line b{text-align:right}.line:last-child i{background:#7e8b96}
+footer{font-size:13px;color:#525d67}a{color:#354881}input[type=range]{max-width:42%;width:180px}
+@media(max-width:650px){section{padding:15px}.line{grid-template-columns:95px 1fr 68px}nav button{flex:1 0 41%}}
+</style>
+<main><header><b>OwnWords</b><small>Research replay / 48 replies</small></header>
+<h1>What did the writer mean?</h1><p>Initials leave room for several plausible replies. Explore how a writer can correct a suggestion without typing the entire sentence. Every example uses recorded predictions.</p>
+<nav id="examples" aria-label="Choose recorded example"></nav>
+<section><div class="row"><small id="case"></small><code id="cue"></code></div>
+<p id="context"></p><small>Closest draft · simulated writer marks mistakes</small><p id="draft"></p>
+<small>Writer’s target · visible only to the evaluator</small><p id="target"></p>
+<div class="row"><label><input id="extra" type="checkbox"> Add one letter per marked word</label><label><input id="history" type="checkbox" checked> Show the model the rejected draft</label></div>
+<p id="signal"></p><h2>Three recorded suggestions</h2><ul id="options"></ul>
+<output id="out" aria-live="polite"></output><small>Exact match after normalization · no speech or sending</small></section>
+<section><small>All 48 replies · ideal writer simulation</small><h2>More matches can still mean more work</h2>
+<p>Compare the cost of the four corrections. Each bar counts the initials, marking, extra letters, final spelling and confirmation. A shorter bar costs less.</p>
+<label>Review cost per suggestion set <input id="scan" type="range" min="0" max="10" value="0"><span id="price"></span></label>
+<div id="bars"></div><p id="key"></p>
+<footer>Scanning cost is hypothetical. Each repair strategy displays 68 sets. Manual repair shows 48. The word keyboard has different scanning and spacing assumptions. Real timing, fatigue and motor errors were not tested.</footer></section>
+<footer>Illustrative cases selected to show different outcomes. General reasoning agents supplied suggestions. No trained submission model runs here. Dialogue excerpts adapted from Keith Vertanen’s <a href="https://zenodo.org/records/23565608">Turk corpus</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Lowercased and tokenized. <a href="AAC_RESULTS.md">Study design and limitations</a>.</footer></main>
+<script>
+const data=/*DATA*/null;
+const el=k=>document.getElementById(k);
+const words=(node,arr,gold)=>{node.replaceChildren();arr.forEach((w,j)=>{const t=document.createElement(w===gold[j]?'span':'mark');t.textContent=w;node.append(t,' ')})};
+let index=0;
+const buttons=['What to eat','First impressions','Unusual word','Work'].map((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{index=i;render()};el('examples').append(b);return b});
+function render(){
+const r=data.records[index],more=el('extra').checked,history=el('history').checked,arm=more?(history?'feedback':'fresh'):(history?'marked':'masked');
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',index===i));
+el('case').textContent='Example '+r.index+' / last turn';el('cue').textContent=r.cue;el('context').textContent=r.context;
+words(el('draft'),r.draft,r.target);el('target').textContent=r.target.join(' ');
+el('signal').textContent='Visible clues · '+r.signals.map((w,i)=>w[0]==='='?w.slice(1):'['+(more?w:w[0])+']').join(' ');
+el('options').replaceChildren();
+for(const reply of r[arm]){let li=document.createElement('li');words(li,reply,r.target);if(reply.join(' ')===r.target.join(' ')){li.className='ok';let b=document.createElement('b');b.textContent=' ✓ Match';li.append(b)}el('options').append(li)}
+const o=r.obs[arm];el('out').textContent=(o.exact?'Target available':'Additional spelling needed')+' · '+o.actions+' actions, including '+o.suffix_actions+' fallback actions';
+const price=+el('scan').value;el('price').textContent=price+' actions';
+const s=data.summary;
+const entries=[['Marks only',s.masked],['Marks + draft',s.marked],['Extra letters',s.fresh],['Letters + draft',s.feedback],['Manual repair',{actions:s.spell,exact:s.initial_exact}]];
+el('bars').replaceChildren();
+for(const [k,m] of entries){let n=m.actions+price*(k==='Manual repair'?48:68);
+let d=document.createElement('div');d.className='line';let t=document.createElement('span');t.textContent=k;let i=document.createElement('i');i.style.width=(n/13.5)+'%';let b=document.createElement('b');b.textContent=n+' · '+m.exact+'/48';d.append(t,i,b);el('bars').append(d)}
+el('key').textContent='Labels give total action equivalents and exact replies available before fallback spelling. The separate cached word keyboard used 1,000 actions before any scanning charge.';
+}
+el('scan').oninput=el('extra').onchange=el('history').onchange=render;render()
+</script></html>

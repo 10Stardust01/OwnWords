@@ -1,0 +1,32 @@
+TSHL|One count per case, please. Check the final change on each first. Count it only if it left the case solved and someone on staff wrote it.
+TSHA|One count per case, please. Check every change on each. Count it if any one change left the case solved and someone on staff wrote it.
+PSA?|Across cases, count the people who raised them once apiece. Resolved records only. Automation is fine too.
+TSA?|Across cases, count tickets once apiece. Resolved records only. Automation is fine too.
+EAHL|Use the current end state for each case before selection. The number of entries written by humans is what I want, whatever state they left it in.
+E?HL|Use the current end state for each case before selection. The number of entries written by humans is what I want.
+?SAA|From the complete trail, keep resolved entries even if generated automatically. We still haven't picked the unit.
+?SHA|From the complete trail, keep resolved entries unless generated automatically. We still haven't picked the unit.
+PAAL|Defaults are per requester, solved only, all writers, entire history. Switch to each case's final snapshot first and include open ones.
+PSAL|Defaults are per requester, solved only, all writers, entire history. Switch to each case's final snapshot first.
+TS?L|Old spec said count edits by staff. Now start at the last touch of each ticket and give me the number of different tickets marked resolved.
+TSHL|Old spec said count edits by staff. Now start at the last touch of each ticket and give me the number of different tickets marked resolved by staff at that touch.
+P?HA|A bot could have done the last edit. Ignore bot changes themselves but look all the way back. Count each customer only once.
+P?HL|A bot could have done the last edit. Take only the last edit on each case, then discard bot changes. Count each customer only once.
+EAHA|Use one tally per update. A human write counts regardless of whether the issue was open or solved. Go through the entire log.
+TAHA|Use one tally per issue. A human write counts regardless of whether the issue was open or solved. Go through the entire log.
+E???|Our old rule was tickets that ended solved, manual changes only. Scrap it completely. What we want to measure now is the number of edits.
+????|Our old rule was tickets that ended solved, manual changes only. Scrap it completely. We haven't decided what we want to measure now.
+?A?A|Defaults are one per case, human only, solved only, full log. Remove the state restriction. Leave writer scope and counting unit undecided.
+?AAA|Defaults are one per case, human only, solved only, full log. Remove the state and writer restrictions. Leave counting unit undecided.
+PAAA|I want headcount of those who filed cases. Every line in the audit log is eligible without restrictions on writer or resolution.
+TAAA|I want the number of cases filed. Every line in the audit log is eligible without restrictions on writer or resolution.
+ESAL|Start with each case's last record. How many of these entries show solved? Don't care who or what put them there.
+ES?L|Start with each case's last record. How many of these entries show solved? We haven't agreed which authors qualify.
+TSAA|Default is to count tickets that have ever shown solved, whoever wrote the entry. Someone suggested final status only. We voted that change down.
+TSAL|Default is to count tickets that have ever shown solved, whoever wrote the entry. Someone suggested final status only. We voted that change through.
+P?A?|Give me people opening cases, counting a repeat filer just once, no matter whether the change came from an agent or a workflow.
+P?H?|Give me people opening cases, counting a repeat filer just once, provided the change came from an agent and not a workflow.
+?SHL|For each case, first remove all but its newest record. Then select those showing resolved that a person logged. Don't choose a counting unit yet.
+?S?L|For each case, first remove all but its newest record. Then select those showing resolved. Don't choose a counting unit yet.
+T?H?|The template counts customers based on all their human edits over the whole timeline in any status. Change to cases. Keep the author setting only, clear the other filters and time choice as undecided.
+TAH?|The template counts customers based on all their human edits over the whole timeline in any status. Change to cases. Keep the author and status settings, clear the time choice as undecided.

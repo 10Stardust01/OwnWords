@@ -1,0 +1,2114 @@
+{
+ "summary": {
+  "phrases": 48,
+  "round_two": 20,
+  "first": {
+   "exact_first": 22,
+   "exact_three": 28,
+   "distinct": 144,
+   "valid": 144,
+   "word_matches": 330,
+   "possible_by_mixing": 31,
+   "one_pass_actions": 767
+  },
+  "letters": 1545,
+  "words": 384,
+  "spell": 767,
+  "marks": 54,
+  "initial_exact": 28,
+  "fresh": {
+   "exact": 44,
+   "after": 5,
+   "actions": 588,
+   "suffix_actions": 48,
+   "with_scan": 792,
+   "repeats": 8
+  },
+  "feedback": {
+   "exact": 46,
+   "after": 4,
+   "actions": 573,
+   "suffix_actions": 33,
+   "with_scan": 777,
+   "repeats": 0
+  },
+  "masked": {
+   "exact": 41,
+   "after": 17,
+   "actions": 620,
+   "suffix_actions": 134,
+   "with_scan": 824,
+   "repeats": 31
+  },
+  "marked": {
+   "exact": 43,
+   "after": 11,
+   "actions": 572,
+   "suffix_actions": 86,
+   "with_scan": 776,
+   "repeats": 0
+  },
+  "paired": {
+   "fresh": 1,
+   "feedback": 3
+  },
+  "actions_saved_per_reply_bootstrap": [
+   2.0208333333333335,
+   6.479166666666667
+  ],
+  "fresh_minus_feedback": [
+   15,
+   -40,
+   71
+  ],
+  "masked_minus_marked": [
+   48,
+   -2,
+   113
+  ],
+  "marked_minus_feedback": [
+   -1,
+   -46,
+   55
+  ],
+  "q4": {
+   "exact_first": 0,
+   "exact_three": 0,
+   "distinct": 59,
+   "valid": 144,
+   "word_matches": 38,
+   "possible_by_mixing": 0,
+   "one_pass_actions": 2219,
+   "median_ms": 3649.5,
+   "truncated": 0
+  },
+  "few": {
+   "exact_first": 0,
+   "exact_three": 0,
+   "distinct": 0,
+   "valid": 0,
+   "word_matches": 0,
+   "possible_by_mixing": 0,
+   "one_pass_actions": 2361,
+   "median_ms": 2260.0
+  }
+ },
+ "observations": [
+  {
+   "i": 0,
+   "letters": 24,
+   "words": 5,
+   "initial_missed": 2,
+   "initial_exact": 0,
+   "spell": 21,
+   "marks": 2,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 16
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 16
+   },
+   "masked": {
+    "exact": 0,
+    "after": 2,
+    "suffix_actions": 15,
+    "repeats": 2,
+    "actions": 23,
+    "with_scan": 29
+   },
+   "marked": {
+    "exact": 0,
+    "after": 2,
+    "suffix_actions": 15,
+    "repeats": 0,
+    "actions": 23,
+    "with_scan": 29
+   }
+  },
+  {
+   "i": 1,
+   "letters": 17,
+   "words": 4,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 5,
+   "marks": 0,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   }
+  },
+  {
+   "i": 2,
+   "letters": 30,
+   "words": 8,
+   "initial_missed": 3,
+   "initial_exact": 0,
+   "spell": 22,
+   "marks": 3,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 2,
+    "actions": 15,
+    "with_scan": 21
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 15,
+    "with_scan": 21
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 2,
+    "actions": 12,
+    "with_scan": 18
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 12,
+    "with_scan": 18
+   }
+  },
+  {
+   "i": 3,
+   "letters": 26,
+   "words": 7,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 8,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 11
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 11
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 11
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 11
+   }
+  },
+  {
+   "i": 4,
+   "letters": 37,
+   "words": 10,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 11,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 14
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 14
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 14
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 14
+   }
+  },
+  {
+   "i": 5,
+   "letters": 44,
+   "words": 10,
+   "initial_missed": 1,
+   "initial_exact": 0,
+   "spell": 25,
+   "marks": 1,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 0,
+    "after": 1,
+    "suffix_actions": 13,
+    "repeats": 0,
+    "actions": 26,
+    "with_scan": 32
+   },
+   "feedback": {
+    "exact": 0,
+    "after": 1,
+    "suffix_actions": 13,
+    "repeats": 0,
+    "actions": 26,
+    "with_scan": 32
+   },
+   "masked": {
+    "exact": 0,
+    "after": 1,
+    "suffix_actions": 14,
+    "repeats": 1,
+    "actions": 26,
+    "with_scan": 32
+   },
+   "marked": {
+    "exact": 0,
+    "after": 1,
+    "suffix_actions": 14,
+    "repeats": 0,
+    "actions": 26,
+    "with_scan": 32
+   }
+  },
+  {
+   "i": 6,
+   "letters": 19,
+   "words": 4,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 5,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   }
+  },
+  {
+   "i": 7,
+   "letters": 33,
+   "words": 8,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 9,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 9,
+    "with_scan": 12
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 9,
+    "with_scan": 12
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 9,
+    "with_scan": 12
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 9,
+    "with_scan": 12
+   }
+  },
+  {
+   "i": 8,
+   "letters": 37,
+   "words": 10,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 11,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 14
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 14
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 14
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 14
+   }
+  },
+  {
+   "i": 9,
+   "letters": 27,
+   "words": 8,
+   "initial_missed": 3,
+   "initial_exact": 0,
+   "spell": 23,
+   "marks": 3,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 15,
+    "with_scan": 21
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 15,
+    "with_scan": 21
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 12,
+    "with_scan": 18
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 12,
+    "with_scan": 18
+   }
+  },
+  {
+   "i": 10,
+   "letters": 39,
+   "words": 11,
+   "initial_missed": 1,
+   "initial_exact": 0,
+   "spell": 16,
+   "marks": 1,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 14,
+    "with_scan": 20
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 14,
+    "with_scan": 20
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 1,
+    "actions": 13,
+    "with_scan": 19
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 13,
+    "with_scan": 19
+   }
+  },
+  {
+   "i": 11,
+   "letters": 40,
+   "words": 9,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 10,
+   "marks": 0,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   }
+  },
+  {
+   "i": 12,
+   "letters": 59,
+   "words": 12,
+   "initial_missed": 4,
+   "initial_exact": 0,
+   "spell": 40,
+   "marks": 4,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 21,
+    "with_scan": 27
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 21,
+    "with_scan": 27
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 4,
+    "actions": 17,
+    "with_scan": 23
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 17,
+    "with_scan": 23
+   }
+  },
+  {
+   "i": 13,
+   "letters": 17,
+   "words": 5,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 6,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   }
+  },
+  {
+   "i": 14,
+   "letters": 19,
+   "words": 5,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 6,
+   "marks": 0,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   }
+  },
+  {
+   "i": 15,
+   "letters": 30,
+   "words": 6,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 7,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   }
+  },
+  {
+   "i": 16,
+   "letters": 38,
+   "words": 11,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 12,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 12,
+    "with_scan": 15
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 12,
+    "with_scan": 15
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 12,
+    "with_scan": 15
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 12,
+    "with_scan": 15
+   }
+  },
+  {
+   "i": 17,
+   "letters": 32,
+   "words": 9,
+   "initial_missed": 1,
+   "initial_exact": 0,
+   "spell": 16,
+   "marks": 1,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 12,
+    "with_scan": 18
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 12,
+    "with_scan": 18
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 1,
+    "actions": 11,
+    "with_scan": 17
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 17
+   }
+  },
+  {
+   "i": 18,
+   "letters": 39,
+   "words": 8,
+   "initial_missed": 4,
+   "initial_exact": 0,
+   "spell": 32,
+   "marks": 4,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 17,
+    "with_scan": 23
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 17,
+    "with_scan": 23
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 13,
+    "with_scan": 19
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 13,
+    "with_scan": 19
+   }
+  },
+  {
+   "i": 19,
+   "letters": 26,
+   "words": 7,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 8,
+   "marks": 0,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 11
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 11
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 11
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 11
+   }
+  },
+  {
+   "i": 20,
+   "letters": 10,
+   "words": 3,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 4,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 4,
+    "with_scan": 7
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 4,
+    "with_scan": 7
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 4,
+    "with_scan": 7
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 4,
+    "with_scan": 7
+   }
+  },
+  {
+   "i": 21,
+   "letters": 46,
+   "words": 10,
+   "initial_missed": 2,
+   "initial_exact": 0,
+   "spell": 28,
+   "marks": 2,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 0,
+    "after": 2,
+    "suffix_actions": 15,
+    "repeats": 1,
+    "actions": 30,
+    "with_scan": 36
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 15,
+    "with_scan": 21
+   },
+   "masked": {
+    "exact": 0,
+    "after": 2,
+    "suffix_actions": 17,
+    "repeats": 2,
+    "actions": 30,
+    "with_scan": 36
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 13,
+    "with_scan": 19
+   }
+  },
+  {
+   "i": 22,
+   "letters": 63,
+   "words": 14,
+   "initial_missed": 7,
+   "initial_exact": 0,
+   "spell": 56,
+   "marks": 7,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 0,
+    "after": 1,
+    "suffix_actions": 7,
+    "repeats": 3,
+    "actions": 36,
+    "with_scan": 42
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 29,
+    "with_scan": 35
+   },
+   "masked": {
+    "exact": 0,
+    "after": 3,
+    "suffix_actions": 20,
+    "repeats": 5,
+    "actions": 42,
+    "with_scan": 48
+   },
+   "marked": {
+    "exact": 0,
+    "after": 4,
+    "suffix_actions": 25,
+    "repeats": 0,
+    "actions": 47,
+    "with_scan": 53
+   }
+  },
+  {
+   "i": 23,
+   "letters": 15,
+   "words": 4,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 5,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   }
+  },
+  {
+   "i": 24,
+   "letters": 53,
+   "words": 11,
+   "initial_missed": 1,
+   "initial_exact": 0,
+   "spell": 26,
+   "marks": 1,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 0,
+    "after": 1,
+    "suffix_actions": 13,
+    "repeats": 1,
+    "actions": 27,
+    "with_scan": 33
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 14,
+    "with_scan": 20
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 1,
+    "actions": 13,
+    "with_scan": 19
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 13,
+    "with_scan": 19
+   }
+  },
+  {
+   "i": 25,
+   "letters": 58,
+   "words": 17,
+   "initial_missed": 1,
+   "initial_exact": 0,
+   "spell": 22,
+   "marks": 1,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 20,
+    "with_scan": 26
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 20,
+    "with_scan": 26
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 1,
+    "actions": 19,
+    "with_scan": 25
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 19,
+    "with_scan": 25
+   }
+  },
+  {
+   "i": 26,
+   "letters": 22,
+   "words": 6,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 7,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   }
+  },
+  {
+   "i": 27,
+   "letters": 24,
+   "words": 6,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 7,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   }
+  },
+  {
+   "i": 28,
+   "letters": 63,
+   "words": 14,
+   "initial_missed": 9,
+   "initial_exact": 0,
+   "spell": 68,
+   "marks": 9,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 33,
+    "with_scan": 39
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 33,
+    "with_scan": 39
+   },
+   "masked": {
+    "exact": 0,
+    "after": 3,
+    "suffix_actions": 22,
+    "repeats": 2,
+    "actions": 46,
+    "with_scan": 52
+   },
+   "marked": {
+    "exact": 0,
+    "after": 2,
+    "suffix_actions": 16,
+    "repeats": 0,
+    "actions": 40,
+    "with_scan": 46
+   }
+  },
+  {
+   "i": 29,
+   "letters": 32,
+   "words": 8,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 9,
+   "marks": 0,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 9,
+    "with_scan": 12
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 9,
+    "with_scan": 12
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 9,
+    "with_scan": 12
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 9,
+    "with_scan": 12
+   }
+  },
+  {
+   "i": 30,
+   "letters": 27,
+   "words": 6,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 7,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   }
+  },
+  {
+   "i": 31,
+   "letters": 29,
+   "words": 6,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 7,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   }
+  },
+  {
+   "i": 32,
+   "letters": 29,
+   "words": 9,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 10,
+   "marks": 0,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   }
+  },
+  {
+   "i": 33,
+   "letters": 49,
+   "words": 12,
+   "initial_missed": 4,
+   "initial_exact": 0,
+   "spell": 41,
+   "marks": 4,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 21,
+    "with_scan": 27
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 21,
+    "with_scan": 27
+   },
+   "masked": {
+    "exact": 0,
+    "after": 3,
+    "suffix_actions": 23,
+    "repeats": 1,
+    "actions": 40,
+    "with_scan": 46
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 17,
+    "with_scan": 23
+   }
+  },
+  {
+   "i": 34,
+   "letters": 33,
+   "words": 10,
+   "initial_missed": 3,
+   "initial_exact": 0,
+   "spell": 25,
+   "marks": 3,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 17,
+    "with_scan": 23
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 17,
+    "with_scan": 23
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 14,
+    "with_scan": 20
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 14,
+    "with_scan": 20
+   }
+  },
+  {
+   "i": 35,
+   "letters": 33,
+   "words": 8,
+   "initial_missed": 2,
+   "initial_exact": 0,
+   "spell": 18,
+   "marks": 2,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 13,
+    "with_scan": 19
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 13,
+    "with_scan": 19
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 2,
+    "actions": 11,
+    "with_scan": 17
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 11,
+    "with_scan": 17
+   }
+  },
+  {
+   "i": 36,
+   "letters": 20,
+   "words": 5,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 6,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   }
+  },
+  {
+   "i": 37,
+   "letters": 15,
+   "words": 4,
+   "initial_missed": 1,
+   "initial_exact": 0,
+   "spell": 10,
+   "marks": 1,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 1,
+    "actions": 7,
+    "with_scan": 13
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 13
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 1,
+    "actions": 6,
+    "with_scan": 12
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 12
+   }
+  },
+  {
+   "i": 38,
+   "letters": 18,
+   "words": 4,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 5,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   }
+  },
+  {
+   "i": 39,
+   "letters": 39,
+   "words": 13,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 14,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 14,
+    "with_scan": 17
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 14,
+    "with_scan": 17
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 14,
+    "with_scan": 17
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 14,
+    "with_scan": 17
+   }
+  },
+  {
+   "i": 40,
+   "letters": 25,
+   "words": 4,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 5,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   }
+  },
+  {
+   "i": 41,
+   "letters": 13,
+   "words": 4,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 5,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 5,
+    "with_scan": 8
+   }
+  },
+  {
+   "i": 42,
+   "letters": 23,
+   "words": 5,
+   "initial_missed": 1,
+   "initial_exact": 0,
+   "spell": 11,
+   "marks": 1,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 14
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 8,
+    "with_scan": 14
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 1,
+    "actions": 7,
+    "with_scan": 13
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 13
+   }
+  },
+  {
+   "i": 43,
+   "letters": 22,
+   "words": 6,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 7,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 7,
+    "with_scan": 10
+   }
+  },
+  {
+   "i": 44,
+   "letters": 21,
+   "words": 5,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 6,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 6,
+    "with_scan": 9
+   }
+  },
+  {
+   "i": 45,
+   "letters": 30,
+   "words": 9,
+   "initial_missed": 0,
+   "initial_exact": 1,
+   "spell": 10,
+   "marks": 0,
+   "min_scan_candidates": 1,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 10,
+    "with_scan": 13
+   }
+  },
+  {
+   "i": 46,
+   "letters": 54,
+   "words": 10,
+   "initial_missed": 3,
+   "initial_exact": 0,
+   "spell": 34,
+   "marks": 3,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 17,
+    "with_scan": 23
+   },
+   "feedback": {
+    "exact": 0,
+    "after": 3,
+    "suffix_actions": 20,
+    "repeats": 0,
+    "actions": 37,
+    "with_scan": 43
+   },
+   "masked": {
+    "exact": 0,
+    "after": 3,
+    "suffix_actions": 23,
+    "repeats": 3,
+    "actions": 37,
+    "with_scan": 43
+   },
+   "marked": {
+    "exact": 0,
+    "after": 2,
+    "suffix_actions": 16,
+    "repeats": 0,
+    "actions": 30,
+    "with_scan": 36
+   }
+  },
+  {
+   "i": 47,
+   "letters": 46,
+   "words": 14,
+   "initial_missed": 1,
+   "initial_exact": 0,
+   "spell": 21,
+   "marks": 1,
+   "min_scan_candidates": 3,
+   "fresh": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 17,
+    "with_scan": 23
+   },
+   "feedback": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 17,
+    "with_scan": 23
+   },
+   "masked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 1,
+    "actions": 16,
+    "with_scan": 22
+   },
+   "marked": {
+    "exact": 1,
+    "after": 0,
+    "suffix_actions": 0,
+    "repeats": 0,
+    "actions": 16,
+    "with_scan": 22
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "status": "design_only_no_launch",
+  "approval": false,
+  "quote_credits": null,
+  "data_id": null,
+  "base_commit": null,
+  "model": "Qwen/Qwen3.5-2B",
+  "training_method": "instruction",
+  "data_format": "instruction",
+  "column_mapping": {
+    "prompt": "prompt",
+    "completion": "completion"
+  },
+  "max_iterations": 1,
+  "augmentation_domain_rows": 0,
+  "augmentation_general_rows": 0,
+  "hyperparams": {
+    "training_type": "lora",
+    "train_on_inputs": false
+  },
+  "requires": [
+    "Verify base revision and matched baseline",
+    "Audit any new returned drafts and preserve authored labels",
+    "Resolve final input hash, permitted upload and eligibility",
+    "Review Visualize findings and record any data change",
+    "Check effective hyperparameters and app order summary",
+    "Obtain specific authorization for launch and cap"
+  ]
+}

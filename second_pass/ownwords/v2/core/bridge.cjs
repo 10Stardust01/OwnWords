@@ -26,7 +26,7 @@ function validRequest(r) {
  !Array.isArray(r.slots)||r.slots.length>32||!Array.isArray(r.candidates))return false;
  if(!r.slots.every(s=>exact(s,slotKeys)&&id(s.id)&&(s.lock===null||lexical(s.lock))&&
  (s.prefix===''||lexical(s.prefix))&&strings(s.rejected,100,true)&&s.rejected.every(lexical)&&
- (s.lock===null||(norm(s.lock).startsWith(norm(s.prefix))&&!s.rejected.some(x=>norm(x)===norm(s.lock))))||
+ (s.lock===null||(norm(s.lock).startsWith(norm(s.prefix))&&!s.rejected.some(x=>norm(x)===norm(s.lock)))))||
  new Set(r.slots.map(s=>s.id)).size!==r.slots.length)return false;
  if(r.task==='compare'){
   return r.candidates.length===2&&r.candidates.every(c=>exact(c,['candidateId','text'])&&id(c.candidateId)&&text(c.text)&&c.text.length>0)

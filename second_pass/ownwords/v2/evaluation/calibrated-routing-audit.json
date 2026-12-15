@@ -1,0 +1,83 @@
+{
+  "stage": "exploratory cross-source historical guard fit and external replay; not fresh confirmation",
+  "calibration": {
+    "cases": 936,
+    "groups": 269,
+    "excludedMultiSlot": 140,
+    "minimumN": 30,
+    "guard": "mean minus 1.96 sample standard errors, heuristic",
+    "features": "task, input prefix length or number of word slots; no evaluation reference at runtime",
+    "prices": [
+      0,
+      0.25,
+      1
+    ],
+    "waitWeights": [
+      0,
+      0.5,
+      1,
+      2
+    ],
+    "oneProposal": true
+  },
+  "external": {
+    "cases": 800,
+    "groups": 200,
+    "scope": "previously observed external benchmark",
+    "default": {
+      "price": 0.25,
+      "waitWeight": 1,
+      "literal": 15.81125,
+      "base": 17.843096725,
+      "adapted": 17.5182552,
+      "fixed": 16.6375168491275,
+      "routed": 15.76909212815,
+      "routes": {
+        "literal": 732,
+        "count": 68,
+        "adapted": 0
+      }
+    },
+    "halfWait": {
+      "price": 0.25,
+      "waitWeight": 0.5,
+      "literal": 15.81125,
+      "fixed": 15.93532092456375,
+      "routed": 15.666811939075,
+      "routes": {
+        "literal": 664,
+        "count": 68,
+        "adapted": 68
+      }
+    },
+    "zeroWait": {
+      "price": 0.25,
+      "waitWeight": 0,
+      "literal": 15.81125,
+      "fixed": 15.233125,
+      "routed": 15.2096875,
+      "routes": {
+        "literal": 332,
+        "adapted": 468
+      }
+    }
+  },
+  "countContext": "stripped explicit Writer/Partner prefixes before count model to match runtime; rerun CPU predictions for historical and external",
+  "localVerification": "11 route tests passed; 9600 decisions matched Python aggregate route counts; historical/external archive predictions rescored against original fixtures; async tests added for CI",
+  "twoBRun": {
+    "id": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+    "statusAtLaunch": "running",
+    "model": "Qwen/Qwen3.5-2B",
+    "dataset": "cca0c313-0779-4edc-9960-9421ff89efb3",
+    "iterationsMax": 3,
+    "targetWinRate": 0.8,
+    "initialRecipe": "winning 4B recipe; AutoScientist may optimize subsequent iterations"
+  },
+  "limitations": [
+    "No actual asynchronous user-time savings measured; wait is a modeled cost.",
+    "Conservative default policy abstains on 91.5% of external cases; overall savings against literal are only about 0.27%.",
+    "No learned question policy or browser integration yet, no claim of personalized or multi-proposal benefit.",
+    "Mixed CPU/GPU timings; no independent prospective confirmation; no human efficacy claims.",
+    "Actual training credit charge not exposed by API."
+  ]
+}

@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {route}=require('./intervention.cjs');
+const request={task:'repair',text:'I want coffee.',slots:[{lock:'I',prefix:'i',rejected:[]},{lock:'want',prefix:'w',rejected:[]},{lock:null,prefix:'ch',rejected:['coffee']}],memory:[],limit:1,deadlineMs:1500};
+assert.equal(route(request).kind,'count');
+assert.equal(route(request,{waitWeight:0}).kind,'adapted');
+assert.equal(route(request,{waitWeight:0,available:['count']}).kind,'count');
+assert.equal(route(request,{available:['adapted']}).kind,'literal');
+assert.equal(route({...request,memory:['I want chai.']}).kind,'literal');
+assert.equal(route({...request,limit:3}).kind,'literal');
+assert.equal(route({...request,deadlineMs:1499}).kind,'literal');
+assert.equal(route({...request,slots:[...request.slots,{lock:null,prefix:'b',rejected:['bad'] }]}).kind,'literal');
+assert.equal(route(request,{inspectionPrice:.3}).kind,'literal');
+assert.equal(route(request,{inspectionPrice:1}).kind,'literal');
+assert.equal(route({...request,task:'complete',text:'I want ch',slots:[],deadlineMs:350}).kind,'literal');
+console.log('11 routing contract tests passed');

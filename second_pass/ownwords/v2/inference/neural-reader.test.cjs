@@ -48,6 +48,8 @@ const make=(fn,endpoint='http://127.0.0.1:18854/v1/chat/completions')=>createNeu
  assert(B.verifyResponse(base,r,artifact));assert.deepEqual(r.proposals.map(p=>p.text),['I want chai.']);
  assert.equal(calls[0].body.messages[0].content,prompt(base));
  assert.equal(calls[0].opt.redirect,'error');assert.equal(calls[0].body.n,3);
+ const newline=make(()=>({ok:true,json:async()=>({model:'ownwords-base',choices:[choice('I want chai.\r\n'),choice('I want chai. '),choice('I want\nchai.')]})}));
+ assert.deepEqual((await newline.propose(base)).proposals.map(p=>p.text),['I want chai.']);
  const wrong=make(()=>({ok:true,json:async()=>({model:'ownwords-adapted',choices:[choice('I want chai.')]})}));
  assert.equal((await wrong.propose(base)).status,'error');
  const late=make(()=>({ok:true,json:async()=>{now+=1600;return {model:'ownwords-base',choices:[choice('I want chai.')]};}}));

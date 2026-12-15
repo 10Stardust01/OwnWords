@@ -78,6 +78,10 @@ jobs:
         run: node second_pass/ownwords/v2/core/bridge.test.cjs
       - name: Neural reader and full train prompt parity
         run: node second_pass/ownwords/v2/inference/neural-reader.test.cjs
+      - name: Calibrated routing and nonblocking orchestration
+        run: |
+          node second_pass/ownwords/v2/core/intervention.test.cjs
+          node second_pass/ownwords/v2/core/async-intervention.test.cjs
       - name: Deterministic curriculum and lineage tests
         run: python -B second_pass/ownwords/v2/training/test_curriculum.py
       - name: Reviewed Adaptive Data pilot intake (synthetic fixtures)

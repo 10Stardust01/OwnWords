@@ -44,8 +44,10 @@ function createNeuralReader({endpoint,bindings,fetchImpl=globalThis.fetch,clock=
    if(data.model!==m.alias||!Array.isArray(data.choices))return envelope('error');
    const raw=data.choices.slice(0,cap), seen=new Set(),proposals=[];
    for(const c of raw){
-    const value=c?.message?.content;
-    // Never trim, normalize, repair, or reinterpret an invalid model output.
+    const rawText=c?.message?.content;
+    // Match the benchmark's narrow, symmetric terminal-CR/LF correction.
+    // No leading/trailing spaces, internal newline, or lexical repair is allowed.
+    const value=typeof rawText==='string'?rawText.replace(/[\r\n]+$/u,''):rawText;
     // No reasoning/tool calls are accepted as a message.
     if(c?.finish_reason!=='stop'||c?.message?.role!=='assistant'||c.message.tool_calls?.length||
        !B.legalCandidate(r,value)||seen.has(value))continue;

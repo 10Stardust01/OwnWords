@@ -1,0 +1,105 @@
+{
+  "status": "complete-external-source-replay-recomputed",
+  "experiment_id": "e3117050-8010-4e9a-bcff-73fda1c54700",
+  "source": "Taskmaster-1 written self-dialog official test split; external to fine-tuning corpus",
+  "sourceRevision": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
+  "sourceBlobHashesReported": {
+    "self-dialogs.json": "f1a1a3fd4bfb9cbb62d419f7964fb33291e0b2dd",
+    "train-dev-test/test.csv": "29b00f5ee4f7538b2670f32c0d85235b666c583d"
+  },
+  "selectionSeed": "ownwords-tm1-external-20261215-v1",
+  "artifactSha256": {
+    "zip": "69e13687515e688b0f0c6cd40df8967a26e8567d180eb0baa62c993fe100e2e6",
+    "results": "811ce4da15e47d71ed996fdfc8837da12793fce1e266811ab79d810c873fc5e8",
+    "fixture": "81d54c0cec8d1c256318bf54427d1535d395995fa65f142c9928861036dca8bc"
+  },
+  "fixtureCanonicalSha256": "2ca77ecb477a6c813bdbf70a74c517fe57b4521d9e5f738d3c8384b33f91c7bc",
+  "trainSha256": "d0bd8116408da76f33b96b4ecb45089922bb967fb118f9ac903a9abc5adb177f",
+  "adapterSha256": "f84d996726508d3d2f539894c3db9d4f504cec6fb16ee6f807dc53b3f1c54fb5",
+  "publicBaseRevision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "exactTrainingBaseRevisionVerified": false,
+  "protocol": "ow2-diagnostic-v2",
+  "cases": 800,
+  "groups": 200,
+  "rawResponses": 1600,
+  "verified": [
+    "ZIP CRC and both manifest digests",
+    "Canonical fixture digest, all 800 unique IDs and paired prompt hashes, matching references and task/group/tag labels",
+    "All 1600 raw response scores using notebook scorer and token counts",
+    "All reported summaries and 10000-draw cluster bootstrap",
+    "Frozen training file SHA256, 16384 unique training prompt hashes, zero exact external prompt overlap, also checked notebook embedded training hash list"
+  ],
+  "byTask": {
+    "initial": {
+      "n": 200,
+      "baseExact": 1,
+      "adaptedExact": 10,
+      "baseLegal": 153,
+      "adaptedLegal": 81,
+      "baseNonEchoLegal": 1,
+      "adaptedNonEchoLegal": 81
+    },
+    "marked": {
+      "n": 200,
+      "baseExact": 73,
+      "adaptedExact": 138,
+      "baseLegal": 155,
+      "adaptedLegal": 187
+    },
+    "prefix": {
+      "n": 200,
+      "baseExact": 78,
+      "adaptedExact": 150,
+      "baseLegal": 171,
+      "adaptedLegal": 180
+    },
+    "complete": {
+      "n": 200,
+      "baseExact": 60,
+      "adaptedExact": 136,
+      "baseLegal": 141,
+      "adaptedLegal": 188
+    }
+  },
+  "overall": {
+    "baseExact": 212,
+    "adaptedExact": 434,
+    "delta": 0.2775,
+    "baseLegal": 620,
+    "adaptedLegal": 636,
+    "baseNonEchoLegal": 468,
+    "adaptedNonEchoLegal": 636,
+    "baseInitialEcho": 161,
+    "adaptedInitialEcho": 0,
+    "rawExactBoth": 0,
+    "rawLegalBoth": 0
+  },
+  "paired": {
+    "adaptedOnly": 239,
+    "baseOnly": 17,
+    "bothCorrect": 195,
+    "neither": 349
+  },
+  "descriptiveClusterBootstrap": {
+    "lower": 0.23625,
+    "upper": 0.31875,
+    "groups": 200,
+    "draws": 10000,
+    "seed": 19412
+  },
+  "latencyMs": {
+    "baseMean": 1182.8871875,
+    "adaptedMean": 1439.72315,
+    "baseP95": 2045.55,
+    "adaptedP95": 2464.2
+  },
+  "limitations": [
+    "External dataset source not independently re-downloaded and selection replayed in this audit; notebook reports verified Git blob hashes. Fixture and outputs checked locally.",
+    "No proof against semantic overlap or pretraining exposure. Distinct dialogues not necessarily distinct people.",
+    "Reference matching does not establish intended meaning, real user benefit or clinical efficacy; synthetic errors.",
+    "All raw outputs terminated in newline; identical CR/LF-only normalization; strict raw scores retained.",
+    "Initial structural compliance decreases even as echoes disappear; initial exact recovery remains weak.",
+    "Latency regression 21.71% mean and 20.47% p95, fails relative latency gates.",
+    "No independent GPU rerun, matched control or interaction-effort measurement in this audit."
+  ]
+}

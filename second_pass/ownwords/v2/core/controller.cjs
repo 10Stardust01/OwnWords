@@ -2,33 +2,46 @@
 const B=require('./bridge.cjs');
 // Transport-independent writer state. UI events must call explicit methods.
 // Never treat a returned proposal or a model confidence as consent.
-function createController({artifact,model='base',idFactory=()=>Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}={}){
+function createController({artifact,model='base',clock=()=>globalThis.performance.now(),idFactory=()=>Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}={}){
  if(!B.digest(artifact)||!['base','adapted'].includes(model))throw new Error('invalid model identity');
  const copy=x=>structuredClone(x);
- let chain=null;
+ let chain=null,background=null;
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ function cancelBackground(){background=null;}
+ // Only an explicitly observed, single ASCII append in the same word may retain a lease.
+ function retain(text,task,slots,append){
+  if(!background||append!==true||s.review||s.display||clock()-background.start>3000||task!==s.task)return false;
+  const ascii=x=>/^[A-Za-z0-9]$/.test(x);
+  if(task==='complete')return text.startsWith(s.text)&&ascii(text.slice(s.text.length))&&B.completionBounds(s.text).prefix.length>0;
+  if(task!=='repair'||text!==s.text||s.slots.filter(x=>x.lock===null).length!==1)return false;
+  const i=s.slots.findIndex(x=>x.lock===null), before=s.slots[i].prefix, after=slots[i]?.prefix;
+  if(typeof after!=='string'||!after.startsWith(before)||!ascii(after.slice(before.length)))return false;
+  return same(slots,s.slots.map((x,j)=>j===i?{...x,prefix:after}:x));
+ }
  const literalOK=t=>typeof t==='string'&&t.length<=4096&&!/[\u0000-\u0008\u000b-\u001f\u007f]/u.test(t);
  function repairBans(text,i){return chain?.text===text?copy(chain.bans[i]||[]):[];}
  let s={revision:0,profileEpoch:0,modelEpoch:0,model,artifact,task:'complete',text:'',slots:[],context:[],memory:[],request:null,offers:[],review:null,display:null};
- const advance=()=>{s.revision++;s.request=null;s.offers=[];s.review=null;s.display=null;};
+ const advance=(keepBackground=false)=>{if(!keepBackground)cancelBackground();s.revision++;s.request=null;s.offers=[];s.review=null;s.display=null;};
  const snapshot=()=>copy(s);
  function invalidate(){if(!s.display)advance();return snapshot();}
  function requestShape(requestId,limit=3,deadlineMs=s.task==='complete'?350:1500){
   return {requestId,revision:s.revision,profileEpoch:s.profileEpoch,modelEpoch:s.modelEpoch,model:s.model,
    task:s.task,context:copy(s.context),text:s.text,slots:copy(s.slots),memory:copy(s.memory),limit,deadlineMs,candidates:[]};
  }
- function edit(text,{task='complete',slots=[]}={}){
+ function edit(text,{task='complete',slots=[],appendBackground=false}={}){
   if(!['complete','initial','repair'].includes(task))throw new Error('invalid task');
   if(s.display)throw new Error('display active');
-  advance();
   if(task==='repair')slots=slots.map((slot,i)=>slot.lock===null?{...slot,rejected:[...new Set([...repairBans(text,i),...slot.rejected])]}:slot);
   const probe={...requestShape('check'),text,task,slots};
-  if(!B.validRequest(probe))throw new Error('invalid edit');
+  if(!B.validRequest(probe)){advance();throw new Error('invalid edit');}
+  advance(retain(text,task,slots,appendBackground));
   if(chain?.text!==text||task==='initial')chain=null;
   s.text=text;s.task=task;s.slots=copy(slots);return snapshot();
  }
- function editLiteral(text,{resetRepair=false}={}){
+ function editLiteral(text,{resetRepair=false,appendBackground=false}={}){
   if(s.display)throw new Error('display active');
-  advance();if(!literalOK(text))throw new Error('unsupported literal');
+  if(!literalOK(text)){advance();throw new Error('unsupported literal');}
+  advance(!resetRepair&&retain(text,'complete',[],appendBackground));
   if(resetRepair||chain?.text!==text)chain=null;
   s.text=text;s.task='complete';s.slots=[];return snapshot();
  }
@@ -71,7 +84,7 @@ function createController({artifact,model='base',idFactory=()=>Array.from(global
  }
  function openReview(){
   if(s.task!=='complete'||!literalOK(s.text)||!s.text.trim()||s.display)return null;
-  s.request=null;s.offers=[];
+  cancelBackground();s.request=null;s.offers=[];
   s.review={nonce:idFactory(),literal:s.text,revision:s.revision,profileEpoch:s.profileEpoch,modelEpoch:s.modelEpoch};
   return copy(s.review);
  }
@@ -83,6 +96,27 @@ function createController({artifact,model='base',idFactory=()=>Array.from(global
     s.text!==s.review.literal)return null;
   const literal=s.review.literal;s.review=null;s.display=literal;return literal;
  }
+ // Background requests do not replace the foreground ticket, and never send saved phrases.
+ function beginBackground(neuralArtifact){
+  if(background||s.review||s.display||!B.digest(neuralArtifact))return null;
+  if(s.task==='complete'?B.completionBounds(s.text).prefix.length<1:s.task!=='repair'||s.slots.filter(x=>x.lock===null).length!==1)return null;
+  const r={...requestShape(idFactory(),1,3000),model:'adapted',memory:[]};
+  if(!B.validRequest(r))return null;
+  background={request:copy(r),artifact:neuralArtifact,start:clock()};return copy(r);
+ }
+ function finishBackground(requestId,response,{interactionLocked=true}={}){
+  if(!background||background.request.requestId!==requestId)return null;
+  const job=background;cancelBackground();
+  if(interactionLocked||s.review||s.display||s.offers.length||clock()-job.start>3000||!B.verifyResponse(job.request,response,job.artifact)||response.status!=='ok')return null;
+  const r=requestShape(idFactory(),1,3000), value=response.proposals[0].text;
+  if(!B.validRequest(r)||!B.legalCandidate(r,value))return null;
+  const i=r.slots.findIndex(x=>x.lock===null), prefix=i<0?B.completionBounds(r.text).prefix:r.slots[i].prefix;
+  const word=i<0?value:B.tokens(value)[i];
+  if(!word.startsWith(prefix)||Array.from(word).length-Array.from(prefix).length<2)return null;
+  // Fresh local ticket, not a relabelled neural response. The original digest was verified above.
+  s.request=r;s.offers=[{candidateId:'neural-1',text:value,logScore:null}];
+  return {request:copy(r),source:job.artifact};
+ }
  function rememberDisplayed(){
   if(s.display===null)return false;
   const memory=[...new Set([...s.memory,s.display])].slice(-100);
@@ -90,6 +124,6 @@ function createController({artifact,model='base',idFactory=()=>Array.from(global
   s.memory=memory;s.profileEpoch++;return true;
  }
  function nextMessage(){advance();chain=null;s.text='';s.task='complete';s.slots=[];s.context=[];return snapshot();}
- return Object.freeze({snapshot,edit,editLiteral,invalidate,repairBans,context,profile,changeModel,request,receive,accept,openReview,cancelReview,confirm,rememberDisplayed,nextMessage});
+ return Object.freeze({snapshot,edit,editLiteral,invalidate,repairBans,context,profile,changeModel,request,receive,accept,openReview,cancelReview,confirm,beginBackground,finishBackground,cancelBackground,rememberDisplayed,nextMessage});
 }
 module.exports={createController};

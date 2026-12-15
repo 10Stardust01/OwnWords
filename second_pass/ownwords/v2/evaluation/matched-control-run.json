@@ -1,0 +1,97 @@
+{
+  "stage": "control training succeeded; same-session three-arm GPU evaluation prepared but not executed",
+  "control": {
+    "id": "37d16e74-9036-40fc-915f-b610b0dde6cc",
+    "dataset_id": "81f50fce-13ef-4d9b-80b3-c28e61c6f62e",
+    "model": "Qwen/Qwen3.5-4B",
+    "status": "succeeded",
+    "created_at": "2026-12-15T16:42:53.445Z",
+    "completed_at": "2026-12-15T17:01:26.923Z",
+    "iterations_completed": 1,
+    "max_iterations": 1,
+    "target_win_rate": 0.7,
+    "best_win_rate": 0.7778,
+    "score_metric": "win_rate",
+    "best_accuracy": null,
+    "training_method": "instruction",
+    "alignment_dpo_fraction": null,
+    "best_hyperparams": {
+      "lora_r": 64,
+      "n_epochs": 3,
+      "batch_size": "max",
+      "lora_alpha": 128,
+      "lora_dropout": 0.05,
+      "min_lr_ratio": 0.1,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0001,
+      "max_grad_norm": 1,
+      "train_on_inputs": false,
+      "lr_scheduler_type": "cosine",
+      "scheduler_num_cycles": 0.5,
+      "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+      "training_type": "lora"
+    },
+    "column_mapping": {
+      "prompt": "original_prompt",
+      "completion": "original_completion"
+    },
+    "warm_start": null,
+    "download_available": true,
+    "error": null
+  },
+  "primaryRun": "e3117050-8010-4e9a-bcff-73fda1c54700",
+  "notebook": {
+    "filename": "OwnWords-Kaggle-matched-control.ipynb",
+    "sha256": "6436ca07b29a075b570b98a7eebeb2ae264ed59d30df341a7bc9505949ed0e3f",
+    "size": 2051571,
+    "delivery": "private notebook attachment, not committed",
+    "scoredGenerations": 5916,
+    "order": "external, diagnostic, historical; cycle six permutations of three arms within each suite"
+  },
+  "fixtures": {
+    "external": {
+      "n": 800,
+      "groups": 200,
+      "sha256": "2ca77ecb477a6c813bdbf70a74c517fe57b4521d9e5f738d3c8384b33f91c7bc",
+      "archivedExact": [
+        212,
+        434
+      ]
+    },
+    "diagnostic": {
+      "n": 96,
+      "groups": 24,
+      "sha256": "97c2351b4fe199ddd747db775faf1a1d4ce501ee73c2843060f7fde059824946",
+      "archivedExact": [
+        13,
+        42
+      ]
+    },
+    "historical": {
+      "n": 1076,
+      "groups": 269,
+      "sha256": "796e683e6057be67269c5d323daeda234d8c08c8bc6196eec89d302254f2ead8",
+      "archivedExact": [
+        228,
+        649
+      ]
+    }
+  },
+  "localValidation": {
+    "fixtureDigestMatch": true,
+    "all1972CaseIdsGroupsReferencesPromptHashesMatch": true,
+    "all3944ArchivedPredictionsRescored": true,
+    "bothFrozenTrainingFileDigestsMatch": true,
+    "exactPromptCollisionsBothCurricula": 0,
+    "scorerRegressionTests": "passed",
+    "notebookPythonSyntax": "passed excluding IPython install magics",
+    "threeArmSummaryMock": "passed for all suites using archived base output as MOCK control; no model inference performed"
+  },
+  "outputs": "ownwords-three-arm-evidence.zip, control-receipt.json, per-suite raw JSON + SHA256 manifest",
+  "limitations": [
+    "GPU execution requires user Kaggle environment and existing API secret. Control archive bytes and actual control performance not yet independently verified.",
+    "Provider internal win rates not necessarily comparable; no causal conclusion. Unknown exact provider base revision, split, seed; primary checkpoint selected through search.",
+    "Actual credit charge unknown. No new training or publication performed."
+  ]
+}

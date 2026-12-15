@@ -3,7 +3,7 @@
 <title>OwnWords · Writer</title>
 <link rel="stylesheet" href="editor.css">
 <main>
-<header><div class="brand">OwnWords<span>Write at your own pace.</span></div><span id="engine">Local count model</span></header>
+<header><div class="brand">OwnWords<span>Write at your own pace.</span></div><span id="engine">Local selective prediction</span></header>
 <section aria-labelledby="compose-title" class="panel">
 <h1 id="compose-title">Your words, your way.</h1>
 <div class="row"><label for="mode">Writing mode</label><select id="mode"><option value="complete">Full text</option><option value="initial">Initials</option></select><button id="undo">Undo</button></div>
@@ -12,7 +12,7 @@
 <div id="repair" class="row" aria-label="Words to replace"></div>
 <div class="row"><button id="mark">Repair words</button><button id="literal" hidden>Return to full text</button><button id="review" class="primary">Review message</button></div>
 </section>
-<section class="panel" aria-labelledby="suggestions-title"><h2 id="suggestions-title">Suggestions</h2><p id="status" role="status" aria-live="polite">Start typing. Suggestions are optional.</p><div id="offers" class="offers"></div></section>
+<section class="panel" aria-labelledby="suggestions-title"><h2 id="suggestions-title">Suggestions</h2><p id="status" role="status" aria-live="polite">Start typing. Suggestions are optional.</p><label for="prediction">Suggestion policy</label><select id="prediction"><option value="0.25">Selective (balanced)</option><option value="0.05">More suggestions</option><option value="1">Fewer suggestions</option><option value="cache">Simple predictor</option><option value="off">No suggestions</option></select><div id="offers" class="offers"></div></section>
 <section class="panel" aria-labelledby="keyboard-title"><h2 id="keyboard-title">Keyboard</h2><div id="keyboard"></div></section>
 <details class="panel"><summary>Personal phrases</summary><p>Only phrases you explicitly save here are remembered for this session.</p><ul id="phrases"></ul><button id="clear-memory">Clear saved phrases</button></details>
 <dialog id="confirm-dialog" aria-labelledby="review-title"><h2 id="review-title">Check your exact message</h2><p id="review-text" class="message"></p><label><input type="checkbox" id="save"> Save this phrase for this session</label><div class="row"><button id="cancel">Keep editing</button><button class="primary" id="show">Show this message</button></div></dialog>

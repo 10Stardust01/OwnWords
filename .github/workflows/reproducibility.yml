@@ -84,6 +84,7 @@ jobs:
           node second_pass/ownwords/v2/core/async-intervention.test.cjs
           node second_pass/ownwords/v2/core/background.test.cjs
           node second_pass/ownwords/v2/ui/window.test.cjs
+          node second_pass/ownwords/v2/training/paired-format.cjs --check
           node second_pass/ownwords/v2/inference/replacement.test.cjs
           node second_pass/ownwords/v2/ui/broker.test.cjs
       - name: Deterministic curriculum and lineage tests

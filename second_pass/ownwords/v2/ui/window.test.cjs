@@ -85,5 +85,11 @@ for(const reset of [
  doc.keydown(e);button=new El();doc.keyup(e);assert.equal(count,0);
  doc.keydown(e);doc.keyup(e);doc.keydown(e);doc.keyup(e);assert.equal(count,1);
  doc.keydown(e);win.blur();doc.keyup(e);assert(!scan.active());assert.equal(count,1);
+ const pointer={isTrusted:true,isPrimary:true,button:0,pointerId:7,detail:1};
+ toggle.click(e);toggle.pointerdown(pointer);assert(!scan.active());
+ time+=1000;step();toggle.click(pointer);assert(!scan.active());
+ toggle.pointerdown(pointer);toggle.click(pointer);assert(scan.active());
+ toggle.pointerdown(pointer);assert(!scan.active()); // lost click
+ toggle.click({...e,detail:0,pointerId:-1});assert(scan.active());
 }
 console.log('Arbitration windows, stale and duplicate responses, clocks, access locks and effort gates passed.');

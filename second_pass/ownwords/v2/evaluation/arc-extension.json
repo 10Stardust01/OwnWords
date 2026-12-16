@@ -1,0 +1,2473 @@
+{
+  "mode": "extension",
+  "flags": [
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18785",
+    "--alias",
+    "ownwords-2b",
+    "-c",
+    "2048",
+    "-np",
+    "1",
+    "-t",
+    "4",
+    "-ngl",
+    "99",
+    "--reasoning",
+    "off",
+    "--reasoning-budget",
+    "0",
+    "--no-webui",
+    "--device",
+    "Vulkan0",
+    "--verbosity",
+    "4"
+  ],
+  "gguf": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950",
+  "binary": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+  "tpl": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+  "rows": [
+    {
+      "id": "fresh-09/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 766,
+      "raw": "Collect it on Wednesday, not Monday.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 101,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-09/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 727,
+      "raw": "Collect it on Wednesday, not Monday.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 101,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-09/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 360,
+      "raw": " Wednesday",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 104,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " Wednesday",
+          -0.12951482832431793
+        ],
+        [
+          " Saturday",
+          -3.3473150730133057
+        ],
+        [
+          " Week",
+          -3.383066177368164
+        ],
+        [
+          " Sunday",
+          -4.02458381652832
+        ],
+        [
+          " Weekend",
+          -4.3497161865234375
+        ],
+        [
+          " Monday",
+          -4.631385803222656
+        ],
+        [
+          " Friday",
+          -5.269269943237305
+        ],
+        [
+          " Thursday",
+          -6.225282669067383
+        ],
+        [
+          " Wed",
+          -6.377124786376953
+        ],
+        [
+          "Wednesday",
+          -7.1344146728515625
+        ],
+        [
+          " Tuesday",
+          -8.015506744384766
+        ],
+        [
+          " Weekly",
+          -8.67465591430664
+        ]
+      ]
+    },
+    {
+      "id": "fresh-09/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 356,
+      "raw": " Wednesday",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 104,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " Wednesday",
+          -0.08091389387845993
+        ],
+        [
+          " Week",
+          -3.2175145149230957
+        ],
+        [
+          " Saturday",
+          -4.53281831741333
+        ],
+        [
+          " Weekend",
+          -4.689209461212158
+        ],
+        [
+          " Monday",
+          -5.147568225860596
+        ],
+        [
+          " Sunday",
+          -5.643509387969971
+        ],
+        [
+          " Wed",
+          -5.800800800323486
+        ],
+        [
+          " Friday",
+          -6.6176533699035645
+        ],
+        [
+          "Wednesday",
+          -7.2882981300354
+        ],
+        [
+          " We",
+          -7.291767597198486
+        ],
+        [
+          " Thursday",
+          -7.36478853225708
+        ],
+        [
+          " Weekly",
+          -7.873751163482666
+        ]
+      ]
+    },
+    {
+      "id": "fresh-10/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 375,
+      "raw": " medium",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 103,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " medium",
+          -0.06439515948295593
+        ],
+        [
+          " middle",
+          -4.166192054748535
+        ],
+        [
+          " mini",
+          -4.275920391082764
+        ],
+        [
+          " miniature",
+          -4.811463356018066
+        ],
+        [
+          " mid",
+          -4.982296943664551
+        ],
+        [
+          " minus",
+          -6.943292617797852
+        ],
+        [
+          " regular",
+          -7.06218147277832
+        ],
+        [
+          " men",
+          -7.08448600769043
+        ],
+        [
+          " massive",
+          -7.394671440124512
+        ],
+        [
+          " magn",
+          -7.537570953369141
+        ],
+        [
+          " medi",
+          -7.652714729309082
+        ],
+        [
+          " plus",
+          -7.706228733062744
+        ]
+      ]
+    },
+    {
+      "id": "fresh-10/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 312,
+      "raw": " medium",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 103,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " medium",
+          -0.044979192316532135
+        ],
+        [
+          " mini",
+          -4.724143981933594
+        ],
+        [
+          " middle",
+          -4.817911148071289
+        ],
+        [
+          " miniature",
+          -5.178949356079102
+        ],
+        [
+          " men",
+          -5.814263343811035
+        ],
+        [
+          " mid",
+          -6.180841445922852
+        ],
+        [
+          " medi",
+          -6.371913909912109
+        ],
+        [
+          " mens",
+          -6.968238830566406
+        ],
+        [
+          " regular",
+          -7.008024215698242
+        ],
+        [
+          " mega",
+          -7.043397903442383
+        ],
+        [
+          " median",
+          -7.328935623168945
+        ],
+        [
+          " messenger",
+          -7.588874816894531
+        ]
+      ]
+    },
+    {
+      "id": "fresh-10/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 554,
+      "raw": "I would prefer the medium size.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 99,
+      "cached": 0,
+      "generated": 8
+    },
+    {
+      "id": "fresh-10/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 547,
+      "raw": "I would prefer the medium size.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 99,
+      "cached": 0,
+      "generated": 8
+    },
+    {
+      "id": "fresh-11/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 623,
+      "raw": "Ask Rajesh to introduce the speaker.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 101,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-11/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 596,
+      "raw": "Ask Rohan to introduce the speaker.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 101,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-11/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 304,
+      "raw": " Raj",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 102,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " Raj",
+          -1.007031798362732
+        ],
+        [
+          " Rahul",
+          -1.5922825336456299
+        ],
+        [
+          " Roh",
+          -2.7053158283233643
+        ],
+        [
+          " Richard",
+          -2.7706217765808105
+        ],
+        [
+          " Robert",
+          -2.94512677192688
+        ],
+        [
+          " Ram",
+          -3.612126588821411
+        ],
+        [
+          " Rachel",
+          -3.647404909133911
+        ],
+        [
+          " R",
+          -3.9937756061553955
+        ],
+        [
+          " Robin",
+          -4.066400051116943
+        ],
+        [
+          " Rick",
+          -4.072208881378174
+        ],
+        [
+          " Ran",
+          -4.1549906730651855
+        ],
+        [
+          " Ron",
+          -4.260758876800537
+        ]
+      ]
+    },
+    {
+      "id": "fresh-11/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 282,
+      "raw": " Roh",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 102,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " Roh",
+          -1.1456998586654663
+        ],
+        [
+          " Robert",
+          -1.89499032497406
+        ],
+        [
+          " Raj",
+          -2.283687114715576
+        ],
+        [
+          " Ron",
+          -2.5359299182891846
+        ],
+        [
+          " Robin",
+          -2.9322502613067627
+        ],
+        [
+          " Rahul",
+          -3.3026821613311768
+        ],
+        [
+          " Rob",
+          -3.3836681842803955
+        ],
+        [
+          " Ro",
+          -3.9416699409484863
+        ],
+        [
+          " Roberto",
+          -4.012479305267334
+        ],
+        [
+          " Rose",
+          -4.166837215423584
+        ],
+        [
+          " R",
+          -4.2598557472229
+        ],
+        [
+          " Ronnie",
+          -4.660987377166748
+        ]
+      ]
+    },
+    {
+      "id": "fresh-12/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 324,
+      "raw": " without",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 103,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " without",
+          -0.6038086414337158
+        ],
+        [
+          " with",
+          -0.7924416065216064
+        ],
+        [
+          " while",
+          -8.470854759216309
+        ],
+        [
+          ",",
+          -9.596545219421387
+        ],
+        [
+          " white",
+          -9.766963005065918
+        ],
+        [
+          " when",
+          -10.269198417663574
+        ],
+        [
+          " and",
+          -10.655779838562012
+        ],
+        [
+          " for",
+          -11.6337308883667
+        ],
+        [
+          " to",
+          -11.707016944885254
+        ],
+        [
+          " which",
+          -11.871567726135254
+        ],
+        [
+          " warm",
+          -11.920892715454102
+        ],
+        [
+          " whe",
+          -12.13782787322998
+        ]
+      ]
+    },
+    {
+      "id": "fresh-12/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 342,
+      "raw": " with",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 103,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " with",
+          -0.46274369955062866
+        ],
+        [
+          " without",
+          -0.9950599074363708
+        ],
+        [
+          " while",
+          -7.932609558105469
+        ],
+        [
+          " white",
+          -8.953897476196289
+        ],
+        [
+          ",",
+          -9.960700035095215
+        ],
+        [
+          " and",
+          -10.840511322021484
+        ],
+        [
+          " when",
+          -10.844151496887207
+        ],
+        [
+          " wit",
+          -11.296262741088867
+        ],
+        [
+          " to",
+          -11.338432312011719
+        ],
+        [
+          " will",
+          -11.400611877441406
+        ],
+        [
+          " which",
+          -11.482812881469727
+        ],
+        [
+          " for",
+          -11.56082820892334
+        ]
+      ]
+    },
+    {
+      "id": "fresh-12/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 570,
+      "raw": "I want tea without any sugar.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 100,
+      "cached": 0,
+      "generated": 8
+    },
+    {
+      "id": "fresh-12/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 593,
+      "raw": "I want tea with a little sugar.",
+      "stop": "stop",
+      "legal": false,
+      "exact": false,
+      "processed": 100,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-13/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 590,
+      "raw": "Let's watch the wildlife documentary.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 100,
+      "cached": 0,
+      "generated": 8
+    },
+    {
+      "id": "fresh-13/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 575,
+      "raw": "Let's watch the wildlife documentary.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 100,
+      "cached": 0,
+      "generated": 8
+    },
+    {
+      "id": "fresh-13/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 309,
+      "raw": " wildlife",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 104,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " wildlife",
+          -0.5769916772842407
+        ],
+        [
+          " wolf",
+          -2.1769347190856934
+        ],
+        [
+          " water",
+          -2.438476324081421
+        ],
+        [
+          " war",
+          -2.7958598136901855
+        ],
+        [
+          " wild",
+          -3.5396640300750732
+        ],
+        [
+          " world",
+          -3.7283856868743896
+        ],
+        [
+          " whale",
+          -4.479917049407959
+        ],
+        [
+          " w",
+          -4.621928691864014
+        ],
+        [
+          " wonder",
+          -5.200822353363037
+        ],
+        [
+          " documentary",
+          -5.388883113861084
+        ],
+        [
+          " new",
+          -5.486473560333252
+        ],
+        [
+          " wrestling",
+          -5.70656156539917
+        ]
+      ]
+    },
+    {
+      "id": "fresh-13/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 312,
+      "raw": " wildlife",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 104,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " wildlife",
+          -0.08100257068872452
+        ],
+        [
+          " water",
+          -4.3833699226379395
+        ],
+        [
+          " wild",
+          -4.394642353057861
+        ],
+        [
+          " wolf",
+          -4.9241509437561035
+        ],
+        [
+          " war",
+          -5.636738300323486
+        ],
+        [
+          " Wildlife",
+          -5.984237194061279
+        ],
+        [
+          " wi",
+          -6.026551723480225
+        ],
+        [
+          " winter",
+          -6.042293071746826
+        ],
+        [
+          " w",
+          -6.148104190826416
+        ],
+        [
+          " white",
+          -6.332630634307861
+        ],
+        [
+          " winning",
+          -6.375386714935303
+        ],
+        [
+          " wil",
+          -6.45475435256958
+        ]
+      ]
+    },
+    {
+      "id": "fresh-14/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 333,
+      "raw": " laptop",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 100,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " laptop",
+          -0.4412069320678711
+        ],
+        [
+          " lamp",
+          -1.9824094772338867
+        ],
+        [
+          " light",
+          -2.3622007369995117
+        ],
+        [
+          " lights",
+          -2.501784324645996
+        ],
+        [
+          " lighting",
+          -3.7018232345581055
+        ],
+        [
+          " lamps",
+          -5.524167060852051
+        ],
+        [
+          " lantern",
+          -6.074166297912598
+        ],
+        [
+          " laser",
+          -6.641985893249512
+        ],
+        [
+          " computer",
+          -7.021735191345215
+        ],
+        [
+          " ladder",
+          -7.19091796875
+        ],
+        [
+          " lightning",
+          -7.2055463790893555
+        ],
+        [
+          " LED",
+          -7.576787948608398
+        ]
+      ]
+    },
+    {
+      "id": "fresh-14/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 313,
+      "raw": " laptop",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 100,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " laptop",
+          -0.437366783618927
+        ],
+        [
+          " lamp",
+          -1.428200125694275
+        ],
+        [
+          " light",
+          -3.21883225440979
+        ],
+        [
+          " lights",
+          -3.3208203315734863
+        ],
+        [
+          " lighting",
+          -4.6099114418029785
+        ],
+        [
+          " lamps",
+          -4.924971103668213
+        ],
+        [
+          " lantern",
+          -5.631998538970947
+        ],
+        [
+          " laser",
+          -5.699863910675049
+        ],
+        [
+          " ladder",
+          -6.0713582038879395
+        ],
+        [
+          " lawyer",
+          -6.97791051864624
+        ],
+        [
+          " last",
+          -7.015700817108154
+        ],
+        [
+          " computer",
+          -7.363363742828369
+        ]
+      ]
+    },
+    {
+      "id": "fresh-14/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 560,
+      "raw": "My laptop needs a replacement battery.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 99,
+      "cached": 0,
+      "generated": 8
+    },
+    {
+      "id": "fresh-14/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 570,
+      "raw": "My laptop needs a replacement battery.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 99,
+      "cached": 0,
+      "generated": 8
+    },
+    {
+      "id": "fresh-15/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 550,
+      "raw": "Please show me platform seven.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 98,
+      "cached": 0,
+      "generated": 7
+    },
+    {
+      "id": "fresh-15/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 515,
+      "raw": "Please show me platform seven.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 98,
+      "cached": 0,
+      "generated": 7
+    },
+    {
+      "id": "fresh-15/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 291,
+      "raw": " seven",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 102,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " seven",
+          -0.08917936682701111
+        ],
+        [
+          " five",
+          -3.161403179168701
+        ],
+        [
+          " six",
+          -4.113637447357178
+        ],
+        [
+          " seventeen",
+          -5.4151740074157715
+        ],
+        [
+          " four",
+          -5.506343364715576
+        ],
+        [
+          " seventy",
+          -5.570071697235107
+        ],
+        [
+          " eight",
+          -5.9252448081970215
+        ],
+        [
+          " seventh",
+          -6.002641201019287
+        ],
+        [
+          " Seven",
+          -6.870982646942139
+        ],
+        [
+          " nine",
+          -7.0726542472839355
+        ],
+        [
+          "seven",
+          -7.222728252410889
+        ],
+        [
+          " three",
+          -7.665293216705322
+        ]
+      ]
+    },
+    {
+      "id": "fresh-15/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 301,
+      "raw": " seven",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 102,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " seven",
+          -0.05212604999542236
+        ],
+        [
+          " five",
+          -4.13306999206543
+        ],
+        [
+          " six",
+          -4.524799346923828
+        ],
+        [
+          " seventy",
+          -4.884489059448242
+        ],
+        [
+          " seventeen",
+          -5.192869186401367
+        ],
+        [
+          " eight",
+          -6.228853225708008
+        ],
+        [
+          " seventh",
+          -6.256654739379883
+        ],
+        [
+          " four",
+          -6.80125617980957
+        ],
+        [
+          "seven",
+          -6.833961486816406
+        ],
+        [
+          " Seven",
+          -7.139822006225586
+        ],
+        [
+          " nine",
+          -7.185497283935547
+        ],
+        [
+          " sixty",
+          -7.869810104370117
+        ]
+      ]
+    },
+    {
+      "id": "fresh-16/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 341,
+      "raw": " medicine",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 106,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " medicine",
+          -0.8234729766845703
+        ],
+        [
+          " mud",
+          -2.43068790435791
+        ],
+        [
+          " magnetic",
+          -2.641082763671875
+        ],
+        [
+          " mesh",
+          -2.863884925842285
+        ],
+        [
+          " metal",
+          -3.3798561096191406
+        ],
+        [
+          " microwave",
+          -3.547697067260742
+        ],
+        [
+          " middle",
+          -3.5926876068115234
+        ],
+        [
+          " makeup",
+          -3.8166065216064453
+        ],
+        [
+          " magnet",
+          -4.063714981079102
+        ],
+        [
+          " mailbox",
+          -4.434309005737305
+        ],
+        [
+          " master",
+          -4.502410888671875
+        ],
+        [
+          " mirror",
+          -4.624427795410156
+        ]
+      ]
+    },
+    {
+      "id": "fresh-16/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 292,
+      "raw": " medicine",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 106,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " medicine",
+          -1.743919014930725
+        ],
+        [
+          " mid",
+          -1.9745821952819824
+        ],
+        [
+          " microwave",
+          -2.06626296043396
+        ],
+        [
+          " mirror",
+          -2.0983827114105225
+        ],
+        [
+          " middle",
+          -2.409451961517334
+        ],
+        [
+          " magnetic",
+          -3.175783634185791
+        ],
+        [
+          " mud",
+          -3.2579970359802246
+        ],
+        [
+          " mini",
+          -3.7419590950012207
+        ],
+        [
+          " mirrored",
+          -4.178460597991943
+        ],
+        [
+          " mesh",
+          -4.35840368270874
+        ],
+        [
+          " midterm",
+          -4.604207515716553
+        ],
+        [
+          " misc",
+          -4.841305255889893
+        ]
+      ]
+    },
+    {
+      "id": "fresh-16/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 590,
+      "raw": "Put the markers in the medicine drawer.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 101,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-16/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 593,
+      "raw": "Put the markers in the medicine drawer.",
+      "stop": "stop",
+      "legal": false,
+      "exact": false,
+      "processed": 101,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-17/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 629,
+      "raw": "I would like some water, please.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 100,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-17/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 585,
+      "raw": "I would like some water, please.",
+      "stop": "stop",
+      "legal": false,
+      "exact": false,
+      "processed": 100,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-17/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 296,
+      "raw": " some",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 103,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " some",
+          -0.13336901366710663
+        ],
+        [
+          " sparkling",
+          -2.97053861618042
+        ],
+        [
+          " water",
+          -4.700954914093018
+        ],
+        [
+          " sweet",
+          -4.809325695037842
+        ],
+        [
+          " soda",
+          -5.050638675689697
+        ],
+        [
+          " star",
+          -5.446784496307373
+        ],
+        [
+          " salt",
+          -5.681959629058838
+        ],
+        [
+          " sake",
+          -5.813258647918701
+        ],
+        [
+          " s",
+          -5.937331676483154
+        ],
+        [
+          " simple",
+          -6.172069072723389
+        ],
+        [
+          " soft",
+          -6.2826828956604
+        ],
+        [
+          " sugar",
+          -6.349018573760986
+        ]
+      ]
+    },
+    {
+      "id": "fresh-17/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 312,
+      "raw": " some",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 103,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " some",
+          -0.7375214695930481
+        ],
+        [
+          " sparkling",
+          -0.9169190526008606
+        ],
+        [
+          " sp",
+          -3.5162432193756104
+        ],
+        [
+          " water",
+          -4.412045955657959
+        ],
+        [
+          " spring",
+          -4.454646587371826
+        ],
+        [
+          " spark",
+          -4.591380596160889
+        ],
+        [
+          " spa",
+          -5.480119228363037
+        ],
+        [
+          " sprite",
+          -5.9246039390563965
+        ],
+        [
+          "spark",
+          -6.001132488250732
+        ],
+        [
+          " spiked",
+          -6.0442023277282715
+        ],
+        [
+          " sweet",
+          -6.235411167144775
+        ],
+        [
+          " spicy",
+          -6.329736232757568
+        ]
+      ]
+    },
+    {
+      "id": "fresh-18/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 321,
+      "raw": " quiet",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 105,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " quiet",
+          -0.7180296778678894
+        ],
+        [
+          " queen",
+          -1.60330069065094
+        ],
+        [
+          " queue",
+          -2.6958587169647217
+        ],
+        [
+          " quick",
+          -3.1428134441375732
+        ],
+        [
+          " Queen",
+          -4.186703205108643
+        ],
+        [
+          " quarter",
+          -4.198122501373291
+        ],
+        [
+          " least",
+          -4.573503017425537
+        ],
+        [
+          " quar",
+          -4.624745845794678
+        ],
+        [
+          " quadr",
+          -5.005452632904053
+        ],
+        [
+          " largest",
+          -5.090946674346924
+        ],
+        [
+          " quickest",
+          -5.098517417907715
+        ],
+        [
+          " qu",
+          -5.237635135650635
+        ]
+      ]
+    },
+    {
+      "id": "fresh-18/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 305,
+      "raw": " quiet",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 105,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " quiet",
+          -0.9644715785980225
+        ],
+        [
+          " queen",
+          -2.009669065475464
+        ],
+        [
+          " queue",
+          -2.2285573482513428
+        ],
+        [
+          " quick",
+          -2.920013189315796
+        ],
+        [
+          " least",
+          -3.536811590194702
+        ],
+        [
+          " largest",
+          -3.738647222518921
+        ],
+        [
+          " Queen",
+          -4.087361812591553
+        ],
+        [
+          " quickest",
+          -4.410861492156982
+        ],
+        [
+          " quarter",
+          -4.474339962005615
+        ],
+        [
+          " quadr",
+          -4.507474422454834
+        ],
+        [
+          " qu",
+          -4.567216396331787
+        ],
+        [
+          " shortest",
+          -4.771914005279541
+        ]
+      ]
+    },
+    {
+      "id": "fresh-18/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 569,
+      "raw": "I'd prefer the quiet exhibition room.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 101,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-18/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 600,
+      "raw": "I'd prefer the quiet exhibition room.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 101,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-19/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 683,
+      "raw": "No, leave the hallway light on.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 102,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-19/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 686,
+      "raw": "No, leave the hallway light on.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 102,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-19/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 358,
+      "raw": " hallway",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 106,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " hallway",
+          -0.29169923067092896
+        ],
+        [
+          " headlights",
+          -2.4481303691864014
+        ],
+        [
+          " hall",
+          -2.449742078781128
+        ],
+        [
+          " head",
+          -4.209382057189941
+        ],
+        [
+          " hand",
+          -4.41519832611084
+        ],
+        [
+          " lights",
+          -4.974102020263672
+        ],
+        [
+          " hands",
+          -4.9777913093566895
+        ],
+        [
+          " heater",
+          -5.071453094482422
+        ],
+        [
+          " light",
+          -5.62822961807251
+        ],
+        [
+          " lamp",
+          -5.665997505187988
+        ],
+        [
+          " handle",
+          -6.10453462600708
+        ],
+        [
+          " Hall",
+          -6.457978248596191
+        ]
+      ]
+    },
+    {
+      "id": "fresh-19/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 340,
+      "raw": " hallway",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 106,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " hallway",
+          -0.21742165088653564
+        ],
+        [
+          " hall",
+          -1.9513236284255981
+        ],
+        [
+          " headlights",
+          -3.963778495788574
+        ],
+        [
+          " hand",
+          -5.103928565979004
+        ],
+        [
+          " head",
+          -5.267189979553223
+        ],
+        [
+          " lamp",
+          -5.783538818359375
+        ],
+        [
+          " Hall",
+          -5.788321495056152
+        ],
+        [
+          " hands",
+          -6.156503677368164
+        ],
+        [
+          " heater",
+          -6.505190849304199
+        ],
+        [
+          "hall",
+          -6.736357688903809
+        ],
+        [
+          " lights",
+          -7.133431434631348
+        ],
+        [
+          " light",
+          -7.332272529602051
+        ]
+      ]
+    },
+    {
+      "id": "fresh-20/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 317,
+      "raw": " Karen",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 101,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " Karen",
+          -0.7467503547668457
+        ],
+        [
+          " Kevin",
+          -2.1231446266174316
+        ],
+        [
+          " K",
+          -2.474012851715088
+        ],
+        [
+          " Kim",
+          -2.598755359649658
+        ],
+        [
+          " Kelly",
+          -3.246920108795166
+        ],
+        [
+          " Kerry",
+          -3.887302875518799
+        ],
+        [
+          " Katie",
+          -4.037283420562744
+        ],
+        [
+          " Kara",
+          -4.261003017425537
+        ],
+        [
+          " Kate",
+          -4.277370929718018
+        ],
+        [
+          " Kenneth",
+          -4.307861804962158
+        ],
+        [
+          " Kathy",
+          -4.570897579193115
+        ],
+        [
+          " Ker",
+          -4.740161418914795
+        ]
+      ]
+    },
+    {
+      "id": "fresh-20/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 306,
+      "raw": " Karen",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 101,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " Karen",
+          -0.7559085488319397
+        ],
+        [
+          " K",
+          -2.2205023765563965
+        ],
+        [
+          " Katie",
+          -2.580575466156006
+        ],
+        [
+          " Kara",
+          -2.995835781097412
+        ],
+        [
+          " Kate",
+          -3.216744899749756
+        ],
+        [
+          " Kevin",
+          -3.4285006523132324
+        ],
+        [
+          " Ka",
+          -3.633950710296631
+        ],
+        [
+          " Katrina",
+          -3.8397040367126465
+        ],
+        [
+          " Kathy",
+          -3.8874716758728027
+        ],
+        [
+          " Kath",
+          -4.083723545074463
+        ],
+        [
+          " Kim",
+          -4.204165935516357
+        ],
+        [
+          " Kar",
+          -4.268491268157959
+        ]
+      ]
+    },
+    {
+      "id": "fresh-20/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 481,
+      "raw": "Please call Karen first.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 99,
+      "cached": 0,
+      "generated": 6
+    },
+    {
+      "id": "fresh-20/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 474,
+      "raw": "Please call Karen first.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 99,
+      "cached": 0,
+      "generated": 6
+    },
+    {
+      "id": "fresh-21/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 564,
+      "raw": "Book three tickets for Saturday.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 98,
+      "cached": 0,
+      "generated": 7
+    },
+    {
+      "id": "fresh-21/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 538,
+      "raw": "Book three tickets for Saturday.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 98,
+      "cached": 0,
+      "generated": 7
+    },
+    {
+      "id": "fresh-21/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 321,
+      "raw": " three",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 99,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " three",
+          -0.023715732619166374
+        ],
+        [
+          " two",
+          -3.988361120223999
+        ],
+        [
+          " ten",
+          -6.185951232910156
+        ],
+        [
+          " four",
+          -6.3858642578125
+        ],
+        [
+          " five",
+          -8.449443817138672
+        ],
+        [
+          " thirty",
+          -8.565597534179688
+        ],
+        [
+          " tickets",
+          -8.871307373046875
+        ],
+        [
+          " the",
+          -9.199539184570312
+        ],
+        [
+          "three",
+          -9.266023635864258
+        ],
+        [
+          " third",
+          -9.479463577270508
+        ],
+        [
+          " ticket",
+          -9.790687561035156
+        ],
+        [
+          " THREE",
+          -10.467227935791016
+        ]
+      ]
+    },
+    {
+      "id": "fresh-21/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 291,
+      "raw": " three",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 99,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " three",
+          -0.0040270001627504826
+        ],
+        [
+          " two",
+          -5.967527866363525
+        ],
+        [
+          " thirty",
+          -7.857292652130127
+        ],
+        [
+          " four",
+          -8.15436840057373
+        ],
+        [
+          " ten",
+          -8.812798500061035
+        ],
+        [
+          "three",
+          -8.961028099060059
+        ],
+        [
+          " third",
+          -9.525971412658691
+        ],
+        [
+          " THREE",
+          -9.635653495788574
+        ],
+        [
+          " five",
+          -9.649519920349121
+        ],
+        [
+          " thirteen",
+          -9.770623207092285
+        ],
+        [
+          " the",
+          -10.032893180847168
+        ],
+        [
+          " both",
+          -10.474596977233887
+        ]
+      ]
+    },
+    {
+      "id": "fresh-22/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 338,
+      "raw": " the",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 107,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " the",
+          -0.15668606758117676
+        ],
+        [
+          " that",
+          -2.9698212146759033
+        ],
+        [
+          " this",
+          -3.6536896228790283
+        ],
+        [
+          " tonight",
+          -3.899523973464966
+        ],
+        [
+          " to",
+          -5.029865264892578
+        ],
+        [
+          " next",
+          -5.302305698394775
+        ],
+        [
+          " than",
+          -5.368838310241699
+        ],
+        [
+          " then",
+          -5.376545429229736
+        ],
+        [
+          " today",
+          -5.768441200256348
+        ],
+        [
+          " tomorrow",
+          -5.849477767944336
+        ],
+        [
+          " too",
+          -6.812241077423096
+        ],
+        [
+          " another",
+          -6.882608413696289
+        ]
+      ]
+    },
+    {
+      "id": "fresh-22/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 302,
+      "raw": " the",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 107,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " the",
+          -0.13915430009365082
+        ],
+        [
+          " that",
+          -2.8564107418060303
+        ],
+        [
+          " this",
+          -3.7222096920013428
+        ],
+        [
+          " than",
+          -4.038848876953125
+        ],
+        [
+          " then",
+          -4.223346710205078
+        ],
+        [
+          " nothing",
+          -6.365294456481934
+        ],
+        [
+          " next",
+          -6.408440589904785
+        ],
+        [
+          " tonight",
+          -6.443416595458984
+        ],
+        [
+          " another",
+          -6.796853065490723
+        ],
+        [
+          " to",
+          -7.4767560958862305
+        ],
+        [
+          " there",
+          -7.562618255615234
+        ],
+        [
+          " a",
+          -7.592836380004883
+        ]
+      ]
+    },
+    {
+      "id": "fresh-22/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 619,
+      "raw": "Please print the receipt, not the invoice.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 101,
+      "cached": 0,
+      "generated": 10
+    },
+    {
+      "id": "fresh-22/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 602,
+      "raw": "Please print the receipt, then invoice.",
+      "stop": "stop",
+      "legal": false,
+      "exact": false,
+      "processed": 101,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-23/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 594,
+      "raw": "Put it under the watermelon table.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 99,
+      "cached": 0,
+      "generated": 9
+    },
+    {
+      "id": "fresh-23/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 548,
+      "raw": "Put it under the wooden table.",
+      "stop": "stop",
+      "legal": true,
+      "exact": true,
+      "processed": 99,
+      "cached": 0,
+      "generated": 8
+    },
+    {
+      "id": "fresh-23/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 301,
+      "raw": " water",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 103,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " water",
+          -2.0780208110809326
+        ],
+        [
+          " wooden",
+          -2.439274549484253
+        ],
+        [
+          " wall",
+          -2.724703550338745
+        ],
+        [
+          " wardrobe",
+          -3.0946319103240967
+        ],
+        [
+          " wheelchair",
+          -3.1132190227508545
+        ],
+        [
+          " wedding",
+          -3.1937263011932373
+        ],
+        [
+          " white",
+          -3.313959836959839
+        ],
+        [
+          " wheel",
+          -3.474339246749878
+        ],
+        [
+          " wast",
+          -3.5434272289276123
+        ],
+        [
+          " window",
+          -3.6079318523406982
+        ],
+        [
+          " w",
+          -3.6171367168426514
+        ],
+        [
+          " wide",
+          -3.9971110820770264
+        ]
+      ]
+    },
+    {
+      "id": "fresh-23/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 289,
+      "raw": " wooden",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 103,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " wooden",
+          -0.3883128762245178
+        ],
+        [
+          " wool",
+          -2.341224193572998
+        ],
+        [
+          " wood",
+          -2.4766383171081543
+        ],
+        [
+          " wardrobe",
+          -4.1258769035339355
+        ],
+        [
+          " water",
+          -4.456264019012451
+        ],
+        [
+          " w",
+          -5.089173793792725
+        ],
+        [
+          " woman",
+          -5.345191478729248
+        ],
+        [
+          "wood",
+          -5.6415114402771
+        ],
+        [
+          " window",
+          -5.671814441680908
+        ],
+        [
+          " wok",
+          -5.684581279754639
+        ],
+        [
+          " wagon",
+          -5.712521076202393
+        ],
+        [
+          " wedding",
+          -5.736363887786865
+        ]
+      ]
+    },
+    {
+      "id": "fresh-24/marked",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 343,
+      "raw": " regular",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 100,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " regular",
+          -1.6559468507766724
+        ],
+        [
+          " routine",
+          -2.1369876861572266
+        ],
+        [
+          " remaining",
+          -2.9900779724121094
+        ],
+        [
+          " revised",
+          -3.022235870361328
+        ],
+        [
+          " running",
+          -3.2857000827789307
+        ],
+        [
+          " roll",
+          -3.5451221466064453
+        ],
+        [
+          " retirement",
+          -3.8263816833496094
+        ],
+        [
+          " budget",
+          -3.990684747695923
+        ],
+        [
+          " report",
+          -4.11906623840332
+        ],
+        [
+          " reimbursement",
+          -4.423933029174805
+        ],
+        [
+          " rough",
+          -4.4579877853393555
+        ],
+        [
+          " revision",
+          -4.47775936126709
+        ]
+      ]
+    },
+    {
+      "id": "fresh-24/prefix",
+      "variant": "preRank",
+      "cache": true,
+      "ms": 290,
+      "raw": " regular",
+      "stop": "limit",
+      "legal": false,
+      "exact": false,
+      "processed": 100,
+      "cached": 0,
+      "generated": 1,
+      "top": [
+        [
+          " regular",
+          -1.8059922456741333
+        ],
+        [
+          " revised",
+          -2.383903741836548
+        ],
+        [
+          " routine",
+          -2.922069787979126
+        ],
+        [
+          " remaining",
+          -3.0749568939208984
+        ],
+        [
+          " reimbursement",
+          -3.2805960178375244
+        ],
+        [
+          " retirement",
+          -3.5000479221343994
+        ],
+        [
+          " revision",
+          -3.614044427871704
+        ],
+        [
+          " renewal",
+          -3.8860466480255127
+        ],
+        [
+          " re",
+          -3.892069101333618
+        ],
+        [
+          " red",
+          -3.9222309589385986
+        ],
+        [
+          " revenue",
+          -4.123870849609375
+        ],
+        [
+          " budget",
+          -4.161787033081055
+        ]
+      ]
+    },
+    {
+      "id": "fresh-24/marked",
+      "variant": "full",
+      "cache": true,
+      "ms": 534,
+      "raw": "Review the regular budget before lunch.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 98,
+      "cached": 0,
+      "generated": 8
+    },
+    {
+      "id": "fresh-24/prefix",
+      "variant": "full",
+      "cache": true,
+      "ms": 545,
+      "raw": "Review the regular budget before lunch.",
+      "stop": "stop",
+      "legal": true,
+      "exact": false,
+      "processed": 98,
+      "cached": 0,
+      "generated": 8
+    }
+  ],
+  "backend": [
+    "0.01.020.317 I llama_prepare_model_devices: using device Vulkan0 (Intel(R) Arc(TM) Graphics) (unknown id) - 8313 MiB free\r",
+    "0.01.740.895 I load_tensors: offloaded 25/25 layers to GPU\r"
+  ],
+  "process": {
+    "PeakWorkingSet64": 2554306560,
+    "CPU": 14.1875
+  }
+}

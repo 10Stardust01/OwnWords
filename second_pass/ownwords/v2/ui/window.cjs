@@ -1,5 +1,5 @@
 'use strict';
-const {choose,windowMs}=require('../core/arbitrate.cjs');
+const {windowMs}=require('../core/schedule.cjs');
 // Exactly one immutable publication per intentional editing boundary.
 // Even virtual cursor users who do not emit focus events keep the same offer.
 function createWindow({C,locked,ready,render,wait=setTimeout,clear=clearTimeout}){
@@ -14,9 +14,9 @@ function createWindow({C,locked,ready,render,wait=setTimeout,clear=clearTimeout}
   f.due=true;
   if(locked())return;
   const n=C.pending();
-  const choice=choose(f.r,f.local,n?.text,{age:n?.age,scanMs:f.scanMs,price:f.price});
-  if(!choice)return;
-  if(choice!==f.local){
+  // pending() already checked TTL, original artifact, current exact prefix,
+  // locked words and at least two remaining characters. Preserve ties locally.
+  if(n&&n.text!==f.local&&!f.r.memory.length&&f.price<1){
    const result=C.takePending(f.r.revision,false);
    if(result){f.published=true;render(result.request,'Neural');return;}
   }

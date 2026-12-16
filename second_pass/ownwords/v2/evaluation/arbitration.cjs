@@ -4,7 +4,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const B=require('../core/bridge.cjs'),A=require('../core/arbitrate.cjs'),{candidates}=require('../ui/local-policy.cjs');
 const N=require('../inference/neural-reader.cjs');
-const device=process.argv[2];
+const stress=process.argv[2]==='--stress',device=!stress&&process.argv[2];
 function deviceInputs(){
  const rows=JSON.parse(fs.readFileSync(device,'utf8')).rows.filter(x=>!x.cold&&x.variant==='full');
  const fixture=require('./paired.cjs').fresh(3000);
@@ -32,7 +32,8 @@ const cases=inputs.filter(f=>f.task!=='initial').map(f=>{
  assert(B.validRequest(r));assert.equal(N.prompt(r),f.prompt);assert.equal(hash(f.prompt),rec.prompt_sha256);
  assert.equal(rec.reference,f.reference);
  const word=x=>r.task==='complete'?x:B.tokens(x)[f.slot];
- const answer=rec.adapted2.raw_text.replace(/[\r\n]+$/u,'');
+ const source=stress?rec[process.argv[3]]:rec.adapted2;
+ const answer=source.raw_text.replace(/[\r\n]+$/u,'');
  const neural=B.legalCandidate(r,answer)?answer:null;
  const y=word(f.reference),p=f.prefix,usable=y.startsWith(p);
  const states=[];
@@ -45,9 +46,13 @@ const cases=inputs.filter(f=>f.task!=='initial').map(f=>{
   states.push({q,local,v});
  }
  return {group:f.group,fold:parseInt(hash(f.group).slice(0,8),16)%5,task:f.task,
-   y,p,usable,word,states,ms:rec.adapted2.elapsed_ms};
+   y,p,usable,word,states,ms:source.elapsed_ms};
 });
 assert.equal(cases.length,device?24:600);
+if(stress){
+ console.log(JSON.stringify(require('./stress.cjs')(cases)));
+ return;
+}
 function fit(exclude){
  const counts={marked:[[1,2],[1,2]],prefix:[[1,2],[1,2]],complete:[[1,2],[1,2]]};
  for(const c of cases)if(c.fold!==exclude){

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "sources": [
+    "e7ec858a9d9a2249c38bdca291eaedb67640393ad4d34c2e672c4918bb4d733c",
+    "6cf0ed1030e4d0b609228bad339c4e66d4e605430f2dafb69c30d56a9171e315"
+  ],
+  "reject": {
+    "notSingle": 6328,
+    "roundTrip": 2628,
+    "noSaving": 837
+  },
+  "files": {
+    "train-word.jsonl": {
+      "rows": 2416,
+      "sha256": "98742d477e639f1b61012520a37808582937d0b7b3ea8730be33c635a65f0961"
+    },
+    "train-reply.jsonl": {
+      "rows": 2416,
+      "sha256": "5d9cab8683acaf220327481ac4b539e08cb9c58151b0cc00e7cd15486f4ddeff"
+    },
+    "train-lineage.jsonl": {
+      "rows": 2416,
+      "sha256": "307c38b6592d918ef600154fc863c61445b726cabe5a9c6dab2f8ba35ec86a7a"
+    },
+    "train-mixed.jsonl": {
+      "rows": 2416,
+      "sha256": "805fa4284cfe84399f1e0bc7b393f6850528b7ef07eadcea0e1df72291bf77d1"
+    },
+    "validation-word.jsonl": {
+      "rows": 251,
+      "sha256": "249049f0fc9c3df66b947f31252bff3e8838e305679060e49f7f2e68fdd8ee03"
+    },
+    "validation-reply.jsonl": {
+      "rows": 251,
+      "sha256": "67605903e049b65b52bd53857e73223838f35fdff8cbe820836422e8eff17a95"
+    },
+    "validation-lineage.jsonl": {
+      "rows": 251,
+      "sha256": "6f4ee2a7aa209aded694c6b82e73bdc07b8c5c38bf8694e845fc9f8bdd6ddfaa"
+    }
+  },
+  "train": {
+    "marked": 1355,
+    "prefix": 1061,
+    "groups": 658
+  },
+  "validation": {
+    "marked": 144,
+    "prefix": 107,
+    "groups": 74
+  }
+}

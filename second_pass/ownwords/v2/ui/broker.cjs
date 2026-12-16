@@ -26,7 +26,11 @@ function createBroker({dir,port=8765,artifact,reader}){
    for await(const chunk of req){bytes+=chunk.length;if(bytes>32768){json(413,{error:'too large'});return;}chunks.push(chunk);}
    let r;try{r=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{return json(400,{error:'invalid request'});}
    if(!B.validRequest(r)||r.model!=='adapted'||r.limit!==1||r.deadlineMs!==3000||r.memory.length||!(r.task==='complete'&&B.completionBounds(r.text).prefix.length||r.task==='repair'&&r.slots.filter(x=>x.lock===null).length===1))return json(400,{error:'invalid request'});
-   const result=await reader.propose(r);
+   const client=new AbortController();
+   res.once('close',()=>{if(!res.writableEnded)client.abort();});
+   if(res.destroyed)return;
+   const result=await reader.propose(r,{signal:client.signal});
+   if(client.signal.aborted||res.destroyed)return;
    if(!B.verifyResponse(r,result,artifact))return json(502,{error:'invalid reader response'});
    return json(200,result);
   }catch{if(!res.headersSent)json(502,{error:'reader unavailable'});}finally{busy=false;}

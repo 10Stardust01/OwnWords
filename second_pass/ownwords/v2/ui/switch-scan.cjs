@@ -19,7 +19,20 @@ function createSwitchScanner({groups,activate,guard,status,toggle,interval,doc=d
  function invalidate(){if(!enabled)return;held=null;reset();paint();}
  function down(e){if(!enabled||!e.isTrusted)return;if(e.key==='F9'){e.preventDefault();stop();return;}if(e.key!==key)return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat||held||doc.hidden)return;const target=current();if(!target){invalidate();return;}held={target,stamp:guard()};}
  function up(e){if(!enabled||e.key!==key||!e.isTrusted)return;e.preventDefault();e.stopImmediatePropagation();const h=held;held=null;next=now()+duration();if(!h||doc.hidden||h.stamp!==guard()||!same(h.target,current())){paint();return;}const g=group();if(!g){invalidate();return;}if(h.target.kind==='group'){inside=true;back=false;control=g.items[0];}else if(h.target.kind==='back'){inside=false;back=false;control=null;}else{inside=false;control=null;back=false;activate(h.target.el,e);reset();}paint();}
- toggle.addEventListener('click',e=>{if(!e.isTrusted)return;enabled?stop():start();});
+ // A scan tick can scroll the toggle out from under a press before click.
+ // Stop is safe on down. Never let the matching click restart the timer.
+ let stoppedPointer=null;
+ toggle.addEventListener('pointerdown',e=>{
+  if(!e.isTrusted||!e.isPrimary||e.button!==0)return;
+  stoppedPointer=null;
+  if(enabled){stoppedPointer=e.pointerId;stop();}
+ });
+ toggle.addEventListener('click',e=>{
+  if(!e.isTrusted)return;
+  const consumed=stoppedPointer!==null&&(e.pointerId===stoppedPointer||e.pointerId===undefined&&e.detail>0);
+  stoppedPointer=null;
+  if(!consumed){if(enabled)stop();else start();}
+ });
  interval.addEventListener('change',()=>{if(enabled){held=null;next=now()+duration();paint();}});
  doc.addEventListener('keydown',down,true);doc.addEventListener('keyup',up,true);
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&enabled)stop();});win.addEventListener('blur',()=>{if(enabled)stop();});

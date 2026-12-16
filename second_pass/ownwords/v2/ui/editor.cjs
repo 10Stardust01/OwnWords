@@ -27,6 +27,7 @@ const selection=require('./window.cjs').createWindow({
 document.addEventListener('pointerdown',()=>{pointerHeld=true},true);
 for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>{pointerHeld=false},true);
 function suspend(){
+ priorAccess='off';
  pointerHeld=false;press=null;
  if(dialog.open){flight?.abort();C.cancelBackground();return;}
  invalidate();
@@ -105,7 +106,7 @@ function renderOffers(r,source){
  }
  }
 async function launchNeural(){
- if(!broker||!neural.checked||!ready()||policy.value==='off'||C.snapshot().memory.length||C.pending())return;
+ if(!broker||!neural.checked||!ready()||['off','1'].includes(policy.value)||C.snapshot().memory.length||C.pending())return;
  if(flight){queued=true;return;}
  const r=C.beginBackground(broker.artifact);if(!r)return;
  const job=flight=new AbortController();
@@ -242,7 +243,7 @@ show.addEventListener('keyup',e=>{if(!['Enter',' '].includes(e.key))return;e.pre
 show.addEventListener('click',e=>e.preventDefault());
 $('another').addEventListener('click',()=>{
  C.nextMessage();$('display').hidden=true;for(const section of document.querySelectorAll('main > section:not(#display),main > details'))section.hidden=false;
- mode.value='complete';history=[];$('context').value='';contextOK=true;keyPage='lower';renderKeyboard();edit('',{record:false});draft.focus();
+ mode.value='complete';history=[];$('context').value='';contextOK=true;keyPage='lower';renderKeyboard();edit('',{record:false});draft.focus();scanner.invalidate();
 });
 const scanner=createSwitchScanner({
  toggle:$('scan-toggle'),interval:$('scan-speed'),status:$('scan-status'),
@@ -264,8 +265,17 @@ const scanner=createSwitchScanner({
   if([$('cancel'),$('save'),$('another'),$('undo'),$('mark'),$('literal'),$('review'),$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')].includes(el))el.click();
  }
 });
-function resetAccess(){if(!dialog.open&&!C.snapshot().display){invalidate();schedule();}}
+let priorAccess='off';
+function resetAccess(){
+ const current=scanner.active()?$('scan-speed').value:'off';
+ if(priorAccess===current)return;
+ priorAccess=current;
+ if(!dialog.open&&!C.snapshot().display){invalidate();schedule();}
+}
 $('scan-toggle').addEventListener('click',resetAccess);
+$('scan-toggle').addEventListener('pointerdown',e=>{
+ if(e.isTrusted&&e.isPrimary&&e.button===0&&!scanner.active())resetAccess();
+});
 $('scan-speed').addEventListener('change',resetAccess);
 document.addEventListener('keydown',e=>{if(e.key==='F9'&&!e.repeat)resetAccess();},true);
 edit('',{record:false});

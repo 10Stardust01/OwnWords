@@ -19,4 +19,21 @@ function restore(r,raw){
  const full=ws.reduce((s,x,i)=>s+x+pieces[i+1],pieces[0]);
  return B.legalCandidate(r,full)?full:null;
 }
-module.exports={prompt,restore};
+// For future paired supervision only. Both arms use identical visible fields.
+function supervised(r,mode){
+ if(!['word','reply'].includes(mode))throw Error('unsupported format');
+ slot(r);
+ const base=require('./neural-reader.cjs').prompt(r);
+ const head=mode==='word'?'Output only the replacement word.':'Output only the complete reply.';
+ return base.replace('Output only the complete reply.',head)
+  .replace(/\nReply:$/,mode==='word'?'\nReplacement word:':'\nReply:');
+}
+// Experimental continuation reader. Only a witnessed lexical boundary is usable.
+// A length stop alone never proves that a token is a complete word.
+function boundary(r,raw,stop){
+ if(typeof raw!=='string'||!['eos','word','limit'].includes(stop))return null;
+ const match=raw.match(/^ ?([\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’][\p{L}\p{N}\p{M}]+)*)(?= |[.,!?]|$)/u);
+ if(!match||stop==='limit'&&match[0].length===raw.length)return null;
+ return restore(r,match[1]);
+}
+module.exports={prompt,restore,supervised,boundary};

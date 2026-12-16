@@ -25,7 +25,7 @@ function createNeuralReader({endpoint,bindings,fetchImpl=globalThis.fetch,clock=
   models[k]={alias:v.alias,artifact:v.artifact};
  }
  if(!Object.keys(models).length)throw new Error('no model binding');
- async function propose(r){
+ async function propose(r,{signal}={}){
   if(!B.validRequest(r)||!models[r.model])throw new Error('invalid or unbound model request');
   const compact=replacementOnly&&r.task==='repair'&&r.slots.filter(s=>s.lock===null).length===1;
   const m=models[r.model], started=clock(), p=compact?replacement.prompt(r):prompt(r);
@@ -37,9 +37,10 @@ function createNeuralReader({endpoint,bindings,fetchImpl=globalThis.fetch,clock=
   const cap=Math.min(r.limit,3);
   let response;
   try{
+   const deadline=AbortSignal.timeout(Math.min(r.deadlineMs,2147483647));
    response=await fetchImpl(url.href,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({model:m.alias,messages:[{role:'user',content:p}],temperature:0,seed:11,n:cap,max_tokens:96,stream:false}),
-    signal:AbortSignal.timeout(Math.min(r.deadlineMs,2147483647))});
+    signal:signal?AbortSignal.any([signal,deadline]):deadline});
    if(!response.ok)return envelope('error');
    const data=await response.json();
    if(clock()-started>r.deadlineMs)return envelope('timeout');

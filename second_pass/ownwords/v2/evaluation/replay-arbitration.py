@@ -9,7 +9,16 @@ def read(file,key,digest):
  with zipfile.ZipFile(p) as z:return json.loads(z.read(key))
 x=read('ownwords-external-evidence.zip','ownwords-external-fixture.json','69e13687515e688b0f0c6cd40df8967a26e8567d180eb0baa62c993fe100e2e6')
 y=read('ownwords-2b-evidence.zip','ownwords-2b-external.json','a04e61030d66284b3445c0ebbdcd3cac8b4cd0dcac2e0c8176b4281af0d19f70')
-r=json.loads(subprocess.check_output(['node',str(here/'arbitration.cjs')],input=json.dumps([x,y]).encode()))
+def run(*args):
+ return json.loads(subprocess.check_output(['node',str(here/'arbitration.cjs'),*args],input=json.dumps([x,y]).encode()))
+if '--stress' in sys.argv:
+ data={source:run('--stress',source) for source in ('base2','adapted2','adapted4_archive')}
+ result=here/'stress-results.json'
+ if '--save' in sys.argv:result.write_bytes((json.dumps(data,indent=2)+'\n').encode())
+ else:assert json.loads(result.read_bytes())==data
+ for key,v in data.items():print(key,v)
+ sys.exit()
+r=run()
 def interval(rows,k):
  rng=random.Random(106)
  pairs=[(v[k][0]+v[k][1]/4,v['proposed'][0]+v['proposed'][1]/4) for v in rows]

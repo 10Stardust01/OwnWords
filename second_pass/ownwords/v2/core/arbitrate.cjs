@@ -29,5 +29,5 @@ function choose(r,local,neural,{age=0,price=.25,scanMs=0,quality=calibration,hor
  if(local&&(!l||l.saving<1))return gain>0?neural:local;
  return gain>Math.max(0,local?utility(pl,l):0)?neural:local;
 }
-function windowMs(scanMs=0){return scanMs?Math.min(1100,Math.max(300,Math.round(scanMs*.7))):120}
+const {windowMs}=require('./schedule.cjs');
 module.exports={feature,choose,windowMs};

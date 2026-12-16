@@ -1,0 +1,29 @@
+{
+  "status": "offline preparation only; no model inference or new training",
+  "source_fixture_serialization_sha256": "7d78262cd53abf4b66a8c7c3133da5ac4d198acf88eda8678ed4801dcc737c08",
+  "ablation_fixture_sha256": "20bed8f98003a6b6dac2aa5cd84e2b5ed216230626a453f2764eddfd2e541ea1",
+  "notebook_sha256": "572b6a10fb1864b9753e9a4d77c28eb7b5c9d4160ecd1e040dd6a27d78408d28",
+  "notebook_bytes": 90672,
+  "cases": 400,
+  "groups": 200,
+  "tasks": {
+    "marked": 200,
+    "prefix": 200
+  },
+  "gold_full_words_mean": 9.185,
+  "gold_full_characters_mean": 46.97,
+  "gold_replacement_characters_mean": 5.425,
+  "archived_full_generated_tokens_mean": 14.3925,
+  "archived_full_latency_mean_ms": 1134.8957,
+  "reconstruction_tests": {
+    "gold_exact": 400,
+    "rejected_original_blocked": 400,
+    "multiword_blocked": 400
+  },
+  "protocol": "paired same-session existing 2B prompt-only ablation; alternating within task, equal 96 token generation cap; no fresh evaluation exposure; compare exact, legal, tokens, elapsed and timely exact",
+  "limitations": [
+    "Character/word length is not measured token savings or latency.",
+    "Existing adapter was trained on full reply output; prompt-only performance may regress.",
+    "Actual Kaggle inference unexecuted."
+  ]
+}

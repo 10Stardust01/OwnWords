@@ -10,7 +10,7 @@ function createWindow({C,locked,ready,render,wait=setTimeout,clear=clearTimeout}
  }
  function decide(f,late=false){
   if(!f||frame!==f||f.published||!ready()||C.snapshot().revision!==f.r.revision)return;
-  if(late&&(!f.due||f.scanMs))return;
+  if(late&&(!f.due||f.scanMs)&&!f.requested)return;
   f.due=true;
   if(locked())return;
   const n=C.pending();
@@ -23,10 +23,11 @@ function createWindow({C,locked,ready,render,wait=setTimeout,clear=clearTimeout}
   if(!f.local||!C.receive(f.localResponse))return;
   f.published=true;render(f.r,'Local');
  }
- function open(r,localResponse,scanMs,price,elapsedMs=0){
+ function open(r,localResponse,scanMs,price,elapsedMs=0,requested=false){
   reset();
-  const f=frame={r,localResponse,local:localResponse.proposals[0]?.text,scanMs,price,due:false,published:false};
-  f.timer=wait(()=>decide(f),Math.max(0,windowMs(scanMs)-elapsedMs));
+  const f=frame={r,localResponse,local:localResponse.proposals[0]?.text,scanMs,price,due:false,published:false,requested};
+  const delay=requested?(C.pending()?0:3000):windowMs(scanMs);
+  f.timer=wait(()=>decide(f),Math.max(0,delay-elapsedMs));
  }
  return {open,reset,arrive:()=>decide(frame,true)};
 }

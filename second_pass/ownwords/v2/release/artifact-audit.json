@@ -1,0 +1,61 @@
+{
+  "reference": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "source_run": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+  "archive_sha256": "f38d120b6e5a04e91bb97addfb5dcc43f26482ba7e60c94f00994851f85eac67",
+  "reference_files": {
+    "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+    "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+  },
+  "tensors": {
+    "F32": 133,
+    "Q6_K": 25,
+    "Q4_K": 126
+  },
+  "blocks": 24,
+  "hidden": 2048,
+  "tokens_checked": 248070,
+  "extra_gguf_positions": 250,
+  "merges": 247587,
+  "text_config_eos": 248044,
+  "chat_eos": 248046,
+  "rendered_probes": 5,
+  "embedded_matches_deployed": true,
+  "files": {
+    "chat_template.jinja": {
+      "sha256": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+      "bytes": 7650
+    },
+    "OwnWords-2B-Q4_K_M.gguf": {
+      "sha256": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950",
+      "bytes": 1285207552
+    }
+  },
+  "receipt_only_conversion": {
+    "archived": {
+      "exact_count": 18,
+      "non_echo_legal_count": 23
+    },
+    "unmerged": {
+      "exact_count": 18,
+      "non_echo_legal_count": 23
+    },
+    "merged": {
+      "exact_count": 18,
+      "non_echo_legal_count": 23
+    },
+    "quantized": {
+      "exact_count": 18,
+      "non_echo_legal_count": 23,
+      "display_eligible_count": 23,
+      "mean_ms": 2756.6079235624984,
+      "p95_ms": 3887.7968499999724
+    },
+    "merge_normalized_parity": 31,
+    "quantized_normalized_parity": 25
+  },
+  "provider_revision_verified": false,
+  "adapter_bytes_verified": false
+}

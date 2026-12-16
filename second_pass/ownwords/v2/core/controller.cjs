@@ -132,6 +132,13 @@ function createController({artifact,model='base',clock=()=>globalThis.performanc
   if(interactionLocked||s.offers.length||revision!==s.revision||!pending())return null;
   return finishBackground(background.request.requestId,background.response,{interactionLocked:false});
  }
+ // A deliberate new check ends the previous selection window. Keep an
+ // already running or verified same-state lease, never a previous offer.
+ function recheck(){
+  if(s.review||s.display||s.memory.length)return false;
+  if(s.task==='complete'?!B.completionBounds(s.text).prefix:s.task!=='repair'||s.slots.filter(x=>x.lock===null).length!==1)return false;
+  advance(true);return true;
+ }
  function finishBackground(requestId,response,{interactionLocked=true}={}){
   if(!background||background.request.requestId!==requestId)return null;
   const job=background;cancelBackground();
@@ -152,6 +159,6 @@ function createController({artifact,model='base',clock=()=>globalThis.performanc
   s.memory=memory;s.profileEpoch++;return true;
  }
  function nextMessage(){advance();chain=null;s.text='';s.task='complete';s.slots=[];s.context=[];return snapshot();}
- return Object.freeze({snapshot,edit,editLiteral,invalidate,repairBans,context,profile,changeModel,request,receive,accept,openReview,cancelReview,confirm,beginBackground,stageBackground,pending,takePending,finishBackground,cancelBackground,rememberDisplayed,nextMessage});
+ return Object.freeze({snapshot,recheck,edit,editLiteral,invalidate,repairBans,context,profile,changeModel,request,receive,accept,openReview,cancelReview,confirm,beginBackground,stageBackground,pending,takePending,finishBackground,cancelBackground,rememberDisplayed,nextMessage});
 }
 module.exports={createController};

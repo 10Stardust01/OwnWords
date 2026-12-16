@@ -15,15 +15,27 @@ function fixture(scan=0){
   render:(r,source)=>calls.push({r,source}),clear:()=>{},wait:(cb,ms)=>{due=()=>{now+=ms;cb()}}});
  C.editLiteral('I need a p');
  const r=C.beginBackground(remote);
- function open(word='paper'){
+ function open(word='paper',requested=false){
   const q=C.request({limit:1});
-  W.open(q,response(q,word,local),scan,.25);
+  W.open(q,response(q,word,local),scan,.25,0,requested);
   return due;
  }
  function arrive(){const ok=C.stageBackground(r.requestId,response(r,'pencil'));W.arrive();return ok;}
  return {C,W,calls,r,open,arrive,lock:value=>locked=value,advance:t=>now+=t};
 }
 assert.deepEqual([0,750,1250,2000,3000].map(A.windowMs),[120,525,875,1100,1100]);
+for(const scan of [0,1250]){
+ const f=fixture(scan);
+ f.open()();const old=f.calls[0].r;assert(f.arrive());
+ assert(f.C.recheck());f.open('paper',true)();
+ assert.equal(f.calls[1].source,'Neural');
+ assert(!f.C.accept('one',old.requestId,old.revision));
+ assert.equal(f.C.snapshot().text,'I need a p');
+ f.C.openReview();assert(!f.C.recheck());
+ const g=fixture(scan);g.open()();assert(g.C.recheck());
+ g.open('paper',true);g.arrive();assert.equal(g.calls[1].source,'Neural');
+ g.C.profile(['Private']);assert(!g.C.recheck());
+}
 {
  const {C,W,open,arrive,calls,r}=fixture();
  const tick=open();tick();assert(arrive());assert(!arrive());

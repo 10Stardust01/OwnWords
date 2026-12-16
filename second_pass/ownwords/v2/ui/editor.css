@@ -2,3 +2,26 @@
 .switch-settings{border:1px solid #aaa9c3;border-radius:12px;padding:12px;margin:12px 0}.switch-settings label{display:inline;margin:0 8px}.switch-settings p{margin:6px 0} [data-switch-target]{outline:4px solid #bb4b00!important;outline-offset:3px!important} [data-switch-target="back"]{outline-style:dashed!important}
 
 #keyboard{display:grid;grid-template-columns:1fr;gap:12px}.keyboard-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px;border-radius:8px}
+/* Keep the offer and draft in view together on wider screens. */
+:root{--accent:#285447;background:#f2f5f1;color:#172e31}
+main{max-width:1260px}
+.panel,.switch-settings{background:#fff;border:1px solid #cfdcd5;border-radius:18px;padding:clamp(14px,2vw,24px)}
+header{padding:4px 0 10px}.brand{color:#163e35}#engine{color:#155443;background:#dceee4;border-radius:20px;padding:7px 14px;font-size:.93rem;font-weight:650}
+h1,h2{margin:0 0 .6em;line-height:1.16;letter-spacing:-.025em}
+button,select,input,textarea{border-color:#9aafa8}button{font-weight:600}button:hover:not(:disabled){background:#e4f5ee;color:#164538}
+button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline-color:#005e84}
+.example{font-size:.94rem;color:#365953}.example span{flex:1;min-width:min(15em,100%)}#example,#ask{color:#174f40;background:#edf8f3;border-color:#8db9a8}
+#draft{font-size:clamp(23px,2.4vw,30px);line-height:1.35}
+#review{margin-left:auto}#neural-status,#assist-info,#status{color:#375950;line-height:1.45}
+#neural-settings{margin:14px 0}#neural{width:22px;height:22px;vertical-align:middle;accent-color:var(--accent)}
+.offers button{background:#edf8f3;border:2px solid #387664;color:#143f34;min-height:84px;padding:16px}
+#phrases li{padding:8px;overflow-wrap:anywhere}#phrases button{margin:4px}
+#display-text,#review-text{overflow-wrap:anywhere}#display-text{font-size:clamp(2rem,5vw,4rem)}
+@media(min-width:940px){
+ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+ main>*{grid-column:1/-1;margin:0!important}
+ main>section[aria-labelledby=compose-title]{grid-column:1}
+ main>section[aria-labelledby=suggestions-title]{grid-column:2}
+ .switch-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 18px}
+ .switch-settings p{font-size:.9rem;margin:0}.switch-settings p:last-child{flex:1;min-width:260px}
+}

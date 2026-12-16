@@ -1,0 +1,58 @@
+[
+  {
+    "probe": "I’m bringing café supplies.",
+    "prompt": true,
+    "ids": true,
+    "n": 18,
+    "sha256": "79e876625ae87b4a91a63bd680ee577622bf9cce69cf600acf705ac3010e7f67"
+  },
+  {
+    "probe": "Please keep my Thursday appointment.",
+    "prompt": true,
+    "ids": true,
+    "n": 18,
+    "sha256": "db32dc27a8e4064a36d30058fcdbeb30183ed06a327c898e71f730268943adab"
+  },
+  {
+    "probe": "Send the email with the attachment.",
+    "prompt": true,
+    "ids": true,
+    "n": 19,
+    "sha256": "8449b54dbc73041323984d1394cf9e68fa79f3a6c2df0b6719b160239e2d43ad"
+  },
+  {
+    "probe": "A\nB",
+    "prompt": true,
+    "ids": true,
+    "n": 15,
+    "sha256": "19f0625456ab661a1f3b403c876fdb7fadfe9f4f0df6b9152956f2a0dc19d0ea"
+  },
+  {
+    "probe": "  Hello  there.",
+    "prompt": true,
+    "ids": true,
+    "n": 16,
+    "sha256": "975a807863b3ae1e821a61acebf53fb02c02c54d38982174cdaa82266fbd7599"
+  },
+  {
+    "probe": "Nørrebro 東京",
+    "prompt": true,
+    "ids": true,
+    "n": 17,
+    "sha256": "a552652c00c99182ca4ecf5d2f99523edf5b7d4a890f84f7372eaf53a8fdab08"
+  },
+  {
+    "probe": "Don't change 1234!",
+    "prompt": true,
+    "ids": true,
+    "n": 21,
+    "sha256": "a207733f97037a8a1599d78073e29676183242cac14072c4102fbd3baba537eb"
+  },
+  {
+    "probe": "🙂",
+    "prompt": true,
+    "ids": true,
+    "n": 13,
+    "sha256": "b036e5ab229e217c97a053e73bffd31d0f58bc41cb4da9358408901309b4597d"
+  }
+]

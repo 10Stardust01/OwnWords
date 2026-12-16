@@ -59,7 +59,21 @@ function edit(value,{record=true,resetRepair=false,appendBackground=false}={}){
  $('review').disabled=!valid||mode.value!=='complete';
  schedule();
 }
-function schedule(){
+function updateAssistance(){
+ const memory=C.snapshot().memory.length;
+ neural.disabled=memory>0;
+ if(memory){
+  neural.checked=false;
+  $('neural-status').textContent='Off. Clear saved phrases, then opt in again to use the model.';
+ }
+ const paused=memory?'Personal phrases active. Neural requests are off.':
+  ['off','1'].includes(policy.value)?'Neural requests paused by suggestion policy.':'';
+ $('engine').textContent=memory?'Personal · on device':broker&&neural.checked&&!paused?'Hybrid · on device':'Local · on device';
+ $('ask').hidden=!broker||!neural.checked||!!paused;
+ $('assist-info').textContent=paused||'';
+}
+function schedule(requested=false){
+ updateAssistance();
  clearTimeout(timer);timer=null;
  if(!ready()||policy.value==='off'||document.hidden)return;
  if(/[\u0000-\u001f\u007f]/u.test(draft.value)){say('Literal writing is available. Suggestions are paused for this text.');return;}
@@ -79,8 +93,8 @@ function schedule(){
    const elapsedMs=performance.now()-t;
    const proposals=elapsedMs>r.deadlineMs?[]:values.map((text,i)=>({candidateId:String(i),text,logScore:null}));
    const local={...Object.fromEntries(B.ticketKeys.map(k=>[k,r[k]])),artifactSha256:artifact,status:proposals.length?'ok':'abstain',proposals,preference:null,elapsedMs};
-   selection.open(r,local,scanMs,policy.value==='cache'?.25:Number(policy.value),elapsedMs);
-   say('Keep writing or select a suggestion.');
+   selection.open(r,local,scanMs,policy.value==='cache'?.25:Number(policy.value),elapsedMs,requested);
+   say(requested?'Checking this draft. You can keep writing.':'Keep writing or select a suggestion.');
   }
   function fallback(){
    let values=[];
@@ -100,6 +114,7 @@ function renderOffers(r,source){
   const b=button(v.text,e=>{
    if(!e.isTrusted||!ready()||!C.accept(v.candidateId,r.requestId,r.revision)){invalidate();return say('Suggestion no longer available.');}
    history.push(r.text);mode.value='complete';edit(C.snapshot().text,{record:false});draft.focus();draft.setSelectionRange(draft.value.length,draft.value.length);
+   $('guide').textContent='Check the draft. Undo restores your last version. Review before showing it.';
   });
   b.setAttribute('aria-label',v.text+' ('+source+' suggestion)');
   offers.append(b);
@@ -117,9 +132,14 @@ async function launchNeural(){
   if(!response.ok)throw Error('local reader unavailable');
   const p=await response.json();
   if(!job.signal.aborted&&neural.checked&&ready()){
-   if(C.stageBackground(r.requestId,p))selection.arrive();
+   if(C.stageBackground(r.requestId,p)){
+    selection.arrive();
+    const staged=C.pending(),current=C.snapshot().offers[0];
+    if(staged&&current&&staged.text!==current.text)
+     say('Your current suggestion is unchanged. Use Check with local model to see another option.');
+   }
   }else C.cancelBackground();
-  $('neural-status').textContent=!neural.checked?'Off.':['error','timeout'].includes(p.status)?'Local writing continues.':'Local neural assistance ready.';
+  $('neural-status').textContent=!neural.checked?'Off.':['error','timeout'].includes(p.status)?'Local writing continues.':'Local model checked in '+Math.round(p.elapsedMs)+' ms.';
  }catch{
   C.cancelBackground();
   $('neural-status').textContent=neural.checked?'Local writing continues.':'Off.';
@@ -182,6 +202,23 @@ policy.addEventListener('change',()=>{invalidate();schedule();});
 $('context').addEventListener('input',()=>{invalidate();contextOK=false;try{C.context($('context').value?[$('context').value]:[]);contextOK=true;schedule();}catch{say('Context is not supported. Suggestions paused.');}});
 $('undo').addEventListener('click',()=>{if(history.length){mode.value='complete';edit(history.pop(),{record:false,resetRepair:true});}});
 $('mark').addEventListener('click',mark);
+$('ask').addEventListener('click',()=>{
+ if(!broker||!neural.checked||['off','1'].includes(policy.value)||!ready()||!C.recheck())
+  return say('Type a word prefix or mark one word to check.');
+ clearOffers();schedule(true);
+});
+$('example').addEventListener('click',()=>{
+ if(draft.value||$('context').value||dialog.open||composing||C.snapshot().display)
+  return say('Start with an empty message and conversation to try the example.');
+ mode.value='complete';
+ $('context').value='Your colleague asks whether to include the attachment.';
+ C.context([$('context').value]);contextOK=true;
+ edit('Send the email with the attachment.',{record:false,resetRepair:true});
+ mark();
+ $('guide').textContent='You want to leave the attachment out. Mark “with”, then check the suggestion. Add letters or use the local model if needed.';
+ $('repair').querySelectorAll('button')[3].focus();
+ scanner.invalidate();
+});
 $('literal').addEventListener('click',()=>{mode.value='complete';edit(draft.value);});
 function insert(value,event){
  if(repairing)return typeHint(value,event);
@@ -215,12 +252,19 @@ $('mode-key').addEventListener('click',()=>{mode.value=mode.value==='complete'?'
 renderKeyboard();
 function phrases(){
  $('phrases').replaceChildren();
- for(const phrase of C.snapshot().memory){const li=document.createElement('li');li.textContent=phrase;li.append(button('Use',()=>{mode.value='complete';edit(phrase,{resetRepair:true});}),button('Remove',()=>{C.profile(C.snapshot().memory.filter(x=>x!==phrase));invalidate();phrases();schedule();}));$('phrases').append(li);}
+ for(const phrase of C.snapshot().memory){
+  const li=document.createElement('li');li.textContent=phrase;
+  const use=button('Use',()=>{mode.value='complete';edit(phrase,{resetRepair:true});draft.focus();});
+  const remove=button('Remove',()=>{C.profile(C.snapshot().memory.filter(x=>x!==phrase));invalidate();phrases();schedule();});
+  use.setAttribute('aria-label','Use saved phrase '+phrase);
+  remove.setAttribute('aria-label','Remove saved phrase '+phrase);
+  li.append(use,remove);$('phrases').append(li);
+ }
 }
 $('clear-memory').addEventListener('click',()=>{C.profile([]);invalidate();phrases();schedule();});
 $('review').addEventListener('click',()=>{
  if(repairing||composing||!valid||C.snapshot().text!==draft.value)return;
- clearOffers();review=C.openReview();if(!review)return;
+ clearOffers();queued=false;flight?.abort();review=C.openReview();if(!review)return;
  press=null;$('review-text').textContent=review.literal;$('save').checked=false;dialog.showModal();$('cancel').focus();scanner.invalidate();
 });
 $('cancel').addEventListener('click',()=>dialog.close());
@@ -228,7 +272,7 @@ dialog.addEventListener('close',()=>{C.cancelReview();review=null;press=null;if(
 function confirm(gesture){
  if(!review||!dialog.open||C.snapshot().text!==draft.value)return;
  const text=C.confirm(review,{gesture,fresh:true});if(text===null)return;
- if($('save').checked){if(C.rememberDisplayed())phrases();else say('Message shown; this phrase cannot be saved.');}
+ if($('save').checked){if(C.rememberDisplayed()){phrases();updateAssistance();}else say('Message shown; this phrase cannot be saved.');}
  dialog.close();$('display-text').textContent=text;$('display').hidden=false;
  for(const section of document.querySelectorAll('main > section:not(#display), main > details'))section.hidden=true;
  $('another').focus();scanner.invalidate();
@@ -243,6 +287,7 @@ show.addEventListener('keyup',e=>{if(!['Enter',' '].includes(e.key))return;e.pre
 show.addEventListener('click',e=>e.preventDefault());
 $('another').addEventListener('click',()=>{
  C.nextMessage();$('display').hidden=true;for(const section of document.querySelectorAll('main > section:not(#display),main > details'))section.hidden=false;
+ $('guide').textContent='Start with an example or write your own message. Only you can show it.';
  mode.value='complete';history=[];$('context').value='';contextOK=true;keyPage='lower';renderKeyboard();edit('',{record:false});draft.focus();scanner.invalidate();
 });
 const scanner=createSwitchScanner({
@@ -252,15 +297,20 @@ const scanner=createSwitchScanner({
   if(dialog.open)return [{id:'review',label:'Review',el:dialog,items:[$('cancel'),$('save'),show]}];
   if(C.snapshot().display)return [{id:'display',label:'Message',el:$('display'),items:[$('another')]}];
   const gs=[{id:'write-actions',label:'Writing actions',el:$('write-actions'),items:[$('undo'),$('mark'),$('literal'),$('review')]},
+    {id:'assist-actions',label:'Check with local model',el:$('assist-actions'),items:[$('ask')]},
     {id:'offers',label:'Suggestions',el:offers,items:[...offers.querySelectorAll('button')]},
     {id:'repair',label:'Repair words',el:$('repair'),items:[...$('repair').querySelectorAll('button')]}];
   gs.push({id:'keyboard-actions',label:'Keyboard controls',el:$('keyboard-actions'),items:[$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')]});
   [...$('keyboard').querySelectorAll('.keyboard-group')].forEach((row,i)=>gs.push({id:'keys-'+i,label:'Keyboard '+(1+i),el:row,items:[...row.querySelectorAll('button')]}));
+  const details=$('phrases').closest('details');
+  if(C.snapshot().memory.length)gs.push({id:'phrases',label:'Saved phrases',el:details,
+   items:[details.querySelector('summary'),...$('phrases').querySelectorAll('button'),$('clear-memory')]});
   return gs;
  },
  activate:(el,e)=>{
   if(!e.isTrusted)return;
   if(el===show){confirm('switch');return;}
+  if(el===$('ask')||el===$('clear-memory')||el===$('phrases').closest('details').querySelector('summary')){el.click();return;}
   const action=switchActions.get(el);if(action){action(e);return;}
   if([$('cancel'),$('save'),$('another'),$('undo'),$('mark'),$('literal'),$('review'),$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')].includes(el))el.click();
  }

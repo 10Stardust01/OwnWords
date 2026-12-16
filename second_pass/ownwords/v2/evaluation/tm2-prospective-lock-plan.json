@@ -1,0 +1,54 @@
+{
+  "status": "Selection protocol frozen before next training; actual fixture not generated; synthetic determinism, stratum, structural and overlap gates passed.",
+  "source": "Google Taskmaster-2, CC BY 4.0; seven spoken role-play domains; not AAC-user recordings",
+  "source_revision": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
+  "source_git_blobs": {
+    "flights": "21c0317c583f3533e517a4e500aea7979de9e513",
+    "food-ordering": "1637d76fc83ad7bd20814f8c11b9462c77af1cfc",
+    "hotels": "5d68cd83f03a647b16b6c26dc298194b1532b99c",
+    "movies": "4d0112272ce72d7b954f2a5a2b3d077513382c",
+    "music": "0463a81fec65fe7a708384a1b0f8a29ed4530953",
+    "restaurant-search": "1a82c985f43d0e2390b1049e279352c6e523ce4c",
+    "sports": "e61ae729224b24c3ab6c812473396a93c78d8c80"
+  },
+  "selection_seed": "ownwords-tm2-prospective-v1-20261216",
+  "groups": 280,
+  "cases": 1120,
+  "groups_per_domain": 40,
+  "groups_per_domain_per_stratum": 20,
+  "strata": [
+    "same-two",
+    "different-second"
+  ],
+  "tasks": [
+    "initial",
+    "marked",
+    "prefix",
+    "complete"
+  ],
+  "fingerprints": {
+    "bits": 128,
+    "known_prompts": 18688,
+    "known_normalized_full_replies": 4369,
+    "known_groups": 493
+  },
+  "source_materials_sha256": {
+    "primary": "d0bd8116408da76f33b96b4ecb45089922bb967fb118f9ac903a9abc5adb177f",
+    "control": "2d20f11df0b24737e069be999a9024f2e8b55a6ffef0b4916c366301eac0d424",
+    "diagnostic": "c3bbb4e83a7976573ff94f9eca7c5efab4bc271e59e0ae56900575c853935281",
+    "historical": "b63c0359a8a4ee89462f33406a6080d138b4b0c877deb0f84abe19ee529c4932",
+    "external": "9571680904c1781830aafde25a51e1971800cac9feb2ccf61aee6f91a2c62a2d"
+  },
+  "selector_sha256": "ea251e42f3ca3d1722bbd3dc1d9462681f342094a6379ed22cc4c8ec2dfbaaea",
+  "lexicon_sha256": "41889cef83df34599cf9e1ee2f500d2af03ace01ff74411a80c3122323b6be80",
+  "notebook_sha256": "175f4442a011003bd6bdd01574cb05fec32b77435bf661951fb5df8f257cacdd",
+  "notebook_bytes": 542036,
+  "primary": "Same-session matched 2B targeted vs control, paired simulated effort at 500 ms/action and inspection .25; 10000 dialogue cluster bootstrap replicates seed 19412; previously frozen gates unchanged; report local-only and literal comparators, accuracy/legality/latency by task and stratum. No outcome-based tuning.",
+  "limitations": [
+    "Local runtime cannot resolve external host; Kaggle acquisition required.",
+    "Actual sample size/eligibility not verified until execution.",
+    "Synthetic corruptions not necessarily natural.",
+    "Public foundation pretraining overlap unknown; simple filter is not anonymization.",
+    "Future finalized training prompts require additional overlap check."
+  ]
+}

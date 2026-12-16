@@ -1,0 +1,18 @@
+{
+  "status": "Resolved discrepancy; no controller production change",
+  "ci_run": 49708583942,
+  "ci_jobs_passed": 4,
+  "ci_bridge_step": "success",
+  "controller_git_blob": "fcd42ceaf5c76e012665ded19de8e4ca44e7904b",
+  "bridge_fixture_git_blob": "db579dd8da4be437cc87281de5dfb7463e4b351f",
+  "current_bridge_test_git_blob": "4a9ef25a9266e2cb032c34dd8b40a2867a9fac9d",
+  "root_cause": "Older preview excludes handover fixture and contains old test that calls edit while confirmed display remains active. After adding exact repository fixture, original test reproduces display active error. Repository test already invokes nextMessage before edit. Local patched test hash matches repository test; controller and fixture hashes match too.",
+  "local_node": "22.16.0",
+  "local_tests": {
+    "bridge": "pass",
+    "background": "pass",
+    "broker": "pass",
+    "access": "pass"
+  },
+  "decision": "Keep controller refusal to edit confirmed display; no weakening of confirmation state. Use current repository checkout and fixtures rather than old preview for integration."
+}

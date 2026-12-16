@@ -1,0 +1,56 @@
+{
+  "status": "prospective fixture received and locally audited; frozen before new model training or evaluation; no model outcomes examined",
+  "archive_sha256": "095edd933d7c134a598a34d16d1c6e75a901b06717442de4ef37bb2c2e15ed19",
+  "archive_bytes": 75339,
+  "fixture_sha256": "ccf985aa80100a6520d1cbd91ae0a664977667f8b4a5d4a781a9d9f9945f21e4",
+  "manifest_sha256": "99bb1afecdca889dc3867e98d857dc85621a7dab2a40c782e1418946e37bc4c7",
+  "source_revision": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
+  "protocol": "ownwords-tm2-prospective-v1.2",
+  "seed": "ownwords-tm2-prospective-v1-20261216",
+  "groups": 280,
+  "cases": 1120,
+  "tasks": {
+    "initial": 280,
+    "marked": 280,
+    "prefix": 280,
+    "complete": 280
+  },
+  "each_domain": {
+    "groups": 40,
+    "same_two": 20,
+    "different_second": 20
+  },
+  "duplicate_ids_excluded_reported": 15,
+  "duplicate_records_excluded_reported": 30,
+  "verification": {
+    "unique_ids": 1120,
+    "unique_prompts": 1120,
+    "unique_normalized_full_replies": 280,
+    "groups_with_four_tasks": 280,
+    "legal_gold": 1120,
+    "canonical_fixture": true,
+    "manifest_source_pins_match_notebook": true,
+    "known_prompt_fingerprint_overlap": 0,
+    "known_reply_fingerprint_overlap": 0,
+    "known_group_overlap": 0,
+    "all_five_prior_materials_sha256_match": true,
+    "targeted_preparation_sources": 1600,
+    "targeted_preparation_groups": 754,
+    "targeted_source_normalized_reply_overlap": 0,
+    "targeted_source_group_overlap": 0,
+    "targeted_input_exact_prompt_overlap": 0
+  },
+  "provenance_note": {
+    "notebook_sha256": "cf03f534d30496ed07736a3f3c8698adbc1c792e11d8b4adcfb74d92d6a8c899",
+    "actual_v3_selector_sha256": "789b2e9a1cf03f025bf7c5da0787b0883f7dcda8e64658c9207f6a7b7004e224",
+    "embedded_manifest_selector_sha256": "a751b72dfdf03a3fd6b2f143854e0bb97d6582fade384cc5107b55d180d2b9fd",
+    "explanation": "V3 notebook retained V2 selector hash in embedded MATERIALS; exact V3 notebook and actual code-prefix hash match pre-outcome Git correction report. Preserve original received bytes; this audit is a metadata clarification only."
+  },
+  "analysis": "Fixed paired same-session 2B matched control vs targeted adapter; dialogue cluster bootstrap 10000 seed 19412; simulated effort at 500ms/action inspection .25; no tuning on locked fixture.",
+  "limitations": [
+    "Raw Taskmaster files not independently downloaded by this environment; source digests and duplicate exclusion counts from Kaggle receipt.",
+    "Prior exact overlap checks do not prove absence of semantic similarity or pretraining exposure.",
+    "Final assembled training arms require a further overlap audit.",
+    "Raw locked fixture intentionally not committed to engineering branch to avoid architecture tuning."
+  ]
+}

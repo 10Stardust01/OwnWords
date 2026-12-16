@@ -188,6 +188,80 @@
         "No paid training launched in this recovery session; current balance unavailable through connector.",
         "Preserve frozen Taskmaster-2 and formal semantic thresholds."
       ]
+    },
+    {
+      "as_of_ist": "2026-12-16T23:49",
+      "authority": "Participant uploaded files; coordination chat sole launch operator under prior authorization for three matched runs; no additional augmentation or credit purchase.",
+      "matched_format": {
+        "protocol": "second_pass/ownwords/v2/evaluation/FORMAT_PROTOCOL.md",
+        "manifest": "second_pass/ownwords/v2/training/paired-format-manifest.json",
+        "processing_mode": "raw",
+        "rows_per_arm": 2416,
+        "source_upload_receipt": "Participant PowerShell SDK output; provider independently confirmed succeeded and 2416 processed rows per arm; server-side bytes not independently hashed.",
+        "arms": [
+          {
+            "arm": "word",
+            "dataset_id": "43535991-587d-4c4f-8983-32e51d0ba848",
+            "run_id": "c2e009a3-ec88-4ddb-9b85-3991c8be1458",
+            "file_sha256": "98742d477e639f1b61012520a37808582937d0b7b3ea8730be33c635a65f0961",
+            "created_utc": "2026-12-16T18:18:33.179Z"
+          },
+          {
+            "arm": "reply",
+            "dataset_id": "36017623-e68c-4327-81ff-88a5e98b6222",
+            "run_id": "7a8bcf1f-c3c5-4007-b975-0b461043858c",
+            "file_sha256": "5d9cab8683acaf220327481ac4b539e08cb9c58151b0cc00e7cd15486f4ddeff",
+            "created_utc": "2026-12-16T18:18:37.340Z"
+          },
+          {
+            "arm": "mixed",
+            "dataset_id": "346f80ab-3852-4827-b806-b1e1972e9240",
+            "run_id": "a1dfef42-1dcb-4e21-9307-6d8a4496ebf7",
+            "file_sha256": "805fa4284cfe84399f1e0bc7b393f6850528b7ef07eadcea0e1df72291bf77d1",
+            "created_utc": "2026-12-16T18:18:42.298Z"
+          }
+        ],
+        "status_at_launch": "running (all three)",
+        "config": {
+          "model": "Qwen/Qwen3.5-2B",
+          "training_method": "instruction",
+          "data_format": "chat",
+          "column_mapping": {
+            "prompt": "original_prompt",
+            "completion": "original_completion"
+          },
+          "hyperparams": {
+            "training_type": "lora",
+            "n_epochs": 2,
+            "learning_rate": 0.0001,
+            "batch_size": 8,
+            "lora_r": 16,
+            "lora_alpha": 32,
+            "lora_dropout": 0.05,
+            "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+            "lr_scheduler_type": "cosine",
+            "min_lr_ratio": 0.1,
+            "scheduler_num_cycles": 0.5,
+            "warmup_ratio": 0.1,
+            "max_grad_norm": 1,
+            "weight_decay": 0.01,
+            "train_on_inputs": false
+          },
+          "augmentation_domain_rows": 0,
+          "augmentation_general_rows": 0,
+          "max_iterations": 1,
+          "target_win_rate": 0.8
+        },
+        "idempotency_key_pattern": "ownwords-format-v1-{arm}-r16-b8-20261216",
+        "limitations": [
+          "Batch 16 rejected before launch by provider; explicit 8 is provider maximum and identical for all arms. Effective batch accumulation not exposed.",
+          "Seed, exact base revision, source ordering, provider split and per-example normalization cannot be pinned through connector. Treat as matched requested configuration, not strictly controlled reproducibility.",
+          "Provider recommendations matched across all three; deliberate protocol recipe rather than recommendations.",
+          "Credit quote unavailable in connector; user authorized runs, exact debit not yet verified.",
+          "Pending obsolete records 5834678f-b1a2-44aa-b8e8-fc55ce7392b4 and e74160c1-4f27-41b7-93a9-1ad514ad3507 not used; no adaptation launch.",
+          "Frozen Taskmaster-2 untouched; separate targeted semantic review not completed."
+        ]
+      }
     }
   ]
 }

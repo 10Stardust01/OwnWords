@@ -1,0 +1,59 @@
+{
+  "status": "Provider quality regression investigated; root cause partly identified, per-example provider attribution unavailable",
+  "dataset": "96fc53b6-75d6-478d-bbde-861c7b091cdf",
+  "evaluation": {
+    "sample_rows": 100,
+    "headline_before": 9,
+    "headline_after": 8.4,
+    "raw_prompt_mean_before": 9.11,
+    "raw_prompt_mean_after": 9,
+    "completion_mean_before": null,
+    "completion_mean_after": 7.77,
+    "completion_median_after": 10,
+    "completion_min_after": 1,
+    "completion_max_after": 10,
+    "completion_std_after": 3.63,
+    "completion_reference_mean": 9.38,
+    "completion_percentile": 4.5
+  },
+  "export": {
+    "rows": 1600,
+    "exact_prompt_hash_matches": 1600,
+    "enhanced_prompt_null": 1600,
+    "nonempty_completions": 1600,
+    "unchanged_reply_noops": 27,
+    "wrong_slot_other": 5,
+    "identical_comparator": 217,
+    "other_exclusions": 45,
+    "mechanically_usable": 1338
+  },
+  "semantic_spot_check": {
+    "method": "deterministic hash-ranked illustrative examples from mechanical pass; not formal blinded review",
+    "examples": [
+      {
+        "original": "We all have our moments.",
+        "generated": "We all have our moods.",
+        "assessment": "plausible"
+      },
+      {
+        "original": "Do you have a snack preference?",
+        "generated": "Do you have a snap preference?",
+        "assessment": "contextually weak"
+      },
+      {
+        "original": "Home most days.",
+        "generated": "Home most dates.",
+        "assessment": "contextually weak"
+      }
+    ]
+  },
+  "conclusion": "Main reported weakness is generated completion quality, not prompt rewriting. Original prompt-only dataset has no comparable completion baseline. Provider per-row scores and rubric unavailable; cannot quantify attribution to intentionally erroneous text vs actual invalid generations.",
+  "remediation": [
+    "Complete already-running single retry of all 262 rejects, without changing active protocol.",
+    "Two source-masked independent semantic reviews on all mechanically eligible pairs; retain predeclared gates and record exclusions.",
+    "If additional generation is needed after the fixed experiment, independently test replacement-word-only generation with deterministic reconstruction on a training-only pilot; do not mix into locked matched arms.",
+    "For future platform quality comparisons use a completed local comparator baseline and a task-specific rubric measuring exact substitution, prefix, preserved text, grammar and context; verify costs before launching."
+  ],
+  "proposed_rubric": "Assess whether the response fulfills the task of generating a realistic unintended predictive-typing substitution, not whether it reproduces the original intended message. Score 0 for unchanged reply, wrong position, multiple edits, changed prefix or prohibited content; for otherwise valid outputs score 1–10 on grammatical fit and contextual plausibility of the substituted word, with 10 for a natural, realistic but unintended prediction. Apply identical rubric to local and generated examples. Distinctness from comparator is a separate mechanical treatment eligibility criterion, not intrinsic semantic quality.",
+  "limitations": "No new credits spent; no new generation or custom evaluation launched; reviewer approvals and retry output pending. Provider rubric and evaluated row IDs unavailable."
+}

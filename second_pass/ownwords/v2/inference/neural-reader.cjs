@@ -14,7 +14,8 @@ function prompt(r){
  return head+"\nChange only listed words in the draft. Keep all other words, spacing and punctuation exactly. Count from one, contractions as one word.\nDraft: "+r.text+"\n"+
  r.slots.map((s,i)=>s.lock===null?String(i+1)+": replace "+ws[i]+" with a different word starting with "+s.prefix:null).filter(Boolean).join('\n')+"\nReply:";
 }
-function createNeuralReader({endpoint,bindings,fetchImpl=globalThis.fetch,clock=()=>performance.now()}){
+const replacement=require('./replacement.cjs');
+function createNeuralReader({endpoint,bindings,fetchImpl=globalThis.fetch,clock=()=>performance.now(),replacementOnly=false}){
  const url=new URL(endpoint);
  if(url.protocol!=='http:'||!['127.0.0.1','[::1]'].includes(url.hostname)||url.username||url.password||url.search||url.hash||url.pathname!=='/v1/chat/completions')throw new Error('loopback inference endpoint required');
  const models={};
@@ -26,7 +27,8 @@ function createNeuralReader({endpoint,bindings,fetchImpl=globalThis.fetch,clock=
  if(!Object.keys(models).length)throw new Error('no model binding');
  async function propose(r){
   if(!B.validRequest(r)||!models[r.model])throw new Error('invalid or unbound model request');
-  const m=models[r.model], started=clock(), p=prompt(r);
+  const compact=replacementOnly&&r.task==='repair'&&r.slots.filter(s=>s.lock===null).length===1;
+  const m=models[r.model], started=clock(), p=compact?replacement.prompt(r):prompt(r);
   const envelope=(status,proposals=[])=>({...Object.fromEntries(B.ticketKeys.map(k=>[k,r[k]])),
    artifactSha256:m.artifact,status,proposals,preference:null,elapsedMs:Math.max(0,clock()-started)});
   if(p===null)return envelope('abstain');
@@ -44,12 +46,13 @@ function createNeuralReader({endpoint,bindings,fetchImpl=globalThis.fetch,clock=
    if(data.model!==m.alias||!Array.isArray(data.choices))return envelope('error');
    const raw=data.choices.slice(0,cap), seen=new Set(),proposals=[];
    for(const c of raw){
-    const rawText=c?.message?.content;
+    const rawText=compact?replacement.restore(r,c?.message?.content):c?.message?.content;
     // Match the benchmark's narrow, symmetric terminal-CR/LF correction.
     // No leading/trailing spaces, internal newline, or lexical repair is allowed.
     const value=typeof rawText==='string'?rawText.replace(/[\r\n]+$/u,''):rawText;
     // No reasoning/tool calls are accepted as a message.
     if(c?.finish_reason!=='stop'||c?.message?.role!=='assistant'||c.message.tool_calls?.length||
+       c.message.function_call||c.message.reasoning_content||c.message.reasoning||c.message.refusal||
        !B.legalCandidate(r,value)||seen.has(value))continue;
     seen.add(value);proposals.push({candidateId:'p'+proposals.length,text:value,logScore:null});
    }

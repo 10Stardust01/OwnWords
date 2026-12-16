@@ -104,6 +104,34 @@ function createController({artifact,model='base',clock=()=>globalThis.performanc
   if(!B.validRequest(r))return null;
   background={request:copy(r),artifact:neuralArtifact,start:clock()};return copy(r);
  }
+ // Keep one answer on its original lease. An append retains it only via retain().
+ function stageBackground(requestId,response){
+  if(!background||background.request.requestId!==requestId||background.response)return false;
+  const age=clock()-background.start;
+  if(!Number.isFinite(age)||age<0||age>3000||s.review||s.display||
+     !B.verifyResponse(background.request,response,background.artifact)||response.status!=='ok'){
+   cancelBackground();return false;
+  }
+  background.response=copy(response);
+  return !!pending();
+ }
+ function pending(){
+  if(!background)return null;
+  const age=clock()-background.start;
+  if(!Number.isFinite(age)||age<0||age>3000||s.review||s.display){cancelBackground();return null;}
+  if(!background.response)return null;
+  const value=background.response.proposals[0].text;
+  const r=requestShape('pending',1,3000);
+  if(!B.validRequest(r)||!B.legalCandidate(r,value)){cancelBackground();return null;}
+  const i=r.slots.findIndex(x=>x.lock===null),prefix=i<0?B.completionBounds(r.text).prefix:r.slots[i].prefix;
+  const word=i<0?value:B.tokens(value)[i];
+  if(!word.startsWith(prefix)||Array.from(word).length-Array.from(prefix).length<2){cancelBackground();return null;}
+  return {text:value,age,source:background.artifact};
+ }
+ function takePending(revision,interactionLocked=true){
+  if(interactionLocked||s.offers.length||revision!==s.revision||!pending())return null;
+  return finishBackground(background.request.requestId,background.response,{interactionLocked:false});
+ }
  function finishBackground(requestId,response,{interactionLocked=true}={}){
   if(!background||background.request.requestId!==requestId)return null;
   const job=background;cancelBackground();
@@ -124,6 +152,6 @@ function createController({artifact,model='base',clock=()=>globalThis.performanc
   s.memory=memory;s.profileEpoch++;return true;
  }
  function nextMessage(){advance();chain=null;s.text='';s.task='complete';s.slots=[];s.context=[];return snapshot();}
- return Object.freeze({snapshot,edit,editLiteral,invalidate,repairBans,context,profile,changeModel,request,receive,accept,openReview,cancelReview,confirm,beginBackground,finishBackground,cancelBackground,rememberDisplayed,nextMessage});
+ return Object.freeze({snapshot,edit,editLiteral,invalidate,repairBans,context,profile,changeModel,request,receive,accept,openReview,cancelReview,confirm,beginBackground,stageBackground,pending,takePending,finishBackground,cancelBackground,rememberDisplayed,nextMessage});
 }
 module.exports={createController};

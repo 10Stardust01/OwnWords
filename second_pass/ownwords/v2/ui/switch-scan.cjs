@@ -23,6 +23,6 @@ function createSwitchScanner({groups,activate,guard,status,toggle,interval,doc=d
  interval.addEventListener('change',()=>{if(enabled){held=null;next=now()+duration();paint();}});
  doc.addEventListener('keydown',down,true);doc.addEventListener('keyup',up,true);
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&enabled)stop();});win.addEventListener('blur',()=>{if(enabled)stop();});
- return Object.freeze({active:()=>enabled,invalidate,stop});
+ return Object.freeze({active:()=>enabled,held:()=>!!held,invalidate,stop});
 }
 module.exports={createSwitchScanner};

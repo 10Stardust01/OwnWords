@@ -10,7 +10,7 @@ function createBroker({dir,port=8765,artifact,reader}){
  let busy=false;
  const server=http.createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const json=(status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(value));};
   if(req.headers.host!==host||req.headers.origin&&req.headers.origin!==origin||req.headers['sec-fetch-site']==='cross-site')return json(403,{error:'forbidden'});
   if(req.method==='GET'&&req.url==='/api/status')return json(200,{artifact,token});
@@ -39,6 +39,6 @@ if(require.main===module){
  if(!dir||!artifactFile||!alias)throw Error('Usage: node broker.cjs BUILD_DIR LOCAL_MODEL_FILE MODEL_ALIAS [LOOPBACK_ENDPOINT] [PORT]');
  const h=crypto.createHash('sha256'),stream=fs.createReadStream(artifactFile);
  stream.on('data',chunk=>h.update(chunk));stream.on('error',()=>{console.error('Cannot read model artifact');process.exitCode=1;});
- stream.on('end',()=>{const artifact=h.digest('hex'),port=Number(portText),reader=createNeuralReader({endpoint,bindings:{adapted:{alias,artifact}}});const server=createBroker({dir,port,artifact,reader});server.listen(port,'127.0.0.1',()=>console.log('OwnWords: http://127.0.0.1:'+port+'/ (configured local model file hash '+artifact+')'));});
+ stream.on('end',()=>{const artifact=h.digest('hex'),port=Number(portText),reader=createNeuralReader({endpoint,replacementOnly:process.argv[7]==='--replacement-only',bindings:{adapted:{alias,artifact}}});const server=createBroker({dir,port,artifact,reader});server.listen(port,'127.0.0.1',()=>console.log('OwnWords: http://127.0.0.1:'+port+'/ (configured local model file hash '+artifact+')'));});
 }
 module.exports={createBroker};

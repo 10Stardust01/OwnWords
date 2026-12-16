@@ -2,24 +2,49 @@
 const {createController}=require('../core/controller.cjs');
 const B=require('../core/bridge.cjs');
 const {candidates}=require('./local-policy.cjs');
+// Loopback builds share the same fixed module bundle with a dedicated worker.
+// file:// cannot reliably create workers and keeps the synchronous count fallback.
+let worker=null,waiting=null;
+if(location.protocol==='http:'&&typeof Worker==='function'){
+ try{
+  worker=new Worker('bundle.js');
+  worker.onmessage=({data})=>{
+   if(waiting?.id===data.id)waiting.finish(data.values);
+  };
+  worker.onerror=()=>{worker?.terminate();worker=null;waiting?.fallback();};
+ }catch{worker=null;}
+}
 const {createSwitchScanner}=require('./switch-scan.cjs');
 const artifact='177453b7606974555b43c5d247324d18de9356b0b4540fdea97027008c8fffee';
 const C=createController({artifact});
 const $=id=>document.getElementById(id);
 const draft=$('draft'),mode=$('mode'),offers=$('offers'),dialog=$('confirm-dialog'),policy=$('prediction'),show=$('show'),neural=$('neural');
-let broker=null,neuralBusy=false;
+let broker=null,flight=null,pointerHeld=false,queued=false;
+const selection=require('./window.cjs').createWindow({
+ C,ready,render:renderOffers,
+ locked:()=>document.hidden||pointerHeld||(offers.childElementCount&&offers.matches(':hover'))||offers.contains(document.activeElement)||scanner.held()||!!offers.querySelector('[data-switch-target]')||offers.hasAttribute('data-switch-target')
+});
+document.addEventListener('pointerdown',()=>{pointerHeld=true},true);
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>{pointerHeld=false},true);
+function suspend(){
+ pointerHeld=false;press=null;
+ if(dialog.open){flight?.abort();C.cancelBackground();return;}
+ invalidate();
+}
+window.addEventListener('blur',suspend);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
 let timer=null,composing=false,repairing=false,valid=true,contextOK=true,history=[],review=null,press=null;
 function say(s){$('status').textContent=s;}
 const switchActions=new WeakMap();
 function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',action);switchActions.set(b,action);return b;}
-function clearOffers(){clearTimeout(timer);timer=null;offers.replaceChildren();}
-function invalidate(){clearOffers();C.invalidate();}
+function clearOffers(){selection.reset();clearTimeout(timer);timer=null;waiting=null;offers.replaceChildren();}
+function invalidate(){clearOffers();C.invalidate();queued=false;flight?.abort();}
 const atTail=()=>draft.selectionStart===draft.selectionEnd&&draft.selectionEnd===draft.value.length;
 function ready(){const s=C.snapshot();return valid&&contextOK&&!composing&&!dialog.open&&!s.display&&s.text===draft.value&&(repairing?s.task==='repair':mode.value==='initial'?s.task==='initial':s.task==='complete'&&atTail());}
 function edit(value,{record=true,resetRepair=false,appendBackground=false}={}){
  clearOffers();if(!appendBackground)C.invalidate();
  if(record&&C.snapshot().text!==value){history.push(C.snapshot().text);history=history.slice(-100);}
- repairing=false;$('repair').replaceChildren();$('literal').hidden=true;
+ repairing=false;typeHint=null;$('repair').replaceChildren();$('literal').hidden=true;
  if(draft.value!==value)draft.value=value;
  valid=false;
  try{
@@ -35,26 +60,41 @@ function edit(value,{record=true,resetRepair=false,appendBackground=false}={}){
 }
 function schedule(){
  clearTimeout(timer);timer=null;
- if(!ready()||policy.value==='off')return;
+ if(!ready()||policy.value==='off'||document.hidden)return;
  if(/[\u0000-\u001f\u007f]/u.test(draft.value)){say('Literal writing is available. Suggestions are paused for this text.');return;}
- timer=setTimeout(generate,120);
-}
-function generate(){
- timer=null;
- if(!ready()||policy.value==='off')return;
- let r;try{r=C.request({limit:1,deadlineMs:repairing||mode.value==='initial'?1500:350});}catch{return;}
- const t=performance.now();let values=[];
- try{values=candidates(r,policy.value);}catch{say('Suggestions unavailable. Keep typing.');return;}
- const elapsedMs=performance.now()-t;
- const p=values.map((text,i)=>({candidateId:String(i),text,logScore:null}));
- const status=elapsedMs>r.deadlineMs?'timeout':p.length?'ok':'abstain';
- if(!ready()||!C.receive({...Object.fromEntries(B.ticketKeys.map(k=>[k,r[k]])),artifactSha256:artifact,status,proposals:status==='ok'?p:[],preference:null,elapsedMs}))return;
- renderOffers(r,'Local');
- say(p.length&&status==='ok'?'One optional suggestion.':'No matching suggestion. Keep typing.');
+ const scanMs=scanner.active()?Number($('scan-speed').value):0;
+ const revision=C.snapshot().revision;
+ // Start the independent worker before local scoring. Yield rendering to the browser.
  launchNeural();
+ timer=setTimeout(()=>{
+  timer=null;
+  if(!ready()||revision!==C.snapshot().revision||policy.value==='off')return;
+  let r;
+  try{r=C.request({limit:1,deadlineMs:repairing||mode.value==='initial'?1500:350});}catch{return;}
+  const t=performance.now();
+  function finish(values){
+   if(waiting?.id!==r.requestId||!ready()||revision!==C.snapshot().revision)return;
+   waiting=null;clearTimeout(timer);timer=null;
+   const elapsedMs=performance.now()-t;
+   const proposals=elapsedMs>r.deadlineMs?[]:values.map((text,i)=>({candidateId:String(i),text,logScore:null}));
+   const local={...Object.fromEntries(B.ticketKeys.map(k=>[k,r[k]])),artifactSha256:artifact,status:proposals.length?'ok':'abstain',proposals,preference:null,elapsedMs};
+   selection.open(r,local,scanMs,policy.value==='cache'?.25:Number(policy.value),elapsedMs);
+   say('Keep writing or select a suggestion.');
+  }
+  function fallback(){
+   let values=[];
+   try{values=candidates(r,policy.value);}catch{say('Local reader unavailable. Keep typing.');}
+   finish(values);
+  }
+  waiting={id:r.requestId,finish,fallback};
+  if(!worker)return fallback();
+  timer=setTimeout(()=>finish([]),r.deadlineMs);
+  try{worker.postMessage({r,policy:policy.value});}catch{fallback();}
+ },0);
 }
 function renderOffers(r,source){
  offers.replaceChildren();
+ say(source+' suggestion available. Keep typing or choose it.');
  for(const v of C.snapshot().offers){
   const b=button(v.text,e=>{
    if(!e.isTrusted||!ready()||!C.accept(v.candidateId,r.requestId,r.revision)){invalidate();return say('Suggestion no longer available.');}
@@ -65,30 +105,50 @@ function renderOffers(r,source){
  }
  }
 async function launchNeural(){
- if(!broker||!neural.checked||neuralBusy||!ready()||policy.value==='off'||C.snapshot().offers.length)return;
+ if(!broker||!neural.checked||!ready()||policy.value==='off'||C.snapshot().memory.length||C.pending())return;
+ if(flight){queued=true;return;}
  const r=C.beginBackground(broker.artifact);if(!r)return;
- neuralBusy=true;$('neural-status').textContent='Checking a local neural suggestion. Keep writing.';
+ const job=flight=new AbortController();
+ const timeout=setTimeout(()=>job.abort(),3200);
+ $('neural-status').textContent='Checking on this device. Keep writing.';
  try{
-  const response=await fetch('/api/propose',{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json','X-OwnWords-Session':broker.token},body:JSON.stringify(r),signal:AbortSignal.timeout(3400)});
+  const response=await fetch('/api/propose',{method:'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json','X-OwnWords-Session':broker.token},body:JSON.stringify(r),signal:job.signal});
   if(!response.ok)throw Error('local reader unavailable');
   const p=await response.json();
-  const result=C.finishBackground(r.requestId,p,{interactionLocked:!neural.checked||!ready()||timer!==null||offers.contains(document.activeElement)});
-  if(result){renderOffers(result.request,'Neural');say('One optional neural suggestion.');}
-  $('neural-status').textContent=neural.checked?'Local neural assistance ready.':'Off.';
- }catch{C.cancelBackground();$('neural-status').textContent='Local neural reader unavailable. Local writing continues.';}
- finally{neuralBusy=false;}
+  if(!job.signal.aborted&&neural.checked&&ready()){
+   if(C.stageBackground(r.requestId,p))selection.arrive();
+  }else C.cancelBackground();
+  $('neural-status').textContent=!neural.checked?'Off.':['error','timeout'].includes(p.status)?'Local writing continues.':'Local neural assistance ready.';
+ }catch{
+  C.cancelBackground();
+  $('neural-status').textContent=neural.checked?'Local writing continues.':'Off.';
+ }finally{
+  clearTimeout(timeout);flight=null;
+  if(queued){
+   queued=false;
+   if(C.snapshot().revision!==r.revision&&!C.pending()&&!document.hidden)launchNeural();
+  }
+ }
 }
 // The file:// application never attempts a connection. Only the loopback broker can opt in.
 if(location.protocol==='http:'&&location.hostname==='127.0.0.1')fetch('/api/status',{credentials:'omit',redirect:'error',cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{
  if(v&&B.digest(v.artifact)&&typeof v.token==='string'){broker=v;$('neural-settings').hidden=false;}
 }).catch(()=>{});
 neural.addEventListener('change',()=>{invalidate();$('neural-status').textContent=neural.checked?'Local neural assistance enabled.':'Off.';schedule();});
+let typeHint=null;
 function mark(){
  if(mode.value!=='complete'||!valid||composing||C.snapshot().text!==draft.value)return;
  const source=C.snapshot().text,ws=B.tokens(source);
  if(!ws.length||ws.length>32||/[\u0000-\u001f\u007f]/u.test(source))return say('Repair is available for single-line messages of 1–32 words.');
  invalidate();repairing=true;$('literal').hidden=false;$('review').disabled=true;
  const marked=new Set(),prefixes=new Map();
+ typeHint=(key,event)=>{
+  if(marked.size!==1)return say('Mark one word to edit its prefix, or return to full text.');
+  const i=[...marked][0],inp=$('repair').querySelector('input');
+  const text=key==='⌫'?Array.from(inp.value).slice(0,-1).join(''):inp.value+key;
+  if(text.length>32||/\s/u.test(key))return say('Use a single word prefix.');
+  inp.value=text;prefixes.set(i,text);update(event?.isTrusted===true&&key!=='⌫');
+ };
  const render=()=>{
   invalidate();$('repair').replaceChildren();
   ws.forEach((w,i)=>{
@@ -123,6 +183,7 @@ $('undo').addEventListener('click',()=>{if(history.length){mode.value='complete'
 $('mark').addEventListener('click',mark);
 $('literal').addEventListener('click',()=>{mode.value='complete';edit(draft.value);});
 function insert(value,event){
+ if(repairing)return typeHint(value,event);
  const a=draft.selectionStart,b=draft.selectionEnd;
  const appendBackground=event?.isTrusted===true&&a===b&&b===draft.value.length&&mode.value==='complete'&&!repairing&&/^[A-Za-z0-9]$/.test(value);
  let next,pos;
@@ -133,6 +194,7 @@ function insert(value,event){
 }
 let keyPage='lower';
 function moveCaret(direction){
+ if(repairing)return say('Return to full text to move the message cursor.');
  const a=draft.selectionStart,b=draft.selectionEnd;
  const boundaries=[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(draft.value)].map(x=>x.index).concat(draft.value.length);
  const pos=direction<0?(a!==b?a:boundaries.filter(x=>x<a).at(-1)??0):(a!==b?b:boundaries.find(x=>x>b)??draft.value.length);
@@ -202,4 +264,8 @@ const scanner=createSwitchScanner({
   if([$('cancel'),$('save'),$('another'),$('undo'),$('mark'),$('literal'),$('review'),$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')].includes(el))el.click();
  }
 });
+function resetAccess(){if(!dialog.open&&!C.snapshot().display){invalidate();schedule();}}
+$('scan-toggle').addEventListener('click',resetAccess);
+$('scan-speed').addEventListener('change',resetAccess);
+document.addEventListener('keydown',e=>{if(e.key==='F9'&&!e.repeat)resetAccess();},true);
 edit('',{record:false});

@@ -1,0 +1,72 @@
+{
+  "status": "Independent source archive review and deterministic reproduction completed; optional architecture accepted for integration after reconciling branches; real hardware/browser outcomes not independently reproduced",
+  "codex_commit": "17e210c952c3f56789f1aae79557cc53f45b6af0",
+  "reported_base": "da52eaae3dbc42de0dcde2d842fedf4cae2ca050",
+  "source_archive_sha256": "8a50f25b10fac2c699ee87f51c43394159ef268f777595208d243bd937572c32",
+  "archive_crc_pass": true,
+  "local_environment": {
+    "node": "22.16.0",
+    "python": "3.13.5"
+  },
+  "tests": {
+    "passed": 12,
+    "failed": 0,
+    "bundle_build_and_syntax": "pass",
+    "development_replay": "saved results reproduced",
+    "device_replay": "both archived CPU and Arc results reproduced",
+    "browser": "attempts blocked by environment administrator on file and loopback navigation; no independent browser result"
+  },
+  "development": {
+    "groups": 200,
+    "cases": 600,
+    "period_ms": 500,
+    "inspection_price": 0.25,
+    "local": 2277.5,
+    "existing": 2278,
+    "parallel_local_first": 2246.75,
+    "priority": 2190,
+    "proposed": 2190,
+    "relative_gain_over_local_percent": 3.8419,
+    "paired_group_interval_percent": [
+      2.1459,
+      5.8618
+    ],
+    "gain_over_priority": 0
+  },
+  "device_warm_conventional_median_ms": {
+    "cpu": {
+      "completion": 1185,
+      "full_repair": 1870.5,
+      "word_only": 1323
+    },
+    "arc": {
+      "completion": 324,
+      "full_repair": 531.5,
+      "word_only": 333
+    }
+  },
+  "device_exact": {
+    "completion": "1/8 per backend",
+    "full_repair": "6/16 per backend",
+    "word_only": "1/16 per backend"
+  },
+  "device_500ms_replay": {
+    "literal": 147,
+    "local": 151,
+    "cpu_proposed": 151,
+    "arc_proposed": 145.75
+  },
+  "findings": [
+    "Handover medians use a different percentile convention than the conventional even-sample median; corrected values from recorded rows. Conclusion unchanged.",
+    "No independent benefit of calibrated ranking over simple neural priority in this replay.",
+    "Arc receipt logs report 25/25 offloaded layers; hardware unavailable in this audit environment.",
+    "Retain full-reply repair and optional parallel arbitration; local-only startup remains justified by measured CPU replay.",
+    "Resolve intermittent scan toggle and add repeatable browser-level test; current fake DOM test does not reproduce reported intermittent real-device issue.",
+    "Reconcile local research branch with newer remote engineering commits; do not overwrite training audit history. No code merged or pushed from research archive by this audit."
+  ],
+  "limits": [
+    "Development exposed, one archived launch per case, perfect simulated acceptance, simplified scan costs, no actual measured user benefit.",
+    "Hardware replay 24 synthetic cases; no model rerun or artifact byte verification on this environment.",
+    "Taskmaster-2 not used for architecture selection."
+  ]
+}

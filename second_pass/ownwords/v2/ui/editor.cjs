@@ -2,6 +2,7 @@
 const {createController}=require('../core/controller.cjs');
 const B=require('../core/bridge.cjs');
 const {candidates}=require('./local-policy.cjs');
+const {createSwitchScanner}=require('./switch-scan.cjs');
 const artifact='177453b7606974555b43c5d247324d18de9356b0b4540fdea97027008c8fffee';
 const C=createController({artifact});
 const $=id=>document.getElementById(id);
@@ -9,7 +10,8 @@ const draft=$('draft'),mode=$('mode'),offers=$('offers'),dialog=$('confirm-dialo
 let broker=null,neuralBusy=false;
 let timer=null,composing=false,repairing=false,valid=true,contextOK=true,history=[],review=null,press=null;
 function say(s){$('status').textContent=s;}
-function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',action);return b;}
+const switchActions=new WeakMap();
+function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',action);switchActions.set(b,action);return b;}
 function clearOffers(){clearTimeout(timer);timer=null;offers.replaceChildren();}
 function invalidate(){clearOffers();C.invalidate();}
 const atTail=()=>draft.selectionStart===draft.selectionEnd&&draft.selectionEnd===draft.value.length;
@@ -127,7 +129,8 @@ function insert(value){
  else{next=draft.value.slice(0,a)+value+draft.value.slice(b);pos=a+value.length;}
  edit(next);draft.setSelectionRange(pos,pos);selectionChanged();
 }
-for(const k of Array.from('qwertyuiopasdfghjklzxcvbnm.,?!').concat([' ','⌫']))$('keyboard').append(button(k===' '?'Space':k,()=>insert(k)));
+const keyboardKeys=Array.from('qwertyuiopasdfghjklzxcvbnm.,?!').concat([' ','⌫']);
+for(let i=0;i<keyboardKeys.length;i+=8){const row=document.createElement('div');row.className='keyboard-group';row.setAttribute('aria-label','Keyboard group '+(1+i/8));for(const k of keyboardKeys.slice(i,i+8))row.append(button(k===' '?'Space':k,()=>insert(k)));$('keyboard').append(row);}
 function phrases(){
  $('phrases').replaceChildren();
  for(const phrase of C.snapshot().memory){const li=document.createElement('li');li.textContent=phrase;li.append(button('Use',()=>{mode.value='complete';edit(phrase,{resetRepair:true});}),button('Remove',()=>{C.profile(C.snapshot().memory.filter(x=>x!==phrase));invalidate();phrases();schedule();}));$('phrases').append(li);}
@@ -136,17 +139,17 @@ $('clear-memory').addEventListener('click',()=>{C.profile([]);invalidate();phras
 $('review').addEventListener('click',()=>{
  if(repairing||composing||!valid||C.snapshot().text!==draft.value)return;
  clearOffers();review=C.openReview();if(!review)return;
- press=null;$('review-text').textContent=review.literal;$('save').checked=false;dialog.showModal();$('cancel').focus();
+ press=null;$('review-text').textContent=review.literal;$('save').checked=false;dialog.showModal();$('cancel').focus();scanner.invalidate();
 });
 $('cancel').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('close',()=>{C.cancelReview();review=null;press=null;if(!C.snapshot().display)draft.focus();});
+dialog.addEventListener('close',()=>{C.cancelReview();review=null;press=null;if(!C.snapshot().display)draft.focus();scanner.invalidate();});
 function confirm(gesture){
  if(!review||!dialog.open||C.snapshot().text!==draft.value)return;
  const text=C.confirm(review,{gesture,fresh:true});if(text===null)return;
  if($('save').checked){if(C.rememberDisplayed())phrases();else say('Message shown; this phrase cannot be saved.');}
  dialog.close();$('display-text').textContent=text;$('display').hidden=false;
  for(const section of document.querySelectorAll('main > section:not(#display), main > details'))section.hidden=true;
- $('another').focus();
+ $('another').focus();scanner.invalidate();
 }
 // A fresh deliberate press AND release after review. No synthetic click or key repeat.
 show.addEventListener('pointerdown',e=>{if(e.isTrusted&&review&&e.isPrimary&&e.button===0)press={nonce:review.nonce,kind:'pointer',id:e.pointerId};});
@@ -159,5 +162,24 @@ show.addEventListener('click',e=>e.preventDefault());
 $('another').addEventListener('click',()=>{
  C.nextMessage();$('display').hidden=true;for(const section of document.querySelectorAll('main > section:not(#display),main > details'))section.hidden=false;
  mode.value='complete';history=[];$('context').value='';contextOK=true;edit('',{record:false});draft.focus();
+});
+const scanner=createSwitchScanner({
+ toggle:$('scan-toggle'),interval:$('scan-speed'),status:$('scan-status'),
+ guard:()=>{const s=C.snapshot();return JSON.stringify([s.revision,s.profileEpoch,s.modelEpoch,review?.nonce,dialog.open,draft.selectionStart,draft.selectionEnd,s.display]);},
+ groups:()=>{
+  if(dialog.open)return [{id:'review',label:'Review',el:dialog,items:[$('cancel'),$('save'),show]}];
+  if(C.snapshot().display)return [{id:'display',label:'Message',el:$('display'),items:[$('another')]}];
+  const gs=[{id:'write-actions',label:'Writing actions',el:$('write-actions'),items:[$('undo'),$('mark'),$('literal'),$('review')]},
+    {id:'offers',label:'Suggestions',el:offers,items:[...offers.querySelectorAll('button')]},
+    {id:'repair',label:'Repair words',el:$('repair'),items:[...$('repair').querySelectorAll('button')]}];
+  [...$('keyboard').querySelectorAll('.keyboard-group')].forEach((row,i)=>gs.push({id:'keys-'+i,label:'Keyboard '+(1+i),el:row,items:[...row.querySelectorAll('button')]}));
+  return gs;
+ },
+ activate:(el,e)=>{
+  if(!e.isTrusted)return;
+  if(el===show){confirm('switch');return;}
+  const action=switchActions.get(el);if(action){action(e);return;}
+  if([$('cancel'),$('save'),$('another'),$('undo'),$('mark'),$('literal'),$('review')].includes(el))el.click();
+ }
 });
 edit('',{record:false});

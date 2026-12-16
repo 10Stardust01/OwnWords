@@ -70,5 +70,124 @@
     "possible_control": 250,
     "inference": 25,
     "reserve": 175
-  }
+  },
+  "reconciliations": [
+    {
+      "as_of_ist": "2026-12-16",
+      "note": "Append-only reconciliation; original 14 Dec snapshot above is historical, not current launch authority or credit balance.",
+      "authority": {
+        "owner": "ChatGPT coordination thread for Adaption operations; Codex engineering only unless explicitly reassigned",
+        "approved": "User authorized the three matched AutoScientist training arms using existing credits; no new credit purchase; initially one iteration per arm, no augmentation",
+        "balance_verified": false,
+        "actual_total_debit_verified": false
+      },
+      "datasets": [
+        {
+          "id": "5834678f-b1a2-44aa-b8e8-fc55ce7392b4",
+          "name": "ownwords-format-word-98742d477e63",
+          "status": "pending",
+          "rows": null
+        },
+        {
+          "id": "788d7f84-b913-4e91-ad7c-8d95890d77d7",
+          "name": "word_prediction_adversarial",
+          "status": "succeeded",
+          "rows": 262
+        },
+        {
+          "id": "96fc53b6-75d6-478d-bbde-861c7b091cdf",
+          "name": "word_prediction_adversarial_samples",
+          "status": "succeeded",
+          "rows": 1600
+        },
+        {
+          "id": "1c8f31e7-59b6-45e2-b65d-4b95904d3367",
+          "name": "ownwords-targeted-repair-prompts.jsonl",
+          "status": "awaiting_input",
+          "rows": 1600
+        },
+        {
+          "id": "81f50fce-13ef-4d9b-80b3-c28e61c6f62e",
+          "name": "control-train",
+          "status": "succeeded",
+          "rows": 16384
+        },
+        {
+          "id": "cca0c313-0779-4edc-9960-9421ff89efb3",
+          "name": "train",
+          "status": "succeeded",
+          "rows": 16384
+        },
+        {
+          "id": "2e021128-3a7c-4b81-a08a-5c88caeaa54a",
+          "name": "ownwords-sft-d0bd8116408d-retry1",
+          "status": "pending",
+          "rows": null
+        },
+        {
+          "id": "fd2e91d2-2623-42b3-b4d3-fbbde9eb9eeb",
+          "name": "ownwords-sft-d0bd8116408d",
+          "status": "pending",
+          "rows": null
+        },
+        {
+          "id": "8e6a59f3-1524-4b0e-8a7b-f12f1447058d",
+          "name": "typing_error_word_substitution",
+          "status": "succeeded",
+          "rows": 250
+        },
+        {
+          "id": "8ec9c923-eae1-4166-98ab-10f6504ce870",
+          "name": "typing_study_word_substitutions",
+          "status": "succeeded",
+          "rows": 25
+        }
+      ],
+      "training_runs": [
+        {
+          "id": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+          "dataset_id": "cca0c313-0779-4edc-9960-9421ff89efb3",
+          "model": "Qwen/Qwen3.5-2B",
+          "status": "succeeded",
+          "iterations_completed": 1,
+          "provider_win_rate": 0.859,
+          "download_available": true
+        },
+        {
+          "id": "37d16e74-9036-40fc-915f-b610b0dde6cc",
+          "dataset_id": "81f50fce-13ef-4d9b-80b3-c28e61c6f62e",
+          "model": "Qwen/Qwen3.5-4B",
+          "status": "succeeded",
+          "iterations_completed": 1,
+          "provider_win_rate": 0.7778,
+          "download_available": true
+        },
+        {
+          "id": "e3117050-8010-4e9a-bcff-73fda1c54700",
+          "dataset_id": "cca0c313-0779-4edc-9960-9421ff89efb3",
+          "model": "Qwen/Qwen3.5-4B",
+          "status": "succeeded",
+          "iterations_completed": 2,
+          "provider_win_rate": 0.75,
+          "download_available": true
+        }
+      ],
+      "pending_operations": {
+        "matched_format_word_upload": "5834678f-b1a2-44aa-b8e8-fc55ce7392b4",
+        "status": "pending; bytes not uploaded; reconcile before retry",
+        "matched_format_training": "not launched; dataset ingress remains a blocker",
+        "targeted_semantic_review": "two isolated full reviews pending; separate from matched-format arms"
+      },
+      "references": {
+        "semantic_gate": "second_pass/ownwords/v2/training/targeted-retry-semantic-audit.json",
+        "research": "research/ownwords-arbitration@2304a5b234e358a544f06171d6cb62fe8da46c7b",
+        "coordination_index": "https://github.com/10Stardust01/OwnWords/issues/1"
+      },
+      "caveats": [
+        "Provider win rate is not independent accuracy.",
+        "No paid training launched in this recovery session; current balance unavailable through connector.",
+        "Preserve frozen Taskmaster-2 and formal semantic thresholds."
+      ]
+    }
+  ]
 }

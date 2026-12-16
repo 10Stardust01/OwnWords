@@ -12,7 +12,7 @@ async function post(route,data){
  const obj=await res.json();if(!res.ok)throw Error(JSON.stringify(obj).slice(0,350));return obj;
 }
 async function main(){
- assert(['normal','spec','boundary','lookup','extension','verify','cancel'].includes(mode)&&!fs.existsSync(file));
+ assert(['normal','spec','boundary','lookup','extension','verify','cancel','strict','multi'].includes(mode)&&!fs.existsSync(file));
  for(const [k,p] of Object.entries({gguf:model,tpl,binary:exe})){
   const h=crypto.createHash('sha256');for await(const b of fs.createReadStream(p))h.update(b);assert.equal(h.digest('hex'),old[k]);
  }
@@ -79,7 +79,8 @@ async function main(){
     report.rows.push({id:c.id,cancel,ms,obsolete:obsolete.status,status:result.status,exact:result.proposals[0]?.text===c.gold});
    }
   }
-  for(let g=0;mode!=='cancel'&&g<cases.length/2;g++){
+  if(['strict','multi'].includes(mode))await require('./boundary-rank.cjs').run(post,report,path.join(dir,'format1'));
+  for(let g=0;!['cancel','strict','multi'].includes(mode)&&g<cases.length/2;g++){
    const arms=mode==='verify'?['preVerify']:extended?['full','preRank']:mode==='lookup'?['preStop','preRank','prePrior','repeat']:mode==='spec'?['full']:mode==='boundary'?['preBoundary','preBare','preSplit']:['full','uncached','token','aligned','tokenGrammar','pre','preGrammar'];
    for(let a=0;a<arms.length;a++){
     const arm=arms[(g+a)%arms.length];

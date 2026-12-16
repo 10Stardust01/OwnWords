@@ -122,15 +122,34 @@ $('context').addEventListener('input',()=>{invalidate();contextOK=false;try{C.co
 $('undo').addEventListener('click',()=>{if(history.length){mode.value='complete';edit(history.pop(),{record:false,resetRepair:true});}});
 $('mark').addEventListener('click',mark);
 $('literal').addEventListener('click',()=>{mode.value='complete';edit(draft.value);});
-function insert(value){
+function insert(value,event){
  const a=draft.selectionStart,b=draft.selectionEnd;
+ const appendBackground=event?.isTrusted===true&&a===b&&b===draft.value.length&&mode.value==='complete'&&!repairing&&/^[A-Za-z0-9]$/.test(value);
  let next,pos;
  if(value==='⌫'){const head=draft.value.slice(0,a),segments=[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(head)];pos=a===b?(segments.at(-1)?.index??0):a;next=draft.value.slice(0,pos)+draft.value.slice(b);}
  else{next=draft.value.slice(0,a)+value+draft.value.slice(b);pos=a+value.length;}
- edit(next);draft.setSelectionRange(pos,pos);selectionChanged();
+ if(next.length>4096){say('Message length limit reached.');return;}
+ edit(next,{appendBackground});draft.setSelectionRange(pos,pos);caret=pos+':'+pos;
 }
-const keyboardKeys=Array.from('qwertyuiopasdfghjklzxcvbnm.,?!').concat([' ','⌫']);
-for(let i=0;i<keyboardKeys.length;i+=8){const row=document.createElement('div');row.className='keyboard-group';row.setAttribute('aria-label','Keyboard group '+(1+i/8));for(const k of keyboardKeys.slice(i,i+8))row.append(button(k===' '?'Space':k,()=>insert(k)));$('keyboard').append(row);}
+let keyPage='lower';
+function moveCaret(direction){
+ const a=draft.selectionStart,b=draft.selectionEnd;
+ const boundaries=[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(draft.value)].map(x=>x.index).concat(draft.value.length);
+ const pos=direction<0?(a!==b?a:boundaries.filter(x=>x<a).at(-1)??0):(a!==b?b:boundaries.find(x=>x>b)??draft.value.length);
+ draft.setSelectionRange(pos,pos);selectionChanged();
+}
+function renderKeyboard(){
+ const keys=keyPage==='symbols'?Array.from("0123456789@#$%&*()-_+=:;\"'/\\[]{}<>~`|^.,?!"):Array.from(keyPage==='upper'?'QWERTYUIOPASDFGHJKLZXCVBNM.,?!':'qwertyuiopasdfghjklzxcvbnm.,?!');
+ keys.push(' ','⌫','\n');$('keyboard').replaceChildren();
+ for(let i=0;i<keys.length;i+=8){const row=document.createElement('div');row.className='keyboard-group';row.setAttribute('aria-label','Keyboard group '+(1+i/8));for(const k of keys.slice(i,i+8))row.append(button(k===' '?'Space':k==='\n'?'New line':k,e=>insert(k,e)));$('keyboard').append(row);}
+ $('case-key').textContent=keyPage==='upper'?'Lowercase':'Uppercase';$('symbol-key').textContent=keyPage==='symbols'?'Letters':'Numbers & symbols';
+ $('case-key').setAttribute('aria-pressed',String(keyPage==='upper'));$('symbol-key').setAttribute('aria-pressed',String(keyPage==='symbols'));
+}
+$('case-key').addEventListener('click',()=>{keyPage=keyPage==='upper'?'lower':'upper';renderKeyboard();scanner.invalidate();});
+$('symbol-key').addEventListener('click',()=>{keyPage=keyPage==='symbols'?'lower':'symbols';renderKeyboard();scanner.invalidate();});
+$('caret-left').addEventListener('click',()=>moveCaret(-1));$('caret-right').addEventListener('click',()=>moveCaret(1));
+$('mode-key').addEventListener('click',()=>{mode.value=mode.value==='complete'?'initial':'complete';edit(draft.value,{resetRepair:true});});
+renderKeyboard();
 function phrases(){
  $('phrases').replaceChildren();
  for(const phrase of C.snapshot().memory){const li=document.createElement('li');li.textContent=phrase;li.append(button('Use',()=>{mode.value='complete';edit(phrase,{resetRepair:true});}),button('Remove',()=>{C.profile(C.snapshot().memory.filter(x=>x!==phrase));invalidate();phrases();schedule();}));$('phrases').append(li);}
@@ -161,7 +180,7 @@ show.addEventListener('keyup',e=>{if(!['Enter',' '].includes(e.key))return;e.pre
 show.addEventListener('click',e=>e.preventDefault());
 $('another').addEventListener('click',()=>{
  C.nextMessage();$('display').hidden=true;for(const section of document.querySelectorAll('main > section:not(#display),main > details'))section.hidden=false;
- mode.value='complete';history=[];$('context').value='';contextOK=true;edit('',{record:false});draft.focus();
+ mode.value='complete';history=[];$('context').value='';contextOK=true;keyPage='lower';renderKeyboard();edit('',{record:false});draft.focus();
 });
 const scanner=createSwitchScanner({
  toggle:$('scan-toggle'),interval:$('scan-speed'),status:$('scan-status'),
@@ -172,6 +191,7 @@ const scanner=createSwitchScanner({
   const gs=[{id:'write-actions',label:'Writing actions',el:$('write-actions'),items:[$('undo'),$('mark'),$('literal'),$('review')]},
     {id:'offers',label:'Suggestions',el:offers,items:[...offers.querySelectorAll('button')]},
     {id:'repair',label:'Repair words',el:$('repair'),items:[...$('repair').querySelectorAll('button')]}];
+  gs.push({id:'keyboard-actions',label:'Keyboard controls',el:$('keyboard-actions'),items:[$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')]});
   [...$('keyboard').querySelectorAll('.keyboard-group')].forEach((row,i)=>gs.push({id:'keys-'+i,label:'Keyboard '+(1+i),el:row,items:[...row.querySelectorAll('button')]}));
   return gs;
  },
@@ -179,7 +199,7 @@ const scanner=createSwitchScanner({
   if(!e.isTrusted)return;
   if(el===show){confirm('switch');return;}
   const action=switchActions.get(el);if(action){action(e);return;}
-  if([$('cancel'),$('save'),$('another'),$('undo'),$('mark'),$('literal'),$('review')].includes(el))el.click();
+  if([$('cancel'),$('save'),$('another'),$('undo'),$('mark'),$('literal'),$('review'),$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')].includes(el))el.click();
  }
 });
 edit('',{record:false});

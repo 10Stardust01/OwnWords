@@ -14,6 +14,12 @@ const logs=Object.entries(K.arms).map(([arm,a],i)=>({...a,arm,protocol:F.protoco
  rows:s.jobs.map(({key,hash})=>({key,hash,raw:refs.get(key),reason:'stop',ms:250}))}));
 logs[0].artifact=require('../release/original-2b.json').ggufSHA256;
 const report=compare(s,logs);
+const base={...logs[0],...K.base,arm:'base',artifact:'b'.repeat(64)};
+assert.throws(()=>compare(s,[...logs.slice(0,3),base]));
+const five=compare(s,[...logs,base]);
+assert.equal(five.comparisons.synthetic['incumbent/reply vs base/reply'].lost,0);
+assert(!Object.hasOwn(five.comparisons.validation,'incumbent/reply vs base/reply'));
+assert.throws(()=>compare(s,[...logs,{...base,training:'bad'}]));
 assert.equal(report.models.mixed.retention.completion.exact,24);
 assert.equal(report.models.incumbent.retention.initial.exact,24);
 assert.equal(report.models.reply.reply.validation.exact,s.cases.length);

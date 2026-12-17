@@ -25,14 +25,14 @@ function suite(dir){
  return {jobs,cases,repairs,retention,plan:sha(JSON.stringify(jobs))};
 }
 async function collect(dir,out,arm,file,alias,port){
- assert(Object.hasOwn(arms,arm));assert(!fs.existsSync(out));const {jobs,plan}=suite(dir);
+ assert(arm==='original'||arm==='base'||Object.hasOwn(arms,arm));assert(!fs.existsSync(out));const {jobs,plan}=suite(dir);
  const hash=crypto.createHash('sha256');for await(const b of fs.createReadStream(file))hash.update(b);
  const artifact=hash.digest('hex');if(arm==='incumbent')assert.equal(artifact,original.files['OwnWords-2B-Q4_K_M.gguf'].sha256);
  if(alias==='ownwords-local'&&Number(port)===18783){
   const response=await fetch('http://127.0.0.1:18784/api/status',{redirect:'error',signal:AbortSignal.timeout(3000)});
   assert(response.ok);assert.equal((await response.json()).artifact,artifact,'launcher artifact differs from selected model');
  }
- const header={version:1,plan,protocol:F.protocol,artifact,arm,alias,...arms[arm]};
+ const header={version:1,plan,protocol:F.protocol,artifact,arm,alias,...(arm==='base'?base:arm==='original'?arms.incumbent:arms[arm])};
  const tmp=out+'.partial';
  fs.writeFileSync(tmp,JSON.stringify(header)+'\n',{flag:'wx'});
  await F.collect(jobs,arm,artifact,Number(port),alias,(item,n)=>{
@@ -41,6 +41,7 @@ async function collect(dir,out,arm,file,alias,port){
  });
  fs.copyFileSync(tmp,out,fs.constants.COPYFILE_EXCL);
 }
+const base={run:'Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc',training:null};
 if(require.main===module){
  const [dir,out,arm,file,alias='ownwords-local',port='18783']=process.argv.slice(2);
  if(arm==='plan'){
@@ -48,4 +49,4 @@ if(require.main===module){
   fs.writeFileSync(out,JSON.stringify({version:1,jobs,plan,protocol:F.protocol,arms,base:original.reference}),{flag:'wx'});
  }else collect(dir,out,arm,file,alias,port).catch(e=>{console.error(e.message);process.exitCode=1});
 }
-module.exports={suite,arms,collect};
+module.exports={suite,arms,collect,base};

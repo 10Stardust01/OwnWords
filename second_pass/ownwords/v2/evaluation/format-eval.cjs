@@ -70,7 +70,7 @@ function score(cases,logs){
  return {protocol,summary,paired,artifacts:logs.map(({arm,artifact,alias})=>({arm,artifact,alias}))};
 }
 async function collect(jobs,arm,artifact,port,alias,onRow=()=>{}){
- assert((arm==='incumbent'||arms.includes(arm))&&B.digest(artifact)&&Number.isInteger(port)&&port>0&&port<=65535&&/^[a-zA-Z0-9._-]+$/.test(alias));
+ assert((['incumbent','original','base'].includes(arm)||arms.includes(arm))&&B.digest(artifact)&&Number.isInteger(port)&&port>0&&port<=65535&&/^[a-zA-Z0-9._-]+$/.test(alias));
  const request=async prompt=>{
   const {temperature,seed,max_tokens,cache_prompt,stream,n}=protocol;
   const t=performance.now();
@@ -90,7 +90,7 @@ async function collect(jobs,arm,artifact,port,alias,onRow=()=>{}){
  for(const {key,hash,prompt} of jobs){
   const item={key,hash,...await request(prompt)};rows.push(item);onRow(item,rows.length);
  }
- return {protocol,arm,artifact,alias,training:arm==='incumbent'?null:manifest.files['train-'+arm+'.jsonl'].sha256,rows};
+ return {protocol,arm,artifact,alias,training:arms.includes(arm)?manifest.files['train-'+arm+'.jsonl'].sha256:null,rows};
 }
 async function main(){
  const [mode,dir,out,...args]=process.argv.slice(2);

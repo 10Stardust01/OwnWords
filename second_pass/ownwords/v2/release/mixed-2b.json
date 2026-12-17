@@ -1,0 +1,30 @@
+{
+  "arm": "mixed",
+  "expectedRun": "a1dfef42-1dcb-4e21-9307-6d8a4496ebf7",
+  "archiveSHA256": "5c9afb453e23cb6c4f2c94cdfade3b2078972d71ed222021761568cb5a740f93",
+  "adapterSHA256": "540f708be44fddb3375dc816887639f141dba30ecb26661cb7953a8f7535d2be",
+  "templateSHA256": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+  "base": "togethercomputer/Qwen3.5-2B",
+  "revision": null,
+  "textConfigDifferences": [
+    "use_cache"
+  ],
+  "rank": 16,
+  "alpha": 32,
+  "tensorCount": 192,
+  "parameters": 10911744,
+  "allFinite": true,
+  "sharedTokenIDs": 248070,
+  "extraSpecialTokens": [
+    "<|audio_start|>",
+    "<|audio_end|>",
+    "<tts_pad>",
+    "<tts_text_bos>",
+    "<tts_text_eod>",
+    "<tts_text_bos_single>",
+    "<|audio_pad|>"
+  ],
+  "sharedMerges": 247587,
+  "ggufSHA256": null,
+  "provenance": "Run assignment supplied by operator. Confirm against download receipt before comparing."
+}

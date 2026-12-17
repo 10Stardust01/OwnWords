@@ -2,19 +2,20 @@
 const fs=require('fs'),assert=require('assert/strict');
 const {suite,arms}=require('./four-way.cjs'),F=require('./format-eval.cjs'),M=require('./repair-metrics.cjs');
 const B=require('../core/bridge.cjs'),A=require('../core/arbitrate.cjs');
-const primary={incumbent:'reply',reply:'reply',word:'word',mixed:'reply'};
+const primary={incumbent:'reply',reply:'reply',word:'word',mixed:'reply',base:'reply',original:'reply'};
 function readLog(path){
  const [header,...rows]=fs.readFileSync(path,'utf8').trimEnd().split('\n').map(x=>JSON.parse(x));
  return {...header,rows};
 }
 function check(s,log){
  const {arm,rows}=log;
- assert(Object.hasOwn(arms,arm)&&B.digest(log.artifact)&&log.version===1&&log.plan===s.plan);
+ assert((arm==='original'||arm==='base'||Object.hasOwn(arms,arm))&&B.digest(log.artifact)&&log.version===1&&log.plan===s.plan);
  if(arm==='incumbent'){
   const receipt=require('../release/original-2b.json');
   assert.equal(log.artifact,log.runtime?.startsWith('adapter:')?receipt.adapterSHA256:receipt.ggufSHA256,'wrong incumbent artifact');
  }
- assert.equal(log.training,arms[arm].training);assert.equal(log.run,arms[arm].run);
+ const expected=arm==='base'?require('./four-way.cjs').base:arm==='original'?arms.incumbent:arms[arm];
+ assert.equal(log.training,expected.training);assert.equal(log.run,expected.run);
  assert.deepEqual(log.protocol,F.protocol);assert.equal(rows.length,s.jobs.length);
  const index=new Map();
  rows.forEach((r,i)=>{
@@ -59,8 +60,9 @@ function compare(s,logs,partial=false){
  assert.equal(new Set(logs.map(x=>x.arm)).size,logs.length,'duplicate arm');
  assert.equal(new Set(logs.map(x=>x.artifact)).size,logs.length,'duplicate artifact');
  assert.equal(new Set(logs.map(x=>x.runtime||'gguf')).size,1,'do not mix adapter and GGUF timings');
- if(!partial)assert.equal(logs.length,4,'four distinct checkpoints required');
- const result={plan:s.plan,runtime:logs[0].runtime||'gguf',partial:logs.length!==4,missing:Object.keys(arms).filter(k=>!logs.some(x=>x.arm===k)),models:{},comparisons:{}};
+ const missing=Object.keys(arms).filter(k=>!logs.some(x=>x.arm===k));
+ if(!partial)assert.equal(missing.length,0,'four distinct checkpoints required');
+ const result={plan:s.plan,runtime:logs[0].runtime||'gguf',partial:missing.length!==0,missing,models:{},comparisons:{}};
  const cells={};
  const sets=s.external?{taskmaster1:s.external}:{validation:s.cases,synthetic:s.repairs};
  result.scope=s.external?'Exposed Taskmaster-1, 200 groups, normalized prompt and full answer screened':'Validation is incumbent-exposed. Do not use it to select against incumbent. Synthetic cases are development diagnostics.';
@@ -87,6 +89,8 @@ function compare(s,logs,partial=false){
   const out=result.comparisons[which]={};
   const pairs=[...Object.keys(cells).filter(k=>k!=='incumbent/reply').map(k=>['incumbent/reply',k]),
     ['reply/reply','word/word'],['word/word','mixed/word'],['reply/reply','mixed/reply']];
+  if(which!=='validation'&&cells['base/reply'])for(const key of Object.keys(cells))
+   if(!key.startsWith('base/'))pairs.push(['base/'+key.split('/')[1],key]);
   for(const [a,b] of pairs)if(cells[a]&&cells[b]&&!(which==='validation'&&a==='incumbent/reply'&&!b.startsWith('incumbent/')))
    out[b+' vs '+a]=M.paired(cells[a][which],cells[b][which]);
   const local=cases.map(c=>M.measure(c,null,0));

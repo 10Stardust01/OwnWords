@@ -49,6 +49,12 @@ The GGUF contains 284 tensors, 24 blocks and a 2,048-wide hidden state. Its toke
 
 ## Results
 
+On 200 Taskmaster-1 development repairs screened for prompt and full-answer overlap, this GGUF recovered 125 exact replies, including 105 eligible for display. The public Qwen3.5-2B Q4_K_M baseline recovered 37 exact and 35 eligible. The paired eligible difference was +35 percentage points (95% group bootstrap interval 27.5 to 42). A separate conversion of the same adapter matched to the baseline conversion recovered 104 eligible replies. These are previously examined development conversations.
+
+On Intel Arc Vulkan, median / p95 latency was 631.5 / 1018 ms versus 608.5 / 1578 ms for base. Simulated direct effort at 500 ms per action fell 2.41% versus base and 3.85% versus local-only assistance. The simulator assumes perfect rejection. Of 135 eligible proposals, 30 differed from the intended text. None of three specialist checkpoints passed both recovery and effort requirements. The selected checkpoint remains weak on initials (2/24 synthetic probes).
+
+### Earlier pre-conversion comparison
+
 | Task | Public 2B reference | Adapted 2B before conversion |
 |---|---:|---:|
 | Initials | 0/200 | 5/200 |

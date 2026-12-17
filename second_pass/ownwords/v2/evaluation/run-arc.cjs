@@ -4,12 +4,17 @@ const {spawn}=require('node:child_process'),{once}=require('node:events'),sleep=
 const K=require('./four-way.cjs'),cfg=require('./windows-vulkan.json');
 const root='.local/ow2',exe=root+'/vulkan/llama-server.exe',tpl=root+'/chat_template.jinja';
 const hash=async p=>{const h=crypto.createHash('sha256');for await(const chunk of fs.createReadStream(p))h.update(chunk);return h.digest('hex')};
-async function run(arm){
- assert(['word','reply','mixed','base','original'].includes(arm));
- const dir=root+'/final/'+arm,file=dir+'/model.gguf';
- const rec=JSON.parse(fs.readFileSync(dir+'/receipt.json'));
+async function run(arm,collect){
+ if(collect){
+  assert.equal(await hash(exe),cfg.binary);assert.equal(await hash(tpl),cfg.tpl);
+  assert(['base','incumbent'].includes(arm));
+ }
+ const deployed=arm==='incumbent'&&collect;
+ assert(deployed||['word','reply','mixed','base','original'].includes(arm));
+ const dir=root+'/final/'+arm,file=deployed?root+'/OwnWords-2B-Q4_K_M.gguf':dir+'/model.gguf';
+ const rec=deployed?{arm,template:cfg.tpl,artifact:cfg.gguf}:JSON.parse(fs.readFileSync(dir+'/receipt.json'));
  assert.equal(rec.arm,arm);assert.equal(rec.template,cfg.tpl);
- assert.equal(rec.adapter,arm==='base'?null:require('../release/'+arm+'-2b.json').adapterSHA256);
+ if(!deployed)assert.equal(rec.adapter,arm==='base'?null:require('../release/'+arm+'-2b.json').adapterSHA256);
  assert.equal(await hash(file),rec.artifact);
  const alias='ownwords-local',port=18785;
  const args=cfg.flags.map(x=>x==='18783'?String(port):x==='ownwords-2b'?alias:x);
@@ -28,6 +33,7 @@ async function run(arm){
   if(!boot.includes('offloaded'))console.log(boot.slice(0,550));
   console.log(arm,boot.split('\n').filter(x=>/Intel.*Arc|offloaded .* layers/.test(x)).slice(-3));
   assert(/Intel.*Arc/i.test(boot)&&/offloaded (\d+)\/\1 layers/.test(boot),'check Vulkan offload');
+  if(collect)return await collect(rec,port,alias);
   if(process.env.OW_BOOT_ONLY==='1')return;
   for(const [label,input] of [['screened','screened.json'],['dev','format1']]){
    const out=dir+'/'+label+'.jsonl';
@@ -41,7 +47,8 @@ async function run(arm){
   }
  }finally{child.kill();await exit}
 }
-(async()=>{
+module.exports=run;
+if(require.main===module)(async()=>{
  assert.equal(await hash(exe),cfg.binary);assert.equal(await hash(tpl),cfg.tpl);
  for(const arm of process.argv.slice(2))await run(arm);
 })().catch(e=>{console.error(e);process.exitCode=1});

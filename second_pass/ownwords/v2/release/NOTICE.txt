@@ -1,4 +1,4 @@
-OwnWords 2B release candidate
+OwnWords 2B
 Based on Qwen/Qwen3.5-2B, Qwen team. Upstream model license Apache 2.0.
 https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc
 Modifications by the OwnWords project include supervised LoRA tuning, adapter
@@ -14,4 +14,4 @@ The project filtered and deduplicated dialogues and derived simulated incorrect
 drafts, prefixes, initials, completion tasks and training instructions. The
 separate editor includes count statistics derived from the English data.
 No endorsement by upstream authors is implied. No raw dialogues are distributed
-in this model payload. Separate release approval is required for derived weights.
+in this model payload. The model weights are released under Apache 2.0.

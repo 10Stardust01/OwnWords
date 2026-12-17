@@ -1,4 +1,5 @@
 ---
+license: apache-2.0
 language:
 - en
 base_model: Qwen/Qwen3.5-2B
@@ -49,6 +50,23 @@ The GGUF contains 284 tensors, 24 blocks and a 2,048-wide hidden state. Its toke
 
 ## Results
 
+### Prospective Taskmaster-2 comparison
+
+The locked deployment matched **647/1,120** exact references (57.77%) versus **218/1,120** for unadapted Qwen3.5-2B (19.46%). The difference was +38.30 percentage points [35.09, 41.52]. Each of 280 role-play dialogues supplied four related tasks.
+
+| Task | Base exact /280 | OwnWords exact /280 | Simulated effort reduction vs base |
+|---|---:|---:|---:|
+| Initials | 1 | 9 | 0% |
+| Marked repair | 103 | 205 | 4.46% |
+| Prefix repair | 100 | 226 | 2.67% |
+| Completion | 14 | 207 | 13.13% |
+
+**Primary outcome.** Simulated effort fell by 0.81% [0.56, 1.09], below the 3% gate. The shared local-only initials path accounted for 86% of base cost. The simulator charged 0.25 actions per inspected word at 500 ms per action with perfect error recognition. The 95% intervals resample whole dialogues 10,000 times. Task results are descriptive. Median / p95 inference latency was 696 / 1298 ms versus base 565.5 / 1482 ms. Base timed out 33 times and OwnWords zero times. Timeouts count as misses.
+
+Before access, the proposed targeted-versus-control comparison was amended to the approved incumbent versus public base. Same Arc Vulkan runtime and frozen prompts, sequential runs. In 68 dialogues, frozen speaker labels differ from editor reconstruction. No tuning or reselection followed. Unknown foundation exposure and conversion differences limit attribution. These results measure reference recovery and simulated costs, not human communication speed.
+
+### Selection evidence
+
 On 200 Taskmaster-1 development repairs screened for prompt and full-answer overlap, this GGUF recovered 125 exact replies, including 105 eligible for display. The public Qwen3.5-2B Q4_K_M baseline recovered 37 exact and 35 eligible. The paired eligible difference was +35 percentage points (95% group bootstrap interval 27.5 to 42). A separate conversion of the same adapter matched to the baseline conversion recovered 104 eligible replies. These are previously examined development conversations.
 
 On Intel Arc Vulkan, median / p95 latency was 631.5 / 1018 ms versus 608.5 / 1578 ms for base. Simulated direct effort at 500 ms per action fell 2.41% versus base and 3.85% versus local-only assistance. The simulator assumes perfect rejection. Of 135 eligible proposals, 30 differed from the intended text. None of three specialist checkpoints passed both recovery and effort requirements. The selected checkpoint remains weak on initials (2/24 synthetic probes).
@@ -69,4 +87,6 @@ Archived Taskmaster-1 development results across 200 correlated conversations, e
 
 Derived from Keith Vertanen, Michigan Technological University, [Multilingual Datasets for Augmentative and Alternative Communication](https://zenodo.org/records/23565608), original English crowdsourced dialogues under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include filtering, constructing simulated errors, spelling cues and task prompts. No endorsement is implied. The data do not document actual device usage. AI assistants contributed to development and documentation.
 
-See LICENSE for the upstream Apache 2.0 terms and NOTICE.txt for modifications. This candidate is staged privately pending clearance of the provider export and derived-weight redistribution terms.
+Released under Apache 2.0. See LICENSE and NOTICE.txt for attribution and modifications. Keep both files with redistributed copies. The GGUF SHA-256 is 105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950.
+
+Taskmaster evaluations use [Google Research Taskmaster](https://github.com/google-research-datasets/Taskmaster) under CC BY 4.0. Evaluation turns were transformed into simulated editing tasks. The dialogues are role-play, not recordings of assistive communication device use.

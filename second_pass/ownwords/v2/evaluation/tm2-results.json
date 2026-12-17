@@ -1,0 +1,522 @@
+{
+  "reports": {
+    "base": {
+      "artifact": "89159591d56f5c229d17d2e3e6912e420a369446bcf97c5fea395387f6a187dd",
+      "log": "ce0165e91129b9151afcd982ac55411fd61a136424ff18be4663581f7bcc517d"
+    },
+    "incumbent": {
+      "artifact": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950",
+      "log": "b2cd2bab01a24691fef65ccc5f9b52e063700f4f00ca1919258206628ae22b3b"
+    }
+  },
+  "plan": "248e4b38728d1e19454f28b6597d6b14fb78e444544bfe54a26c51f1ad7bd840",
+  "overlap": {
+    "incumbent": {
+      "prompt": 0,
+      "reply": 0
+    },
+    "word": {
+      "prompt": 0,
+      "reply": 0
+    },
+    "mixed": {
+      "prompt": 0,
+      "reply": 0
+    },
+    "reply": {
+      "prompt": 0,
+      "reply": 0
+    }
+  },
+  "overall": {
+    "n": 1120,
+    "roleMismatch": 272,
+    "literal": 18828,
+    "local": 18780.25,
+    "base": {
+      "legal": 367,
+      "exact": 218,
+      "cost": 18740.5,
+      "medianMs": 565.5,
+      "p95Ms": 1482,
+      "timeout": 33,
+      "invalid": 0,
+      "length": 0
+    },
+    "incumbent": {
+      "legal": 848,
+      "exact": 647,
+      "cost": 18588.5,
+      "medianMs": 696.0,
+      "p95Ms": 1298,
+      "timeout": 0,
+      "invalid": 0,
+      "length": 0
+    }
+  },
+  "task": {
+    "complete": {
+      "n": 280,
+      "roleMismatch": 68,
+      "literal": 863,
+      "local": 605.75,
+      "base": {
+        "legal": 67,
+        "exact": 14,
+        "cost": 607.25,
+        "medianMs": 299.5,
+        "p95Ms": 514,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 262,
+        "exact": 207,
+        "cost": 527.5,
+        "medianMs": 314.0,
+        "p95Ms": 557,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      },
+      "paired": {
+        "exactDeltaPP": [
+          68.92857,
+          63.21429,
+          74.28571
+        ],
+        "savingVsBasePct": [
+          13.13298,
+          8.8926,
+          17.53228
+        ],
+        "savingVsLocalPct": [
+          12.91787,
+          8.65585,
+          17.40506
+        ],
+        "savingVsLiteralPct": [
+          38.87601,
+          34.24236,
+          43.41268
+        ]
+      }
+    },
+    "initial": {
+      "n": 280,
+      "roleMismatch": 68,
+      "literal": 15399,
+      "local": 16148.0,
+      "base": {
+        "legal": 4,
+        "exact": 1,
+        "cost": 16148.0,
+        "medianMs": 503.0,
+        "p95Ms": 939,
+        "timeout": 1,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 66,
+        "exact": 9,
+        "cost": 16148.0,
+        "medianMs": 790.0,
+        "p95Ms": 1364,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      },
+      "paired": {
+        "exactDeltaPP": [
+          2.85714,
+          1.07143,
+          5.0
+        ],
+        "savingVsBasePct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savingVsLocalPct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "savingVsLiteralPct": [
+          -4.86395,
+          -4.92541,
+          -4.80277
+        ]
+      }
+    },
+    "marked": {
+      "n": 280,
+      "roleMismatch": 68,
+      "literal": 1423,
+      "local": 1108.25,
+      "base": {
+        "legal": 146,
+        "exact": 103,
+        "cost": 1077.0,
+        "medianMs": 734.5,
+        "p95Ms": 3002,
+        "timeout": 15,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 262,
+        "exact": 205,
+        "cost": 1029.0,
+        "medianMs": 772.0,
+        "p95Ms": 1347,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      },
+      "paired": {
+        "exactDeltaPP": [
+          36.42857,
+          30.34821,
+          42.5
+        ],
+        "savingVsBasePct": [
+          4.45682,
+          2.36379,
+          6.6682
+        ],
+        "savingVsLocalPct": [
+          7.15091,
+          4.9624,
+          9.38124
+        ],
+        "savingVsLiteralPct": [
+          27.68798,
+          24.15764,
+          31.24546
+        ]
+      }
+    },
+    "prefix": {
+      "n": 280,
+      "roleMismatch": 68,
+      "literal": 1143,
+      "local": 918.25,
+      "base": {
+        "legal": 150,
+        "exact": 100,
+        "cost": 908.25,
+        "medianMs": 723.5,
+        "p95Ms": 3006,
+        "timeout": 17,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 258,
+        "exact": 226,
+        "cost": 884.0,
+        "medianMs": 758.0,
+        "p95Ms": 1306,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      },
+      "paired": {
+        "exactDeltaPP": [
+          45.0,
+          38.57143,
+          51.42857
+        ],
+        "savingVsBasePct": [
+          2.66997,
+          1.01346,
+          4.415
+        ],
+        "savingVsLocalPct": [
+          3.72992,
+          2.10523,
+          5.44823
+        ],
+        "savingVsLiteralPct": [
+          22.65967,
+          19.05272,
+          26.20089
+        ]
+      }
+    }
+  },
+  "domain": {
+    "flights": {
+      "n": 160,
+      "roleMismatch": 40,
+      "literal": 2514,
+      "local": 2522.75,
+      "base": {
+        "legal": 42,
+        "exact": 19,
+        "cost": 2519.75,
+        "medianMs": 505.0,
+        "p95Ms": 3002,
+        "timeout": 9,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 124,
+        "exact": 101,
+        "cost": 2469.75,
+        "medianMs": 664.5,
+        "p95Ms": 1281,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      }
+    },
+    "food-ordering": {
+      "n": 160,
+      "roleMismatch": 36,
+      "literal": 2872,
+      "local": 2806.5,
+      "base": {
+        "legal": 62,
+        "exact": 49,
+        "cost": 2802.75,
+        "medianMs": 528.0,
+        "p95Ms": 1147,
+        "timeout": 3,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 123,
+        "exact": 104,
+        "cost": 2800.5,
+        "medianMs": 709.0,
+        "p95Ms": 1400,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      }
+    },
+    "hotels": {
+      "n": 160,
+      "roleMismatch": 32,
+      "literal": 2523,
+      "local": 2510.75,
+      "base": {
+        "legal": 50,
+        "exact": 35,
+        "cost": 2494.5,
+        "medianMs": 547.0,
+        "p95Ms": 1607,
+        "timeout": 6,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 121,
+        "exact": 94,
+        "cost": 2471.5,
+        "medianMs": 721.0,
+        "p95Ms": 1277,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      }
+    },
+    "movies": {
+      "n": 160,
+      "roleMismatch": 36,
+      "literal": 2989,
+      "local": 2994.75,
+      "base": {
+        "legal": 57,
+        "exact": 31,
+        "cost": 2987.75,
+        "medianMs": 553.5,
+        "p95Ms": 1161,
+        "timeout": 1,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 110,
+        "exact": 83,
+        "cost": 2968.5,
+        "medianMs": 678.5,
+        "p95Ms": 1347,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      }
+    },
+    "music": {
+      "n": 160,
+      "roleMismatch": 56,
+      "literal": 2928,
+      "local": 2981.5,
+      "base": {
+        "legal": 44,
+        "exact": 21,
+        "cost": 2981.25,
+        "medianMs": 669.0,
+        "p95Ms": 2474,
+        "timeout": 8,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 120,
+        "exact": 82,
+        "cost": 2969.0,
+        "medianMs": 743.0,
+        "p95Ms": 1218,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      }
+    },
+    "restaurant-search": {
+      "n": 160,
+      "roleMismatch": 48,
+      "literal": 2558,
+      "local": 2486.75,
+      "base": {
+        "legal": 49,
+        "exact": 32,
+        "cost": 2484.5,
+        "medianMs": 588.0,
+        "p95Ms": 1507,
+        "timeout": 4,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 128,
+        "exact": 100,
+        "cost": 2452.5,
+        "medianMs": 698.0,
+        "p95Ms": 1366,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      }
+    },
+    "sports": {
+      "n": 160,
+      "roleMismatch": 24,
+      "literal": 2444,
+      "local": 2477.25,
+      "base": {
+        "legal": 63,
+        "exact": 31,
+        "cost": 2470.0,
+        "medianMs": 573.0,
+        "p95Ms": 1189,
+        "timeout": 2,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 122,
+        "exact": 83,
+        "cost": 2456.75,
+        "medianMs": 614.0,
+        "p95Ms": 1097,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      }
+    }
+  },
+  "stratum": {
+    "different-second": {
+      "n": 560,
+      "roleMismatch": 148,
+      "literal": 9530,
+      "local": 9523.5,
+      "base": {
+        "legal": 186,
+        "exact": 109,
+        "cost": 9496.0,
+        "medianMs": 554.0,
+        "p95Ms": 1341,
+        "timeout": 13,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 430,
+        "exact": 319,
+        "cost": 9437.5,
+        "medianMs": 700.0,
+        "p95Ms": 1293,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      }
+    },
+    "same-two": {
+      "n": 560,
+      "roleMismatch": 124,
+      "literal": 9298,
+      "local": 9256.75,
+      "base": {
+        "legal": 181,
+        "exact": 109,
+        "cost": 9244.5,
+        "medianMs": 573.5,
+        "p95Ms": 1636,
+        "timeout": 20,
+        "invalid": 0,
+        "length": 0
+      },
+      "incumbent": {
+        "legal": 418,
+        "exact": 328,
+        "cost": 9151.0,
+        "medianMs": 689.5,
+        "p95Ms": 1298,
+        "timeout": 0,
+        "invalid": 0,
+        "length": 0
+      }
+    }
+  },
+  "paired": {
+    "exactDeltaPP": [
+      38.30357,
+      35.08929,
+      41.51786
+    ],
+    "savingVsBasePct": [
+      0.81108,
+      0.55801,
+      1.08856
+    ],
+    "savingVsLocalPct": [
+      1.02102,
+      0.73943,
+      1.32551
+    ],
+    "savingVsLiteralPct": [
+      1.27204,
+      0.50749,
+      2.08943
+    ]
+  },
+  "gates": {
+    "effort3": false,
+    "positiveLower": true,
+    "retention": true,
+    "combined": false,
+    "effort10": false,
+    "localWin": true,
+    "timeoutWithin5": true,
+    "fullProduct": "unverified"
+  },
+  "intervals": "point, paired percentile 95% low and high; 10000 dialogue resamples, Python Random 19412"
+}

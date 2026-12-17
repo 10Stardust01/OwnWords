@@ -262,6 +262,144 @@
           "Frozen Taskmaster-2 untouched; separate targeted semantic review not completed."
         ]
       }
+    },
+    {
+      "as_of_ist": "2026-12-17T12:08",
+      "event": "Three matched-format runs completed; no new launches",
+      "runs": [
+        {
+          "arm": "word",
+          "id": "c2e009a3-ec88-4ddb-9b85-3991c8be1458",
+          "dataset_id": "43535991-587d-4c4f-8983-32e51d0ba848",
+          "model": "Qwen/Qwen3.5-2B",
+          "status": "succeeded",
+          "created_at": "2026-12-16T18:18:33.179Z",
+          "completed_at": "2026-12-16T18:54:18.406Z",
+          "iterations_completed": 1,
+          "max_iterations": 1,
+          "target_win_rate": 0.8,
+          "best_win_rate": 0.8784,
+          "score_metric": "win_rate",
+          "best_accuracy": null,
+          "training_method": "instruction",
+          "alignment_dpo_fraction": null,
+          "best_hyperparams": {
+            "lora_r": 16,
+            "n_epochs": 2,
+            "batch_size": 8,
+            "lora_alpha": 32,
+            "lora_dropout": 0.05,
+            "min_lr_ratio": 0.1,
+            "warmup_ratio": 0.1,
+            "weight_decay": 0.01,
+            "learning_rate": 0.0001,
+            "max_grad_norm": 1,
+            "train_on_inputs": false,
+            "lr_scheduler_type": "cosine",
+            "scheduler_num_cycles": 0.5,
+            "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+            "training_type": "lora"
+          },
+          "column_mapping": {
+            "prompt": "original_prompt",
+            "completion": "original_completion"
+          },
+          "warm_start": null,
+          "download_available": true,
+          "error": null
+        },
+        {
+          "arm": "reply",
+          "id": "7a8bcf1f-c3c5-4007-b975-0b461043858c",
+          "dataset_id": "36017623-e68c-4327-81ff-88a5e98b6222",
+          "model": "Qwen/Qwen3.5-2B",
+          "status": "succeeded",
+          "created_at": "2026-12-16T18:18:37.340Z",
+          "completed_at": "2026-12-16T18:37:58.342Z",
+          "iterations_completed": 1,
+          "max_iterations": 1,
+          "target_win_rate": 0.8,
+          "best_win_rate": 0.8717,
+          "score_metric": "win_rate",
+          "best_accuracy": null,
+          "training_method": "instruction",
+          "alignment_dpo_fraction": null,
+          "best_hyperparams": {
+            "lora_r": 16,
+            "n_epochs": 2,
+            "batch_size": 8,
+            "lora_alpha": 32,
+            "lora_dropout": 0.05,
+            "min_lr_ratio": 0.1,
+            "warmup_ratio": 0.1,
+            "weight_decay": 0.01,
+            "learning_rate": 0.0001,
+            "max_grad_norm": 1,
+            "train_on_inputs": false,
+            "lr_scheduler_type": "cosine",
+            "scheduler_num_cycles": 0.5,
+            "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+            "training_type": "lora"
+          },
+          "column_mapping": {
+            "prompt": "original_prompt",
+            "completion": "original_completion"
+          },
+          "warm_start": null,
+          "download_available": true,
+          "error": null
+        },
+        {
+          "arm": "mixed",
+          "id": "a1dfef42-1dcb-4e21-9307-6d8a4496ebf7",
+          "dataset_id": "346f80ab-3852-4827-b806-b1e1972e9240",
+          "model": "Qwen/Qwen3.5-2B",
+          "status": "succeeded",
+          "created_at": "2026-12-16T18:18:42.298Z",
+          "completed_at": "2026-12-16T18:54:09.519Z",
+          "iterations_completed": 1,
+          "max_iterations": 1,
+          "target_win_rate": 0.8,
+          "best_win_rate": 0.8482,
+          "score_metric": "win_rate",
+          "best_accuracy": null,
+          "training_method": "instruction",
+          "alignment_dpo_fraction": null,
+          "best_hyperparams": {
+            "lora_r": 16,
+            "n_epochs": 2,
+            "batch_size": 8,
+            "lora_alpha": 32,
+            "lora_dropout": 0.05,
+            "min_lr_ratio": 0.1,
+            "warmup_ratio": 0.1,
+            "weight_decay": 0.01,
+            "learning_rate": 0.0001,
+            "max_grad_norm": 1,
+            "train_on_inputs": false,
+            "lr_scheduler_type": "cosine",
+            "scheduler_num_cycles": 0.5,
+            "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+            "training_type": "lora"
+          },
+          "column_mapping": {
+            "prompt": "original_prompt",
+            "completion": "original_completion"
+          },
+          "warm_start": null,
+          "download_available": true,
+          "error": null
+        }
+      ],
+      "credit_debit_verified": false,
+      "selection": "Provider win rate is diagnostic, not a cross-format selection metric. All checkpoints require matched development evaluation; incumbent overlap with 251-case format split prohibits comparison on that split.",
+      "original_checkpoint": {
+        "run_id": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+        "archive_sha256": "22585fbb89e0c323902bed711389ee02584dd31a60d0a8ce66dee8c31003ea7d",
+        "adapter_sha256": "4181a3bb7c0b0cfcb526ee8314f6bfc6a01e1bc43ed5d7e5425022139657e939",
+        "evidence": "research/ownwords-arbitration@a6b9fe7580ea64b9749ec74a488ffcb3b53461f9: second_pass/ownwords/v2/release/original-2b.json",
+        "limitations": "Exact provider base revision unspecified, merge not rerun."
+      }
     }
   ]
 }

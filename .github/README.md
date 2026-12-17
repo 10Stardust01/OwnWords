@@ -28,6 +28,8 @@ F8 selects the highlighted group or control during single-switch scanning. F9 st
 
 ## What the evidence supports
 
+**17 December update.** [The original checkpoint receipt](../second_pass/ownwords/v2/release/original-2b.json) now verifies the 2B adapter bytes. The three matched experiments have launched. See the [four-model protocol and training-overlap warning](../second_pass/ownwords/v2/evaluation/FOUR_WAY.md). The development editor adds **Use my spelling** for a marked word when no suggestion captures the writer's intent. This changes only the draft, retains punctuation and still requires review. RC1 packages are unchanged.
+
 * Against a named public 2B reference, the [adapted model's archived development score](../second_pass/ownwords/v2/evaluation/2b-external-audit.json) was 383/800 vs 80/800 exact. This comparison precedes quantization. Only five of 200 initial-only utterances were recovered.
 * [Development replay](../second_pass/ownwords/v2/ADAPTIVE_INFERENCE.md) estimated 3.84% lower effort than local-only at one simulated cadence. Device timing matters. CPU predictions can arrive too late. No independent benefit was established for calibrated ranking over neural priority.
 * [Boundary-verified ranking](../second_pass/ownwords/v2/evaluation/BOUNDARY_STUDY.md) reduced median latency but worsened tail latency in a synthetic study. Production keeps full-reply repair and neural priority. The three matched training arms remain experimental.

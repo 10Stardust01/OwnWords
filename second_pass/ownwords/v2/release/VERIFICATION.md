@@ -1,5 +1,7 @@
 # OwnWords RC1 | private staging record
 
+**17 December follow-up.** The original 2B archive has now been received and independently checked. See [the new checkpoint verification](original-2b.json) and [four-way comparison record](../evaluation/FOUR_WAY.md). This supersedes the earlier adapter availability limitation below. The provider revision remains unspecified. Existing RC1 packages and the historical receipts are unchanged.
+
 16 December 2026. The [coordination draft](../NEURAL_MODEL_CARD_DRAFT.md) from 04abe835 is preserved byte for byte. The [candidate card](MODEL_CARD.md) is for the staged GGUF. The existing 2B reader is provisional. The main project coordination chat owns platform operations, checkpoint selection and any publication decision. No hub uploads, paid jobs or prospective benchmark work were performed.
 
 ## Verified in this pass

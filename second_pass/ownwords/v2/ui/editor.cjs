@@ -45,7 +45,7 @@ function ready(){const s=C.snapshot();return valid&&contextOK&&!composing&&!dial
 function edit(value,{record=true,resetRepair=false,appendBackground=false}={}){
  clearOffers();if(!appendBackground)C.invalidate();
  if(record&&C.snapshot().text!==value){history.push(C.snapshot().text);history=history.slice(-100);}
- repairing=false;typeHint=null;$('repair').replaceChildren();$('literal').hidden=true;
+ repairing=false;typeHint=null;$('repair').replaceChildren();$('literal').hidden=true;$('spelling').hidden=true;
  if(draft.value!==value)draft.value=value;
  valid=false;
  try{
@@ -93,8 +93,10 @@ function schedule(requested=false){
    const elapsedMs=performance.now()-t;
    const proposals=elapsedMs>r.deadlineMs?[]:values.map((text,i)=>({candidateId:String(i),text,logScore:null}));
    const local={...Object.fromEntries(B.ticketKeys.map(k=>[k,r[k]])),artifactSha256:artifact,status:proposals.length?'ok':'abstain',proposals,preference:null,elapsedMs};
-   selection.open(r,local,scanMs,policy.value==='cache'?.25:Number(policy.value),elapsedMs,requested);
+   selection.open(r,local,scanMs,policy.value==='cache'?.25:Number(policy.value),elapsedMs,requested,
+    ()=>say(repairing?'No matching suggestion. Spell the word and choose Use my spelling.':'No matching suggestion. Keep writing.'));
    say(requested?'Checking this draft. You can keep writing.':'Keep writing or select a suggestion.');
+   if(requested&&!flight&&!C.pending())selection.settled(revision);
   }
   function fallback(){
    let values=[];
@@ -149,6 +151,7 @@ async function launchNeural(){
    queued=false;
    if(C.snapshot().revision!==r.revision&&!C.pending()&&!document.hidden)launchNeural();
   }
+  if(!flight&&!C.pending()&&ready())selection.settled(C.snapshot().revision);
  }
 }
 // The file:// application never attempts a connection. Only the loopback broker can opt in.
@@ -162,32 +165,40 @@ function mark(){
  const source=C.snapshot().text,ws=B.tokens(source);
  if(!ws.length||ws.length>32||/[\u0000-\u001f\u007f]/u.test(source))return say('Repair is available for single-line messages of 1–32 words.');
  invalidate();repairing=true;$('literal').hidden=false;$('review').disabled=true;
- const marked=new Set(),prefixes=new Map();
+ const marked=new Set(),prefixes=new Map(),typed=new Set();
  typeHint=(key,event)=>{
   if(marked.size!==1)return say('Mark one word to edit its prefix, or return to full text.');
   const i=[...marked][0],inp=$('repair').querySelector('input');
   const text=key==='⌫'?Array.from(inp.value).slice(0,-1).join(''):inp.value+key;
   if(text.length>32||/\s/u.test(key))return say('Use a single word prefix.');
-  inp.value=text;prefixes.set(i,text);update(event?.isTrusted===true&&key!=='⌫');
+  inp.value=text;typed.add(i);prefixes.set(i,text);update(event?.isTrusted===true&&key!=='⌫');
  };
  const render=()=>{
   invalidate();$('repair').replaceChildren();
   ws.forEach((w,i)=>{
    const b=button((marked.has(i)?'Replace ':'Keep ')+(i+1)+': '+w,()=>{
-    if(marked.has(i)){marked.delete(i);prefixes.delete(i);}else{marked.add(i);prefixes.set(i,Array.from(w)[0]);}render();
+    if(marked.has(i)){marked.delete(i);prefixes.delete(i);typed.delete(i);}else{marked.add(i);prefixes.set(i,Array.from(w)[0]);}render();
    });
    b.classList.toggle('marked',marked.has(i));b.setAttribute('aria-pressed',String(marked.has(i)));$('repair').append(b);
    if(marked.has(i)){
     const inp=document.createElement('input');inp.setAttribute('aria-label','Prefix for word '+(i+1));inp.value=prefixes.get(i);inp.maxLength=32;
-    inp.addEventListener('input',e=>{prefixes.set(i,inp.value);update(e.isTrusted&&e.inputType==='insertText');});$('repair').append(inp);
+    inp.addEventListener('input',e=>{
+     if(e.isComposing){valid=false;invalidate();$('spelling').hidden=true;return;}
+     typed.add(i);prefixes.set(i,inp.value);update(e.isTrusted&&e.inputType==='insertText');
+    });$('repair').append(inp);
    }
   });update();
  };
  function update(appendBackground=false){
+  $('spelling').hidden=true;
   clearOffers();if(!appendBackground)C.invalidate();valid=false;
   if(!marked.size){C.editLiteral(source);valid=true;say('Choose a word to replace.');return;}
   try{C.edit(source,{task:'repair',appendBackground,slots:ws.map((w,i)=>({id:String(i),lock:marked.has(i)?null:w,prefix:marked.has(i)?prefixes.get(i):Array.from(w)[0],rejected:marked.has(i)?[w]:[]}))});valid=true;schedule();}
   catch{C.cancelBackground();say('Enter a valid nonempty word prefix.');}
+  if(valid&&marked.size===1&&typed.has([...marked][0])){
+   $('spelling').hidden=false;
+   $('spelling').textContent='Use my spelling · '+prefixes.get([...marked][0]);
+  }
  }
  render();
 }
@@ -202,6 +213,21 @@ policy.addEventListener('change',()=>{invalidate();schedule();});
 $('context').addEventListener('input',()=>{invalidate();contextOK=false;try{C.context($('context').value?[$('context').value]:[]);contextOK=true;schedule();}catch{say('Context is not supported. Suggestions paused.');}});
 $('undo').addEventListener('click',()=>{if(history.length){mode.value='complete';edit(history.pop(),{record:false,resetRepair:true});}});
 $('mark').addEventListener('click',mark);
+let spellingPress=null;
+const spelling=$('spelling');
+for(const type of ['pointerdown','keydown'])spelling.addEventListener(type,e=>{
+ if(e.isTrusted&&!e.repeat)spellingPress=C.snapshot().revision;
+});
+for(const type of ['pointercancel','blur'])spelling.addEventListener(type,()=>{spellingPress=null;});
+function useSpelling(e){
+ const old=C.snapshot(),rev=spellingPress??old.revision;spellingPress=null;
+ if(!e.isTrusted||!repairing||spelling.hidden||!valid||composing||old.text!==draft.value)return;
+ if(!C.ownSpelling(rev))return say('Choose another spelling or return to full text.');
+ history.push(old.text);history=history.slice(-100);queued=false;flight?.abort();
+ edit(C.snapshot().text,{record:false});draft.focus();scanner.invalidate();
+ say('Your spelling is in the draft. Review it or undo.');
+}
+spelling.addEventListener('click',useSpelling);
 $('ask').addEventListener('click',()=>{
  if(!broker||!neural.checked||['off','1'].includes(policy.value)||!ready()||!C.recheck())
   return say('Type a word prefix or mark one word to check.');
@@ -297,7 +323,7 @@ const scanner=createSwitchScanner({
   if(dialog.open)return [{id:'review',label:'Review',el:dialog,items:[$('cancel'),$('save'),show]}];
   if(C.snapshot().display)return [{id:'display',label:'Message',el:$('display'),items:[$('another')]}];
   const gs=[{id:'write-actions',label:'Writing actions',el:$('write-actions'),items:[$('undo'),$('mark'),$('literal'),$('review')]},
-    {id:'assist-actions',label:'Check with local model',el:$('assist-actions'),items:[$('ask')]},
+    {id:'assist-actions',label:'Repair options',el:$('assist-actions'),items:[spelling,$('ask')]},
     {id:'offers',label:'Suggestions',el:offers,items:[...offers.querySelectorAll('button')]},
     {id:'repair',label:'Repair words',el:$('repair'),items:[...$('repair').querySelectorAll('button')]}];
   gs.push({id:'keyboard-actions',label:'Keyboard controls',el:$('keyboard-actions'),items:[$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')]});
@@ -310,6 +336,7 @@ const scanner=createSwitchScanner({
  activate:(el,e)=>{
   if(!e.isTrusted)return;
   if(el===show){confirm('switch');return;}
+  if(el===spelling){useSpelling(e);return;}
   if(el===$('ask')||el===$('clear-memory')||el===$('phrases').closest('details').querySelector('summary')){el.click();return;}
   const action=switchActions.get(el);if(action){action(e);return;}
   if([$('cancel'),$('save'),$('another'),$('undo'),$('mark'),$('literal'),$('review'),$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')].includes(el))el.click();

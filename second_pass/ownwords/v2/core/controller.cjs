@@ -79,8 +79,20 @@ function createController({artifact,model='base',clock=()=>globalThis.performanc
   const p=s.offers.find(c=>c.candidateId===candidateId);
   if(!p||!B.legalCandidate(s.request,p.text))return false;
   const next=s.task==='complete'?B.completionBounds(s.text).left+p.text:p.text;
+  return commitDraft(next);
+ }
+ function commitDraft(next){
   const prior=s.task==='repair'?{text:next,bans:s.slots.map((slot,i)=>[...new Set([...repairBans(s.text,i),...slot.rejected])])}:null;
   edit(next);chain=prior;return true;
+ }
+ // The writer explicitly declares their hint complete. Never infer a word end
+ // from a token, a timeout, or an unsuccessful prediction.
+ function ownSpelling(revision){
+  if(revision!==s.revision||s.review||s.display||s.task!=='repair'||s.slots.filter(x=>x.lock===null).length!==1)return false;
+  const pieces=B.separators(s.text);
+  const next=s.slots.reduce((v,x,i)=>v+(x.lock??x.prefix)+pieces[i+1],pieces[0]);
+  if(!B.legalCandidate(requestShape('spelling'),next))return false;
+  return commitDraft(next);
  }
  function openReview(){
   if(s.task!=='complete'||!literalOK(s.text)||!s.text.trim()||s.display)return null;
@@ -159,6 +171,6 @@ function createController({artifact,model='base',clock=()=>globalThis.performanc
   s.memory=memory;s.profileEpoch++;return true;
  }
  function nextMessage(){advance();chain=null;s.text='';s.task='complete';s.slots=[];s.context=[];return snapshot();}
- return Object.freeze({snapshot,recheck,edit,editLiteral,invalidate,repairBans,context,profile,changeModel,request,receive,accept,openReview,cancelReview,confirm,beginBackground,stageBackground,pending,takePending,finishBackground,cancelBackground,rememberDisplayed,nextMessage});
+ return Object.freeze({snapshot,ownSpelling,recheck,edit,editLiteral,invalidate,repairBans,context,profile,changeModel,request,receive,accept,openReview,cancelReview,confirm,beginBackground,stageBackground,pending,takePending,finishBackground,cancelBackground,rememberDisplayed,nextMessage});
 }
 module.exports={createController};

@@ -24,6 +24,34 @@ function fixture(scan=0){
  return {C,W,calls,r,open,arrive,lock:value=>locked=value,advance:t=>now+=t};
 }
 assert.deepEqual([0,750,1250,2000,3000].map(A.windowMs),[120,525,875,1100,1100]);
+{
+ const f=fixture();f.open('paper',true);
+ f.W.settled(f.r.revision-1);assert.equal(f.calls.length,0);
+ f.W.settled(f.r.revision);assert.equal(f.calls[0].source,'Local');
+ f.arrive();assert.equal(f.calls.length,1);
+ const g=fixture(),q=g.C.request({limit:1});let count=0;
+ g.W.open(q,response(q,null,local),0,.25,0,true,()=>count++);
+ g.W.settled(q.revision);g.W.settled(q.revision);assert.equal(count,1);
+}
+{
+ const C=createController({artifact:local});
+ function mark(text,prefix){
+  const words=B.tokens(text);
+  C.edit(text,{task:'repair',slots:words.map((w,i)=>({id:String(i),lock:i===1?null:w,prefix:i===1?prefix:w[0],rejected:i===1?[w]:[]}))});
+  return C.snapshot().revision;
+ }
+ const before='Call  Karen, please!',after='Call  Kávita, please!';
+ const old=mark(before,'K');const current=mark(before,'Kávita');
+ const lease=C.beginBackground(remote);
+ assert(!C.ownSpelling(old));assert(C.ownSpelling(current));
+ assert.equal(C.snapshot().text,after);assert.equal(C.snapshot().display,null);
+ assert(!C.stageBackground(lease.requestId,response(lease,'Call  Kávital, please!')));
+ assert.deepEqual(C.repairBans(after,1),['Karen']);
+ assert(!C.ownSpelling(mark(after,'karen')));
+ assert(C.ownSpelling(mark(after,"K'Lee")));
+ assert.equal(C.snapshot().text,"Call  K'Lee, please!");
+ C.openReview();assert(!C.ownSpelling(C.snapshot().revision));
+}
 for(const scan of [0,1250]){
  const f=fixture(scan);
  f.open()();const old=f.calls[0].r;assert(f.arrive());

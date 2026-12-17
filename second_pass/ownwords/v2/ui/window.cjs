@@ -20,15 +20,22 @@ function createWindow({C,locked,ready,render,wait=setTimeout,clear=clearTimeout}
    const result=C.takePending(f.r.revision,false);
    if(result){f.published=true;render(result.request,'Neural');return;}
   }
-  if(!f.local||!C.receive(f.localResponse))return;
+  if(!f.local){
+   if(f.requested&&!n){f.published=true;f.empty();}
+   return;
+  }
+  if(!C.receive(f.localResponse))return;
   f.published=true;render(f.r,'Local');
  }
- function open(r,localResponse,scanMs,price,elapsedMs=0,requested=false){
+ function open(r,localResponse,scanMs,price,elapsedMs=0,requested=false,empty=()=>{}){
   reset();
-  const f=frame={r,localResponse,local:localResponse.proposals[0]?.text,scanMs,price,due:false,published:false,requested};
+  const f=frame={r,localResponse,local:localResponse.proposals[0]?.text,scanMs,price,due:false,published:false,requested,empty};
   const delay=requested?(C.pending()?0:3000):windowMs(scanMs);
   f.timer=wait(()=>decide(f),Math.max(0,delay-elapsedMs));
  }
- return {open,reset,arrive:()=>decide(frame,true)};
+ function settled(revision){
+  if(frame?.requested&&frame.r.revision===revision)decide(frame);
+ }
+ return {open,reset,settled,arrive:()=>decide(frame,true)};
 }
 module.exports={createWindow};

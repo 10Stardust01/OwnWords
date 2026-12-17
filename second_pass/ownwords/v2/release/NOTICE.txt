@@ -1,0 +1,17 @@
+OwnWords 2B
+Based on Qwen/Qwen3.5-2B, Qwen team. Upstream model license Apache 2.0.
+https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc
+Modifications by the OwnWords project include supervised LoRA tuning, adapter
+merge and conversion of text weights to Q4_K_M GGUF as recorded in the export
+receipt. The chat template differs from upstream by omission of a no-user-query
+guard. This bundle does not include the original full precision model or LoRA.
+
+Original English Turk dialogues by Keith Vertanen, Michigan Technological
+University. Multilingual Datasets for Augmentative and Alternative Communication.
+https://zenodo.org/records/23565608
+Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+The project filtered and deduplicated dialogues and derived simulated incorrect
+drafts, prefixes, initials, completion tasks and training instructions. The
+separate editor includes count statistics derived from the English data.
+No endorsement by upstream authors is implied. No raw dialogues are distributed
+in this model payload. The model weights are released under Apache 2.0.

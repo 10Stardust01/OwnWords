@@ -1,0 +1,90 @@
+{
+  "status": "completed-full-historical-replay-raw-results-received-and-recomputed",
+  "protocol": "ow2-diagnostic-v2",
+  "experiment_id": "e3117050-8010-4e9a-bcff-73fda1c54700",
+  "supersedes": "partial 993-case pasted output",
+  "artifact": {
+    "name": "ownwords-historical-v2.json.gz",
+    "sha256": "7ac0384cdc13da2bc6669a48e6baa6acb58e1464fc1bff7a6a8bcb788925c0cf",
+    "decompressedSha256": "a49efc7d0f2411fafb12f2e3986c6e942c3ddda1b34482ec9c504c0bd514bd4b"
+  },
+  "fixtureSha256": "796e683e6057be67269c5d323daeda234d8c08c8bc6196eec89d302254f2ead8",
+  "trainSha256": "d0bd8116408da76f33b96b4ecb45089922bb967fb118f9ac903a9abc5adb177f",
+  "adapterSha256": "f84d996726508d3d2f539894c3db9d4f504cec6fb16ee6f807dc53b3f1c54fb5",
+  "publicBaseRevision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "exactTrainingBaseRevisionVerified": false,
+  "cases": 1076,
+  "groups": 269,
+  "rawResponses": 2152,
+  "verified": [
+    "All 1076 IDs, references, group/task labels and prompt hashes match the notebook fixture",
+    "All 2152 raw response scores and token counts reproduced using frozen notebook scorer",
+    "All task summaries and seeded cluster bootstrap reproduced exactly",
+    "Frozen training file SHA-256 and zero exact prompt overlap independently rechecked"
+  ],
+  "byTask": {
+    "initial": {
+      "n": 269,
+      "baseExact": 0,
+      "adaptedExact": 23
+    },
+    "marked": {
+      "n": 269,
+      "baseExact": 65,
+      "adaptedExact": 195
+    },
+    "prefix": {
+      "n": 269,
+      "baseExact": 88,
+      "adaptedExact": 217
+    },
+    "complete": {
+      "n": 269,
+      "baseExact": 75,
+      "adaptedExact": 214
+    }
+  },
+  "overall": {
+    "baseExact": 228,
+    "adaptedExact": 649,
+    "baseExactRate": 0.21189591078066913,
+    "adaptedExactRate": 0.6031598513011153,
+    "delta": 0.3912639405204461,
+    "baseStructural": 0.6096654275092936,
+    "adaptedStructural": 0.8420074349442379,
+    "baseNonEchoStructural": 0.4340148698884758,
+    "adaptedNonEchoStructural": 0.8420074349442379,
+    "baseInitialEchoes": 209,
+    "adaptedInitialEchoes": 0,
+    "rawExactBoth": 0,
+    "rawLegalBoth": 0
+  },
+  "paired": {
+    "adaptedOnly": 432,
+    "baseOnly": 11,
+    "bothCorrect": 217,
+    "neither": 416
+  },
+  "descriptiveClusterBootstrap": {
+    "lower": 0.35780669144981414,
+    "upper": 0.4247211895910781,
+    "draws": 10000,
+    "seed": 19412
+  },
+  "latencyMs": {
+    "baseMean": 1119.841719330855,
+    "adaptedMean": 1371.3447862453531,
+    "baseP95": 1900.95,
+    "adaptedP95": 2380.97
+  },
+  "limitations": [
+    "Development-exposed historical test source; not confirmatory or clinical.",
+    "Raw strict scores zero in both arms, narrow terminal newline normalization applied identically; not semantic equivalence.",
+    "No exact prompt overlap is not proof against all semantic leakage or pretraining contamination.",
+    "Latency regresses 22.46% mean and 25.25% p95; fails prespecified relative latency gates.",
+    "Top-level smoke-test stage metadata stale; complete flag, suite and 1076 cases establish actual scope.",
+    "No independent second inference execution by assistant; audit of user-supplied result.",
+    "Raw data held in uploaded artifact; not publicly published.",
+    "Adaptive Data causal effect and communication effort savings not yet established."
+  ]
+}

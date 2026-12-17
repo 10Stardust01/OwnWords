@@ -1,0 +1,159 @@
+{
+  "stage": "post-hoc single-proposal normative simulation, executed locally on uploaded external evidence",
+  "source": {
+    "paper": "Parfenova (2026), A Tiny Qualitative Coder with a Large Evaluation Problem",
+    "doi": "10.5281/zenodo.24500878",
+    "lesson": "Separate reference agreement, failure modes, usefulness, computational costs, and matched data effects; not AAC efficacy evidence."
+  },
+  "bundleSha256": "69e13687515e688b0f0c6cd40df8967a26e8567d180eb0baa62c993fe100e2e6",
+  "scriptSha256": "fa2be1243e3f71462706ca4c40791bc4d1e2b5d1c2d6357253860d16c1273bf5",
+  "fullReportSha256": "dd81fa69d0506ae41a7653a803f1b1cdeb5d8eeaea32825a9bd07e87660469d1",
+  "cases": 800,
+  "dialogueGroups": 200,
+  "scenarios": 48,
+  "assumptions": {
+    "input": "Existing task-specific input fixed; no charge for acquiring it. Initial fallback types full reference; completion types suffix; correction replaces marked word with one activation plus full word.",
+    "cost": "Remaining literal code points, one accept or reject action, inspection price per displayed word, wait weight times measured elapsed milliseconds / 500.",
+    "validator": "Same structural contract plus initial-echo rejection; raw text trimmed only of terminal CR/LF.",
+    "recognition": "Simulated perfect recognition, explicit reject of wrong candidate, no autonomous acceptance. No retries, overlapping typing, partial reuse, actual device scan cost, calibration, or multi-step controller.",
+    "grid": {
+      "inspectionPrice": [
+        0,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1
+      ],
+      "waitWeight": [
+        0,
+        0.5,
+        1,
+        2
+      ],
+      "deadline": [
+        false,
+        true
+      ],
+      "deadlinesMs": {
+        "complete": 350,
+        "other": 1500
+      }
+    },
+    "primaryStatus": "Exploratory sensitivity only; not the pre-specified full-controller beam-3 experiment."
+  },
+  "roundedResultsAtPrice025": [
+    {
+      "deadline": false,
+      "waitWeight": 0,
+      "all": {
+        "literal": 15.811,
+        "base": 15.997,
+        "adapted": 14.769,
+        "relativeSavingsPercent": 7.68,
+        "adaptedVsLiteralSavingsPercent": 6.59,
+        "descriptive95PercentClusterInterval": [
+          0.05674707877874108,
+          0.09863441592247002
+        ]
+      },
+      "guided": {
+        "literal": 5.425,
+        "base": 5.705,
+        "adapted": 4.152,
+        "relativeSavingsPercent": 27.21,
+        "adaptedVsLiteralSavingsPercent": 23.46
+      },
+      "complete": {
+        "literal": 3.425,
+        "base": 3.321,
+        "adapted": 2.495,
+        "relativeSavingsPercent": 24.88,
+        "adaptedVsLiteralSavingsPercent": 27.15,
+        "descriptive95PercentClusterInterval": [
+          0.18214158662397728,
+          0.3151809026482656
+        ]
+      }
+    },
+    {
+      "deadline": false,
+      "waitWeight": 1,
+      "all": {
+        "literal": 15.811,
+        "base": 18.363,
+        "adapted": 17.649,
+        "relativeSavingsPercent": 3.89,
+        "adaptedVsLiteralSavingsPercent": -11.62
+      },
+      "guided": {
+        "literal": 5.425,
+        "base": 8.079,
+        "adapted": 6.888,
+        "relativeSavingsPercent": 14.74,
+        "adaptedVsLiteralSavingsPercent": -26.96
+      },
+      "complete": {
+        "literal": 3.425,
+        "base": 4.661,
+        "adapted": 4.026,
+        "relativeSavingsPercent": 13.63,
+        "adaptedVsLiteralSavingsPercent": -17.54
+      }
+    },
+    {
+      "deadline": true,
+      "waitWeight": 0,
+      "all": {
+        "literal": 15.811,
+        "base": 15.795,
+        "adapted": 15.239,
+        "relativeSavingsPercent": 3.52
+      },
+      "guided": {
+        "literal": 5.425,
+        "base": 5.435,
+        "adapted": 4.73,
+        "relativeSavingsPercent": 12.97
+      },
+      "complete": {
+        "literal": 3.425,
+        "base": 3.425,
+        "adapted": 3.425,
+        "relativeSavingsPercent": 0
+      }
+    },
+    {
+      "deadline": true,
+      "waitWeight": 1,
+      "all": {
+        "literal": 15.811,
+        "base": 17.843,
+        "adapted": 17.518,
+        "relativeSavingsPercent": 1.82
+      },
+      "guided": {
+        "literal": 5.425,
+        "base": 7.414,
+        "adapted": 6.836,
+        "relativeSavingsPercent": 7.79
+      },
+      "complete": {
+        "literal": 3.425,
+        "base": 4.125,
+        "adapted": 4.125,
+        "relativeSavingsPercent": 0
+      }
+    }
+  ],
+  "timeouts": {
+    "deadlineEnforced": {
+      "baseAll": 0.465,
+      "adaptedAll": 0.68375,
+      "baseComplete": 1,
+      "adaptedComplete": 1
+    }
+  },
+  "conclusion": "Adaptation helps single-proposal action cost on guided tasks when waiting is free; both neural arms cost more than immediate literal typing when a 500 ms wait-equivalent is charged. All completions miss 350 ms. Do not claim full communication-effort target or deployment gate met. Evaluate fast predictor, routing and async/non-blocking editor with actual end-to-end timing, and matched training control. No clinical claim.",
+  "artifactStatus": "Full 48-scenario report and Python runner generated in assistant sandbox; this commit records rounded key results and their digests, not the raw source ZIP."
+}

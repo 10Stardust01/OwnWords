@@ -1,0 +1,44 @@
+{
+  "status": "offline preparation only; no upload/adaptation/training",
+  "seed": "ownwords-targeted-repair-v1-20261216",
+  "codexResearchArchiveSha256": "fda9d78e2bb71c225d2f68fb8c205c812c62d4258bf67341eeff85537371fce2",
+  "controlArchiveSha256": "40c1faf6a9dea1aa32bd26977e72118a8cef181aae0b5b9e4e8517b0669929b6",
+  "promptsSha256": "cdd77e9271b4942dda2b4da3752a3907a88998774a5f767b47ffab03daf65807",
+  "keysSha256": "7f4e95ebaff17f3c15fd4cff6b92c43540ffec55e62d467702988876b285f43f",
+  "controlSha256": "2d20f11df0b24737e069be999a9024f2e8b55a6ffef0b4916c366301eac0d424",
+  "controlLineageSha256": "edd56a71ffa37f8d73696dd809d1588aeba3dc54bf8b69062cc4fb44c5d4ff36",
+  "sources": 1600,
+  "groups": 754,
+  "strata": {
+    "representative": 800,
+    "headroom": 400,
+    "ambiguity": 400
+  },
+  "localSameTwoLetter": 761,
+  "foldCounts": [
+    321,
+    297,
+    359,
+    326,
+    297
+  ],
+  "localProxy": "fold-excluded lexical prediction, closed-class match, at least one observed adjacent bigram; not actual neural misses",
+  "excludedPreviousMatchedIntervention": true,
+  "selectedMaximum": 1024,
+  "maxChangedRepairRows": 2048,
+  "baseRows": 16384,
+  "maxDose": 0.125,
+  "reviewGate": {
+    "structural": 1280,
+    "approved": 960,
+    "stratifiedAuditN": 60,
+    "auditMechanical": 48,
+    "auditApproved": 36,
+    "reviewers": 2
+  },
+  "trainingDesign": "matched Qwen3.5-2B, same prior control background, selected source/slot/order/targets, fixed one iteration and recipe; token counts may differ; output compression separate",
+  "evaluation": "fresh lock required prior to new training; targeted >=3% paired relative simulated effort saving, positive dialogue-cluster lower bound, no >1pp regression on initials/completion; not clinical evidence",
+  "verification": "source and original control hashes verified, mechanically valid local candidates; synthetic intake/finalization accepted 2048 changed rows, rejection gate emitted no training data; real contextual review pending",
+  "blocker": "container DNS cannot resolve Adaption storage; user-side prompt upload needed before exact estimate",
+  "platformSpend": 0
+}

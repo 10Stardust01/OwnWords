@@ -1,0 +1,167 @@
+{
+  "status": "executed exploratory fixed-task routing replay",
+  "sourceCommit": "bcb523543dab295c4a49a0210181c8fd1cb9e0bd",
+  "sourceBundleSha256": "69e13687515e688b0f0c6cd40df8967a26e8567d180eb0baa62c993fe100e2e6",
+  "cases": 800,
+  "groups": 200,
+  "tests": "Existing count-model suite executed successfully: 724 constrained proposals verified. Engine, weights and test file Git blob hashes match branch.",
+  "runtime": {
+    "node": "22.16.0",
+    "cpu": "AMD EPYC 9V74",
+    "os": "Linux x86_64",
+    "note": "Count inference measured locally; neural latency from archived Tesla T4 run; no end-to-end device benchmark."
+  },
+  "countModel": {
+    "engineSha256": "eb6c7abb7d2778fdaa538bd1e587fb7356945f8985848b2c706abffc5750d96e",
+    "weightsSha256": "177453b7606974555b43c5d247324d18de9356b0b4540fdea97027008c8fffee",
+    "inputOnly": true,
+    "candidateLimit": 1,
+    "byTask": {
+      "initial": {
+        "exact": 0,
+        "legalNonEcho": 200,
+        "meanMs": 2.39676232,
+        "p95Ms": 5.919437
+      },
+      "marked": {
+        "exact": 70,
+        "legalNonEcho": 200,
+        "meanMs": 0.262386355,
+        "p95Ms": 0.546372
+      },
+      "prefix": {
+        "exact": 97,
+        "legalNonEcho": 200,
+        "meanMs": 0.200147645,
+        "p95Ms": 0.482947
+      },
+      "complete": {
+        "exact": 88,
+        "legalNonEcho": 185,
+        "meanMs": 0.065047095,
+        "p95Ms": 0.164147
+      }
+    }
+  },
+  "policy": {
+    "initial": "literal",
+    "complete": "count",
+    "marked": "adapted",
+    "prefix": "adapted"
+  },
+  "scenarios": 24,
+  "comparisonAtInspectionPrice025WithDeadlines": {
+    "waitWeight0": {
+      "all": {
+        "literal": 15.8112,
+        "base": 15.795,
+        "adapted": 15.2391,
+        "count": 16.9887,
+        "hybrid": 15.2316,
+        "fastOnly": 16.1647
+      },
+      "guided": {
+        "literal": 5.425,
+        "base": 5.435,
+        "adapted": 4.73,
+        "count": 5.8963,
+        "hybrid": 4.6521,
+        "fastOnly": 5.8963
+      }
+    },
+    "waitWeight1": {
+      "all": {
+        "literal": 15.8112,
+        "base": 17.8431,
+        "adapted": 17.5183,
+        "count": 16.9902,
+        "hybrid": 16.636,
+        "fastOnly": 16.165
+      },
+      "guided": {
+        "literal": 5.425,
+        "base": 7.4136,
+        "adapted": 6.8358,
+        "count": 5.8966,
+        "hybrid": 6.5246,
+        "fastOnly": 5.8966
+      },
+      "complete": {
+        "literal": 3.425,
+        "base": 4.125,
+        "adapted": 4.125,
+        "count": 3.1914,
+        "hybrid": 3.1914,
+        "fastOnly": 3.1914
+      }
+    },
+    "timeoutAll": {
+      "base": 0.465,
+      "adapted": 0.68375,
+      "count": 0,
+      "hybrid": 0.28625,
+      "fastOnly": 0
+    },
+    "timeoutComplete": {
+      "base": 1,
+      "adapted": 1,
+      "count": 0,
+      "hybrid": 0
+    },
+    "hybridVsLiteralDescriptiveIntervalsWaitWeight1": {
+      "all": [
+        -0.06208527202973202,
+        -0.041867981049055425
+      ],
+      "guided": [
+        -0.24656995665786985,
+        -0.15872325019199995
+      ],
+      "complete": [
+        -0.005435196687769928,
+        0.14147965376049754
+      ]
+    }
+  },
+  "artifacts": {
+    "package": "OwnWords-hybrid-replay.zip",
+    "packageSha256": "da2b6f8cc2b7ee2e10807ec84aca03d7eeafedcef366925f481a6747e62fad58",
+    "reportSha256": "dd96490a26d724bb5c89e5514028b776b414786ce8a80f2aa772ca3df0a14f16",
+    "runnerSha256": "2eaed10e650a23543f67ca29a138f7e857d0db453fafea64c76f90c70f8f8747",
+    "simulationSha256": "925efa4ab741ea5b1e85dd5d119ef122a3a67dd6a70562f9b2a9b629170fd590",
+    "note": "Full source and raw count outputs packaged in user-downloadable archive, not committed here."
+  },
+  "limitations": [
+    "Retrospective same 200 dialogues used to motivate routing, not fresh confirmation.",
+    "One proposal each, no true asynchronous typing, no calibrated abstention or actual integrated UI, no measured user effort.",
+    "Perfect recognition and conditional action-cost model; cost values are not actual device actuation counts.",
+    "Count completion saves 6.82% point estimate vs literal with waiting and deadlines, but descriptive interval crosses zero.",
+    "Hybrid reduces cost vs neural-only but remains 5.22% worse than literal overall under blocking wait; 28.625% deadline misses over all 800, still not deployment-ready."
+  ],
+  "control": {
+    "status": "frozen files reverified, no control dataset found in Adaption, no training initiated",
+    "rowsEach": 16384,
+    "promptDifferences": 332,
+    "completionDifferences": 0,
+    "primarySha256": "d0bd8116408da76f33b96b4ecb45089922bb967fb118f9ac903a9abc5adb177f",
+    "controlSha256": "2d20f11df0b24737e069be999a9024f2e8b55a6ffef0b4916c366301eac0d424",
+    "winningHyperparams": {
+      "lora_r": 64,
+      "n_epochs": 3,
+      "batch_size": "max",
+      "lora_alpha": 128,
+      "lora_dropout": 0.05,
+      "min_lr_ratio": 0.1,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0001,
+      "max_grad_norm": 1,
+      "train_on_inputs": false,
+      "lr_scheduler_type": "cosine",
+      "scheduler_num_cycles": 0.5,
+      "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+      "training_type": "lora"
+    },
+    "runPolicy": "Fresh base, one fixed iteration, no augmentation. Confirm dashboard voucher and zero charge before launch. Exact training seed and split unavailable; primary checkpoint was selected in search, not strict causal isolation."
+  }
+}

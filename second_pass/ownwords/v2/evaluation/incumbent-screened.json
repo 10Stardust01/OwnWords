@@ -1,0 +1,160 @@
+{
+  "plan": "e3bf54532fac5979edfb5d6c4428ce87b686dc959f662e3f3585a7ed27aa8c4c",
+  "runtime": "gguf",
+  "partial": true,
+  "missing": [
+    "word",
+    "reply",
+    "mixed"
+  ],
+  "models": {
+    "incumbent": {
+      "run": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+      "artifact": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950",
+      "primary": "reply",
+      "retention": null,
+      "reply": {
+        "alternateDiagnostic": {
+          "taskmaster1": {
+            "extraEligible": 0,
+            "extraEligibleExact": 0,
+            "direct": 862.25,
+            "scan": 815
+          }
+        },
+        "taskmaster1": {
+          "n": 200,
+          "medianMs": 631.5,
+          "p95Ms": 1018,
+          "legal": 171,
+          "exact": 125,
+          "eligibleExact": 105,
+          "direct": 862.25,
+          "scan": 815,
+          "eligible": 135,
+          "wrongEligible": 30,
+          "timeouts": 0,
+          "truncated": 0,
+          "byCue": {
+            "marked": {
+              "n": 100,
+              "medianMs": 622,
+              "p95Ms": 988,
+              "legal": 87,
+              "exact": 54,
+              "eligibleExact": 47,
+              "direct": 466,
+              "scan": 436
+            },
+            "prefix": {
+              "n": 100,
+              "medianMs": 635,
+              "p95Ms": 1018,
+              "legal": 84,
+              "exact": 71,
+              "eligibleExact": 58,
+              "direct": 396.25,
+              "scan": 379
+            }
+          }
+        }
+      },
+      "word": {
+        "alternateDiagnostic": {
+          "taskmaster1": {
+            "extraEligible": 138,
+            "extraEligibleExact": 106,
+            "direct": 861,
+            "scan": 815
+          }
+        },
+        "taskmaster1": {
+          "n": 200,
+          "medianMs": 622.5,
+          "p95Ms": 968,
+          "legal": 0,
+          "exact": 0,
+          "eligibleExact": 0,
+          "direct": 896.75,
+          "scan": 896.75,
+          "eligible": 0,
+          "wrongEligible": 0,
+          "timeouts": 0,
+          "truncated": 0,
+          "byCue": {
+            "marked": {
+              "n": 100,
+              "medianMs": 610,
+              "p95Ms": 952,
+              "legal": 0,
+              "exact": 0,
+              "eligibleExact": 0,
+              "direct": 485.5,
+              "scan": 485.5
+            },
+            "prefix": {
+              "n": 100,
+              "medianMs": 644.5,
+              "p95Ms": 989,
+              "legal": 0,
+              "exact": 0,
+              "eligibleExact": 0,
+              "direct": 411.25,
+              "scan": 411.25
+            }
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "taskmaster1": {
+      "incumbent/word vs incumbent/reply": {
+        "groups": 200,
+        "lost": 105,
+        "gained": 0,
+        "eligibleDeltaPP": [
+          -59.5,
+          -46
+        ],
+        "meanLatencyDeltaMs": [
+          -7.4,
+          4.53
+        ],
+        "directSavingsPct": [
+          -6.613,
+          -1.859
+        ]
+      },
+      "baselines": {
+        "literal": 1101,
+        "local": 896.75
+      },
+      "effort": {
+        "incumbent/reply": {
+          "at250": 878.5,
+          "at500": 862.25,
+          "at1000": 850,
+          "scan": 815,
+          "gainVsLocalPct": 3.847,
+          "gainIntervalPct": [
+            1.813,
+            6.186
+          ]
+        },
+        "incumbent/word": {
+          "at250": 896.75,
+          "at500": 896.75,
+          "at1000": 896.75,
+          "scan": 896.75,
+          "gainVsLocalPct": 0,
+          "gainIntervalPct": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Exposed Taskmaster-1, 200 groups, normalized prompt and full answer screened"
+}

@@ -1,0 +1,44 @@
+{
+  "status": "pilot-gate-passed-local-candidate-not-uploaded",
+  "pilot": {
+    "providerStatus": "succeeded",
+    "processedRows": 25,
+    "quotedCredits": 1,
+    "actualDebitReconciled": false,
+    "exportSha256": "5f2ad008518b6fbf4a7739fcdd8d211a5f4a4d0fd2fdb3c7034725fde617d4b9"
+  },
+  "validation": {
+    "mechanicallyValid": 25,
+    "contextuallyApproved": 20,
+    "reviewRejected": 5,
+    "duplicateTrainingPrompt": 1,
+    "uniqueUsableSources": 19,
+    "unknownPrompt": 0,
+    "duplicateReturnedPrompt": 0,
+    "reviewMismatch": 0,
+    "reviewer": "AI-assisted contextual plausibility review; independent human review not performed",
+    "sourceHashesMatchedRepository": true
+  },
+  "candidate": {
+    "rows": 16384,
+    "sourceDialogueGroups": 843,
+    "taskRows": {
+      "initial": 4096,
+      "marked": 4096,
+      "prefix": 4096,
+      "complete": 4096
+    },
+    "platformDerivedRows": 38,
+    "platformDerivedFraction": 0.0023193359375,
+    "comparisonRows": 0,
+    "trainSha256": "6c1d733f946578fb7b786f7be6d6cd10dc0c1e60e46e347e7c1770c046453b8b",
+    "lineageSha256": "eb2d958ea8b7bb0d642b48756039fe29220a82391e5a9218cebfbbcd0275cb6f",
+    "construction": "Local reconstruction of the verified curriculum and pilot merge algorithm using hash-matched v1 data; archived intake checker executed directly. Original author targets unchanged."
+  },
+  "limitations": [
+    "Pilot is a feasibility test, not proof of performance gains.",
+    "Pilot-derived fraction is too small to establish a substantial platform curriculum contribution.",
+    "No raw provider export or private review file included in this commit.",
+    "No additional upload, processing, training or publication authorized."
+  ]
+}

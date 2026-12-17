@@ -1,0 +1,52 @@
+{
+  "status": "Retry merge and mechanical validation independently rerun; first exploratory semantic assessment of predetermined audit subset complete; two independent full reviews still pending; no training authorized or launched",
+  "source": {
+    "original": "96fc53b6-75d6-478d-bbde-861c7b091cdf",
+    "retry": "788d7f84-b913-4e91-ad7c-8d95890d77d7",
+    "retry_export_sha256": "9d57664fe0bfeb0138602c850b36c4592cde68d0f98857d2a32e3f2d814387d7",
+    "merged_sha256": "f43e9ebe1514a4a3d54456680d3be59582b6f631720fb9419315de4f51f89148",
+    "masked_sha256": "e181c210c3bc7959775fbab1ba361b7c9289ec6384de75865fb5ba0859ad499c"
+  },
+  "mechanical": {
+    "total": 1600,
+    "usable": 1578,
+    "retained_v1": 1338,
+    "retry_recovered": 240,
+    "audit_pass": 57,
+    "audit_total": 60,
+    "unknown_rows": 0,
+    "gate": "passed"
+  },
+  "provider_retry_evaluation": {
+    "sample_rows": 100,
+    "before": 9,
+    "after": 7.8,
+    "completion_mean": 6.51,
+    "completion_median": 10,
+    "completion_min": 1,
+    "completion_sd": 4.2,
+    "interpretation": "Subset selected for V1 failures; not comparable with full V1 pool. Mechanical recovery does not establish semantic recovery."
+  },
+  "exploratory_masked_audit": {
+    "n_mechanically_eligible": 57,
+    "n_fixed_total": 60,
+    "platform_approved": 38,
+    "local_approved": 11,
+    "both_approved": 7,
+    "platform_only_approved": 31,
+    "local_only_approved": 4,
+    "neither_approved": 15,
+    "approval_file_sha256": "5122597c09234556e9eef6c5a8ff84cb86bf7fb4f5bf2597819e94e0c8e90ab2",
+    "method": "Contextual A/B approval by current assistant using masked records, before inspecting decoded option labels for this subset. Reviewer has prior project exposure; not independent or formal gate completion.",
+    "interpretation": "Platform candidates frequently more plausible than lexical comparator in this subset, but first-pass approval narrowly exceeds 36/60 formal two-review threshold. Full independent agreement may fall below threshold; do not relax gates or infer full-pool acceptance."
+  },
+  "review_packet": {
+    "sha256": "fbac7600c689b9690cea4e9a5ed2a12d125c98c02eb54b9599d62d21be34a4ea",
+    "assignments": 2,
+    "pairs_each": 1578,
+    "shards_each": 27,
+    "mask": "same A/B per row, deterministic distinct row ordering, no labels, source map, benchmark or earlier approvals",
+    "validation": "check exact review IDs, hashes, booleans and shard completeness"
+  },
+  "next": "Two isolated full semantic reviews; finalize only if original gates pass; recheck actual curricula against frozen benchmark. No new credits."
+}

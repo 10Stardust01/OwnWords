@@ -1,0 +1,28 @@
+{
+  "status": "V1 failed on duplicate source IDs before fixture creation; V2 amendment before new model outcomes; notebook syntax and synthetic tests passed; real source execution pending",
+  "original_plan_commit": "2684a37a3dede742beee6a56a141ede55e9c90ed",
+  "original_selector_sha256": "ea251e42f3ca3d1722bbd3dc1d9462681f342094a6379ed22cc4c8ec2dfbaaea",
+  "selector_sha256": "a751b72dfdf03a3fd6b2f143854e0bb97d6582fade384cc5107b55d180d2b9fd",
+  "notebook_sha256": "71b8ad6198cd107b3690d0c69d6c4d0f3b27db5c877725129264bde9ba042839",
+  "notebook_bytes": 543481,
+  "amendment": "Exclude all records with any conversation ID repeated within or across the seven pinned domains; report excluded IDs/records per domain. Re-read and verify source digests before selection. No arbitrary duplicate survivor.",
+  "unchanged": [
+    "source revision and blob hashes",
+    "seed",
+    "280 groups and 1120 cases",
+    "20 groups per domain/ambiguity stratum",
+    "eligibility and overlap filters",
+    "scoring and primary analysis"
+  ],
+  "tests": [
+    "actual select() excludes within-domain duplicate IDs",
+    "selection agrees with explicitly filtered inputs and reversed input order",
+    "synthetic build orchestration excludes cross-domain duplicates and logs counts",
+    "all code cells compile"
+  ],
+  "limitations": [
+    "Synthetic tests do not establish real-data feasibility",
+    "No actual fixture or real duplicate counts yet",
+    "No new model results examined for this amendment"
+  ]
+}

@@ -1,0 +1,625 @@
+{
+  "trainDiagnostic": {
+    "full": {
+      "n": 28,
+      "medianMs": 678.5,
+      "p95Ms": 939,
+      "legal": 27,
+      "exact": 15,
+      "eligibleExact": 15,
+      "direct": 73,
+      "scan": 79.25,
+      "retry": 0,
+      "properPrefixOfTarget": 0
+    },
+    "rank": {
+      "n": 28,
+      "medianMs": 370.5,
+      "p95Ms": 445,
+      "legal": 28,
+      "exact": 0,
+      "eligibleExact": 0,
+      "direct": 79.25,
+      "scan": 98,
+      "retry": 0,
+      "properPrefixOfTarget": 15
+    },
+    "strict": {
+      "n": 28,
+      "medianMs": 476.5,
+      "p95Ms": 635,
+      "legal": 28,
+      "exact": 16,
+      "eligibleExact": 16,
+      "direct": 71.75,
+      "scan": 81.75,
+      "retry": 1,
+      "properPrefixOfTarget": 0
+    },
+    "strictVsFull": {
+      "groups": 28,
+      "lost": 0,
+      "gained": 1,
+      "eligibleDeltaPP": [
+        0,
+        10.714
+      ],
+      "meanLatencyDeltaMs": [
+        -237.929,
+        -123.821
+      ],
+      "directSavingsPct": [
+        0,
+        5.137
+      ]
+    },
+    "strictVsRank": {
+      "groups": 28,
+      "lost": 0,
+      "gained": 16,
+      "eligibleDeltaPP": [
+        39.286,
+        75
+      ],
+      "meanLatencyDeltaMs": [
+        110.214,
+        195.107
+      ],
+      "directSavingsPct": [
+        0,
+        22.727
+      ]
+    },
+    "rankVsFull": {
+      "groups": 28,
+      "lost": 15,
+      "gained": 0,
+      "eligibleDeltaPP": [
+        -71.429,
+        -35.714
+      ],
+      "meanLatencyDeltaMs": [
+        -371.643,
+        -286.571
+      ],
+      "directSavingsPct": [
+        -26.596,
+        0
+      ]
+    }
+  },
+  "multi": {
+    "full": {
+      "n": 28,
+      "medianMs": 678.5,
+      "p95Ms": 939,
+      "legal": 27,
+      "exact": 15,
+      "eligibleExact": 15,
+      "direct": 73,
+      "scan": 79.25,
+      "retry": 0,
+      "properPrefixOfTarget": 0
+    },
+    "rank": {
+      "n": 28,
+      "medianMs": 370.5,
+      "p95Ms": 445,
+      "legal": 28,
+      "exact": 0,
+      "eligibleExact": 0,
+      "direct": 79.25,
+      "scan": 98,
+      "retry": 0,
+      "properPrefixOfTarget": 15
+    },
+    "strict": {
+      "n": 28,
+      "medianMs": 476.5,
+      "p95Ms": 635,
+      "legal": 28,
+      "exact": 16,
+      "eligibleExact": 16,
+      "direct": 71.75,
+      "scan": 81.75,
+      "retry": 1,
+      "properPrefixOfTarget": 0
+    },
+    "strictVsFull": {
+      "groups": 28,
+      "lost": 0,
+      "gained": 1,
+      "eligibleDeltaPP": [
+        0,
+        10.714
+      ],
+      "meanLatencyDeltaMs": [
+        -237.929,
+        -123.821
+      ],
+      "directSavingsPct": [
+        0,
+        5.137
+      ]
+    },
+    "strictVsRank": {
+      "groups": 28,
+      "lost": 0,
+      "gained": 16,
+      "eligibleDeltaPP": [
+        39.286,
+        75
+      ],
+      "meanLatencyDeltaMs": [
+        110.214,
+        195.107
+      ],
+      "directSavingsPct": [
+        0,
+        22.727
+      ]
+    },
+    "rankVsFull": {
+      "groups": 28,
+      "lost": 15,
+      "gained": 0,
+      "eligibleDeltaPP": [
+        -71.429,
+        -35.714
+      ],
+      "meanLatencyDeltaMs": [
+        -371.643,
+        -286.571
+      ],
+      "directSavingsPct": [
+        -26.596,
+        0
+      ]
+    }
+  },
+  "rare": {
+    "full": {
+      "n": 22,
+      "medianMs": 667,
+      "p95Ms": 835,
+      "legal": 21,
+      "exact": 11,
+      "eligibleExact": 11,
+      "direct": 57,
+      "scan": 64.5,
+      "retry": 0,
+      "properPrefixOfTarget": 0
+    },
+    "rank": {
+      "n": 22,
+      "medianMs": 369.5,
+      "p95Ms": 445,
+      "legal": 22,
+      "exact": 0,
+      "eligibleExact": 0,
+      "direct": 63.25,
+      "scan": 77,
+      "retry": 0,
+      "properPrefixOfTarget": 12
+    },
+    "strict": {
+      "n": 22,
+      "medianMs": 480,
+      "p95Ms": 635,
+      "legal": 22,
+      "exact": 12,
+      "eligibleExact": 12,
+      "direct": 57,
+      "scan": 65.75,
+      "retry": 1,
+      "properPrefixOfTarget": 0
+    },
+    "strictVsFull": {
+      "groups": 22,
+      "lost": 0,
+      "gained": 1,
+      "eligibleDeltaPP": [
+        0,
+        13.636
+      ],
+      "meanLatencyDeltaMs": [
+        -214.636,
+        -96.545
+      ],
+      "directSavingsPct": [
+        0,
+        0
+      ]
+    },
+    "strictVsRank": {
+      "groups": 22,
+      "lost": 0,
+      "gained": 12,
+      "eligibleDeltaPP": [
+        31.818,
+        72.727
+      ],
+      "meanLatencyDeltaMs": [
+        107.182,
+        212.818
+      ],
+      "directSavingsPct": [
+        0,
+        25.168
+      ]
+    },
+    "rankVsFull": {
+      "groups": 22,
+      "lost": 11,
+      "gained": 0,
+      "eligibleDeltaPP": [
+        -68.182,
+        -27.273
+      ],
+      "meanLatencyDeltaMs": [
+        -350.545,
+        -274.909
+      ],
+      "directSavingsPct": [
+        -33.632,
+        0
+      ]
+    }
+  },
+  "compatible": {
+    "full": {
+      "n": 28,
+      "medianMs": 678.5,
+      "p95Ms": 939,
+      "legal": 27,
+      "exact": 15,
+      "eligibleExact": 15,
+      "direct": 73,
+      "scan": 79.25,
+      "retry": 0,
+      "properPrefixOfTarget": 0
+    },
+    "rank": {
+      "n": 28,
+      "medianMs": 370.5,
+      "p95Ms": 445,
+      "legal": 28,
+      "exact": 0,
+      "eligibleExact": 0,
+      "direct": 79.25,
+      "scan": 98,
+      "retry": 0,
+      "properPrefixOfTarget": 15
+    },
+    "strict": {
+      "n": 28,
+      "medianMs": 476.5,
+      "p95Ms": 635,
+      "legal": 28,
+      "exact": 16,
+      "eligibleExact": 16,
+      "direct": 71.75,
+      "scan": 81.75,
+      "retry": 1,
+      "properPrefixOfTarget": 0
+    },
+    "strictVsFull": {
+      "groups": 28,
+      "lost": 0,
+      "gained": 1,
+      "eligibleDeltaPP": [
+        0,
+        10.714
+      ],
+      "meanLatencyDeltaMs": [
+        -237.929,
+        -123.821
+      ],
+      "directSavingsPct": [
+        0,
+        5.137
+      ]
+    },
+    "strictVsRank": {
+      "groups": 28,
+      "lost": 0,
+      "gained": 16,
+      "eligibleDeltaPP": [
+        39.286,
+        75
+      ],
+      "meanLatencyDeltaMs": [
+        110.214,
+        195.107
+      ],
+      "directSavingsPct": [
+        0,
+        22.727
+      ]
+    },
+    "rankVsFull": {
+      "groups": 28,
+      "lost": 15,
+      "gained": 0,
+      "eligibleDeltaPP": [
+        -71.429,
+        -35.714
+      ],
+      "meanLatencyDeltaMs": [
+        -371.643,
+        -286.571
+      ],
+      "directSavingsPct": [
+        -26.596,
+        0
+      ]
+    }
+  },
+  "marked": {
+    "full": {
+      "n": 15,
+      "medianMs": 704,
+      "p95Ms": 835,
+      "legal": 15,
+      "exact": 7,
+      "eligibleExact": 7,
+      "direct": 43.75,
+      "scan": 47.5,
+      "retry": 0,
+      "properPrefixOfTarget": 0
+    },
+    "rank": {
+      "n": 15,
+      "medianMs": 376,
+      "p95Ms": 463,
+      "legal": 15,
+      "exact": 0,
+      "eligibleExact": 0,
+      "direct": 50,
+      "scan": 56.25,
+      "retry": 0,
+      "properPrefixOfTarget": 7
+    },
+    "strict": {
+      "n": 15,
+      "medianMs": 483,
+      "p95Ms": 603,
+      "legal": 15,
+      "exact": 7,
+      "eligibleExact": 7,
+      "direct": 42.5,
+      "scan": 47.5,
+      "retry": 0,
+      "properPrefixOfTarget": 0
+    },
+    "strictVsFull": {
+      "groups": 15,
+      "lost": 0,
+      "gained": 0,
+      "eligibleDeltaPP": [
+        0,
+        0
+      ],
+      "meanLatencyDeltaMs": [
+        -246.933,
+        -158.333
+      ],
+      "directSavingsPct": [
+        0,
+        8.333
+      ]
+    },
+    "strictVsRank": {
+      "groups": 15,
+      "lost": 0,
+      "gained": 7,
+      "eligibleDeltaPP": [
+        20,
+        73.333
+      ],
+      "meanLatencyDeltaMs": [
+        103,
+        142.867
+      ],
+      "directSavingsPct": [
+        0,
+        32.653
+      ]
+    },
+    "rankVsFull": {
+      "groups": 15,
+      "lost": 7,
+      "gained": 0,
+      "eligibleDeltaPP": [
+        -73.333,
+        -20
+      ],
+      "meanLatencyDeltaMs": [
+        -366.933,
+        -288.533
+      ],
+      "directSavingsPct": [
+        -44.118,
+        0
+      ]
+    }
+  },
+  "prefix": {
+    "full": {
+      "n": 13,
+      "medianMs": 657,
+      "p95Ms": 1054,
+      "legal": 12,
+      "exact": 8,
+      "eligibleExact": 8,
+      "direct": 29.25,
+      "scan": 31.75,
+      "retry": 0,
+      "properPrefixOfTarget": 0
+    },
+    "rank": {
+      "n": 13,
+      "medianMs": 365,
+      "p95Ms": 423,
+      "legal": 13,
+      "exact": 0,
+      "eligibleExact": 0,
+      "direct": 29.25,
+      "scan": 41.75,
+      "retry": 0,
+      "properPrefixOfTarget": 8
+    },
+    "strict": {
+      "n": 13,
+      "medianMs": 465,
+      "p95Ms": 1053,
+      "legal": 13,
+      "exact": 9,
+      "eligibleExact": 9,
+      "direct": 29.25,
+      "scan": 34.25,
+      "retry": 1,
+      "properPrefixOfTarget": 0
+    },
+    "strictVsFull": {
+      "groups": 13,
+      "lost": 0,
+      "gained": 1,
+      "eligibleDeltaPP": [
+        0,
+        23.077
+      ],
+      "meanLatencyDeltaMs": [
+        -273.923,
+        -44
+      ],
+      "directSavingsPct": [
+        0,
+        0
+      ]
+    },
+    "strictVsRank": {
+      "groups": 13,
+      "lost": 0,
+      "gained": 9,
+      "eligibleDeltaPP": [
+        46.154,
+        92.308
+      ],
+      "meanLatencyDeltaMs": [
+        101.077,
+        273.615
+      ],
+      "directSavingsPct": [
+        0,
+        0
+      ]
+    },
+    "rankVsFull": {
+      "groups": 13,
+      "lost": 8,
+      "gained": 0,
+      "eligibleDeltaPP": [
+        -84.615,
+        -30.769
+      ],
+      "meanLatencyDeltaMs": [
+        -413.692,
+        -257.538
+      ],
+      "directSavingsPct": [
+        0,
+        0
+      ]
+    }
+  },
+  "common": {
+    "full": {
+      "n": 6,
+      "medianMs": 734,
+      "p95Ms": 1054,
+      "legal": 6,
+      "exact": 4,
+      "eligibleExact": 4,
+      "direct": 16,
+      "scan": 14.75,
+      "retry": 0,
+      "properPrefixOfTarget": 0
+    },
+    "rank": {
+      "n": 6,
+      "medianMs": 374.5,
+      "p95Ms": 423,
+      "legal": 6,
+      "exact": 0,
+      "eligibleExact": 0,
+      "direct": 16,
+      "scan": 21,
+      "retry": 0,
+      "properPrefixOfTarget": 3
+    },
+    "strict": {
+      "n": 6,
+      "medianMs": 466.5,
+      "p95Ms": 591,
+      "legal": 6,
+      "exact": 4,
+      "eligibleExact": 4,
+      "direct": 14.75,
+      "scan": 16,
+      "retry": 0,
+      "properPrefixOfTarget": 0
+    },
+    "strictVsFull": {
+      "groups": 6,
+      "lost": 0,
+      "gained": 0,
+      "eligibleDeltaPP": [
+        0,
+        0
+      ],
+      "meanLatencyDeltaMs": [
+        -416.833,
+        -123
+      ],
+      "directSavingsPct": [
+        0,
+        17.857
+      ]
+    },
+    "strictVsRank": {
+      "groups": 6,
+      "lost": 0,
+      "gained": 4,
+      "eligibleDeltaPP": [
+        33.333,
+        100
+      ],
+      "meanLatencyDeltaMs": [
+        93.5,
+        151.667
+      ],
+      "directSavingsPct": [
+        0,
+        17.857
+      ]
+    },
+    "rankVsFull": {
+      "groups": 6,
+      "lost": 4,
+      "gained": 0,
+      "eligibleDeltaPP": [
+        -100,
+        -33.333
+      ],
+      "meanLatencyDeltaMs": [
+        -515,
+        -265
+      ],
+      "directSavingsPct": [
+        0,
+        0
+      ]
+    }
+  }
+}

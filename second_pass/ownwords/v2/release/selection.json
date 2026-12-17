@@ -1,0 +1,35 @@
+{
+  "decision": "retain incumbent",
+  "lockedAt": "2026-12-17T07:44:12.759Z",
+  "coordinationApproval": "pending",
+  "publicationAuthorized": false,
+  "ledger": "10d728667104b2b8dc51b18726cc9075d3f24e4b",
+  "selectionReportSHA256": "b1f171998a090e6479f59cd9cc88414cf0bc8cc596d61be9168fe3cad3b3a98c",
+  "selectionPlans": [
+    "e3bf54532fac5979edfb5d6c4428ce87b686dc959f662e3f3585a7ed27aa8c4c",
+    "9dfc013860f04c8617537d3dcf212c8c34a8ba21a570161d1eb6abf2204aca60"
+  ],
+  "run": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+  "gguf": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950",
+  "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+  "server": "8f3d4c007ce18d85ceb1258030510c4270a4a6d4cc6273a29ac348d4a580f9a9",
+  "backend": "Intel Arc Vulkan0 b13171",
+  "context": 2048,
+  "slots": 1,
+  "threads": 4,
+  "repairFormat": "reply",
+  "policy": "neural priority at eligible boundaries",
+  "fallback": "local prediction and literal writing",
+  "explicitConfirmation": true,
+  "evalProtocol": {
+    "version": 1,
+    "manifest": "28618fbbbe9e8a245d6b04b621e1c7d6d5f1b1033033aee6ca2c21ba11361c8e",
+    "temperature": 0,
+    "seed": 11,
+    "max_tokens": 96,
+    "cache_prompt": false,
+    "stream": false,
+    "n": 1
+  },
+  "prospective": "sealed"
+}

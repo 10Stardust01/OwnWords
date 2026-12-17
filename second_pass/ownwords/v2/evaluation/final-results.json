@@ -1,0 +1,3510 @@
+{
+  "screened": {
+    "plan": "e3bf54532fac5979edfb5d6c4428ce87b686dc959f662e3f3585a7ed27aa8c4c",
+    "runtime": "gguf",
+    "partial": false,
+    "missing": [],
+    "models": {
+      "incumbent": {
+        "run": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+        "artifact": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950",
+        "primary": "reply",
+        "retention": null,
+        "reply": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 862.25,
+              "scan": 815
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 631.5,
+            "p95Ms": 1018,
+            "legal": 171,
+            "exact": 125,
+            "eligibleExact": 105,
+            "direct": 862.25,
+            "scan": 815,
+            "eligible": 135,
+            "wrongEligible": 30,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 622,
+                "p95Ms": 988,
+                "legal": 87,
+                "exact": 54,
+                "eligibleExact": 47,
+                "direct": 466,
+                "scan": 436
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 635,
+                "p95Ms": 1018,
+                "legal": 84,
+                "exact": 71,
+                "eligibleExact": 58,
+                "direct": 396.25,
+                "scan": 379
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 138,
+              "extraEligibleExact": 106,
+              "direct": 861,
+              "scan": 815
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 622.5,
+            "p95Ms": 968,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 896.75,
+            "scan": 896.75,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 610,
+                "p95Ms": 952,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 485.5,
+                "scan": 485.5
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 644.5,
+                "p95Ms": 989,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 411.25,
+                "scan": 411.25
+              }
+            }
+          }
+        },
+        "logSHA256": "add52df818a0fa7a9b34198f90ec98f8134fface60937da1386056b40aade273"
+      },
+      "word": {
+        "run": "c2e009a3-ec88-4ddb-9b85-3991c8be1458",
+        "artifact": "8c95bf7d2107b947d696129fbfb78d4a52b5261f2dfa6fb8e189fd3c890c7356",
+        "primary": "word",
+        "retention": null,
+        "reply": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 187,
+              "extraEligibleExact": 83,
+              "direct": 870.25,
+              "scan": 883.5
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 352,
+            "p95Ms": 414,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 896.75,
+            "scan": 896.75,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 354,
+                "p95Ms": 420,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 485.5,
+                "scan": 485.5
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 348,
+                "p95Ms": 408,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 411.25,
+                "scan": 411.25
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 875,
+              "scan": 889.5
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 350,
+            "p95Ms": 415,
+            "legal": 190,
+            "exact": 83,
+            "eligibleExact": 83,
+            "direct": 875,
+            "scan": 889.5,
+            "eligible": 187,
+            "wrongEligible": 104,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 341,
+                "p95Ms": 401,
+                "legal": 99,
+                "exact": 32,
+                "eligibleExact": 32,
+                "direct": 474.25,
+                "scan": 481
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 361.5,
+                "p95Ms": 424,
+                "legal": 91,
+                "exact": 51,
+                "eligibleExact": 51,
+                "direct": 400.75,
+                "scan": 408.5
+              }
+            }
+          }
+        },
+        "logSHA256": "edb063ffe8cd1d6989a875b9086787e412a860a21173a6b46c640bb40e83264c",
+        "conversion": {
+          "arm": "word",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": "a689368f8327f3cef1dd59b2c6a848e7b807191c318b73493c849011dbb78185",
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "8c95bf7d2107b947d696129fbfb78d4a52b5261f2dfa6fb8e189fd3c890c7356",
+          "torch": "2.16.0+cpu",
+          "f16": "365a880febd59e82d3c1286d19e504bab6021029388ddbe7026fa5732335e619",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        }
+      },
+      "reply": {
+        "run": "7a8bcf1f-c3c5-4007-b975-0b461043858c",
+        "artifact": "e3ca1c8d70ecb606f67639b35ad8b8670dbc612bf654f2e85dad8cd243564aaa",
+        "primary": "reply",
+        "retention": null,
+        "reply": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 856.25,
+              "scan": 817.5
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 558.5,
+            "p95Ms": 892,
+            "legal": 160,
+            "exact": 118,
+            "eligibleExact": 99,
+            "direct": 856.25,
+            "scan": 817.5,
+            "eligible": 130,
+            "wrongEligible": 31,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 549,
+                "p95Ms": 878,
+                "legal": 80,
+                "exact": 51,
+                "eligibleExact": 43,
+                "direct": 464.75,
+                "scan": 441
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 563,
+                "p95Ms": 893,
+                "legal": 80,
+                "exact": 67,
+                "eligibleExact": 56,
+                "direct": 391.5,
+                "scan": 376.5
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 128,
+              "extraEligibleExact": 98,
+              "direct": 861.25,
+              "scan": 824
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 543,
+            "p95Ms": 883,
+            "legal": 5,
+            "exact": 1,
+            "eligibleExact": 1,
+            "direct": 896.75,
+            "scan": 896.75,
+            "eligible": 5,
+            "wrongEligible": 4,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 519.5,
+                "p95Ms": 883,
+                "legal": 2,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 485.5,
+                "scan": 485.5
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 553,
+                "p95Ms": 879,
+                "legal": 3,
+                "exact": 1,
+                "eligibleExact": 1,
+                "direct": 411.25,
+                "scan": 411.25
+              }
+            }
+          }
+        },
+        "logSHA256": "5242d88c4bbbbb3823ee51f49193cf640a01cd7056a8db0c09742a1ff122cbf2",
+        "conversion": {
+          "arm": "reply",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": "fad4e64193a5af4a3bb0bdfc7d2627b7b598699632261d7d437e30b9276c5a5f",
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "e3ca1c8d70ecb606f67639b35ad8b8670dbc612bf654f2e85dad8cd243564aaa",
+          "torch": "2.16.0+cpu",
+          "f16": "ddd587ed255fa00e5370d2ab230d2bc592672d27ac63d25bae86f51ffe3185c8",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        }
+      },
+      "mixed": {
+        "run": "a1dfef42-1dcb-4e21-9307-6d8a4496ebf7",
+        "artifact": "91e17aed63ea4751a0c4456c72f55a50b67573f52843597abe2718c5633c8784",
+        "primary": "reply",
+        "retention": null,
+        "reply": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 868.5,
+              "scan": 821.25
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 616.5,
+            "p95Ms": 998,
+            "legal": 153,
+            "exact": 114,
+            "eligibleExact": 98,
+            "direct": 868.5,
+            "scan": 821.25,
+            "eligible": 127,
+            "wrongEligible": 29,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 601.5,
+                "p95Ms": 998,
+                "legal": 78,
+                "exact": 47,
+                "eligibleExact": 41,
+                "direct": 472.25,
+                "scan": 448.5
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 620,
+                "p95Ms": 984,
+                "legal": 75,
+                "exact": 67,
+                "eligibleExact": 57,
+                "direct": 396.25,
+                "scan": 372.75
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 873.75,
+              "scan": 889.25
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 323,
+            "p95Ms": 376,
+            "legal": 175,
+            "exact": 75,
+            "eligibleExact": 75,
+            "direct": 873.75,
+            "scan": 889.25,
+            "eligible": 172,
+            "wrongEligible": 97,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 321,
+                "p95Ms": 372,
+                "legal": 93,
+                "exact": 26,
+                "eligibleExact": 26,
+                "direct": 473,
+                "scan": 482
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 329,
+                "p95Ms": 376,
+                "legal": 82,
+                "exact": 49,
+                "eligibleExact": 49,
+                "direct": 400.75,
+                "scan": 407.25
+              }
+            }
+          }
+        },
+        "logSHA256": "e5d5108af7b8b4da00dd852fd052683b54844e6a9e683251c4d18e7e92a59d9d",
+        "conversion": {
+          "arm": "mixed",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": "540f708be44fddb3375dc816887639f141dba30ecb26661cb7953a8f7535d2be",
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "91e17aed63ea4751a0c4456c72f55a50b67573f52843597abe2718c5633c8784",
+          "torch": "2.16.0+cpu",
+          "f16": "9423aeae689525edef8f646ef98449d5eb88f2ebb24f517b55df350d6806f79c",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        }
+      },
+      "base": {
+        "run": "Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc",
+        "artifact": "89159591d56f5c229d17d2e3e6912e420a369446bcf97c5fea395387f6a187dd",
+        "primary": "reply",
+        "retention": null,
+        "reply": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 883.5,
+              "scan": 877.25
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 608.5,
+            "p95Ms": 1578,
+            "legal": 78,
+            "exact": 37,
+            "eligibleExact": 35,
+            "direct": 883.5,
+            "scan": 877.25,
+            "eligible": 61,
+            "wrongEligible": 26,
+            "timeouts": 1,
+            "truncated": 7,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 596.5,
+                "p95Ms": 1504,
+                "legal": 35,
+                "exact": 14,
+                "eligibleExact": 12,
+                "direct": 478,
+                "scan": 475.5
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 618.5,
+                "p95Ms": 1578,
+                "legal": 43,
+                "exact": 23,
+                "eligibleExact": 23,
+                "direct": 405.5,
+                "scan": 401.75
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 5,
+              "extraEligibleExact": 0,
+              "direct": 885.25,
+              "scan": 918
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 312,
+            "p95Ms": 649,
+            "legal": 110,
+            "exact": 7,
+            "eligibleExact": 7,
+            "direct": 885.25,
+            "scan": 916.75,
+            "eligible": 58,
+            "wrongEligible": 51,
+            "timeouts": 0,
+            "truncated": 1,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 309.5,
+                "p95Ms": 691,
+                "legal": 38,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 486.75,
+                "scan": 503.25
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 314,
+                "p95Ms": 464,
+                "legal": 72,
+                "exact": 7,
+                "eligibleExact": 7,
+                "direct": 398.5,
+                "scan": 413.5
+              }
+            }
+          }
+        },
+        "logSHA256": "7847cd76335ef8efb205d5b8f8ef59cb1b6afbe088c9a58955f70527259614ab",
+        "conversion": {
+          "arm": "base",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": null,
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "89159591d56f5c229d17d2e3e6912e420a369446bcf97c5fea395387f6a187dd",
+          "torch": "2.16.0+cpu",
+          "f16": "d7f90b0802fc61357de8304c76d3e5b62fa2485fb67392c2bb8dc0869166a4e3",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        }
+      },
+      "original": {
+        "run": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+        "artifact": "deb6de5ebd54357448eea076d3ab20c14a1388ed963d25ab0436cf49ce6a5b4f",
+        "primary": "reply",
+        "retention": null,
+        "reply": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 861,
+              "scan": 815
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 657.5,
+            "p95Ms": 1086,
+            "legal": 173,
+            "exact": 123,
+            "eligibleExact": 104,
+            "direct": 861,
+            "scan": 815,
+            "eligible": 137,
+            "wrongEligible": 33,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 647.5,
+                "p95Ms": 1086,
+                "legal": 89,
+                "exact": 55,
+                "eligibleExact": 47,
+                "direct": 464.75,
+                "scan": 434.75
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 667,
+                "p95Ms": 1060,
+                "legal": 84,
+                "exact": 68,
+                "eligibleExact": 57,
+                "direct": 396.25,
+                "scan": 380.25
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "taskmaster1": {
+              "extraEligible": 137,
+              "extraEligibleExact": 106,
+              "direct": 862.25,
+              "scan": 815
+            }
+          },
+          "taskmaster1": {
+            "n": 200,
+            "medianMs": 657.5,
+            "p95Ms": 1073,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 896.75,
+            "scan": 896.75,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 100,
+                "medianMs": 648,
+                "p95Ms": 1061,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 485.5,
+                "scan": 485.5
+              },
+              "prefix": {
+                "n": 100,
+                "medianMs": 673,
+                "p95Ms": 1073,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 411.25,
+                "scan": 411.25
+              }
+            }
+          }
+        },
+        "logSHA256": "0e67cf5b43fb274b47b5df5cbb0a6d4b66ff4e755ddf74d612300c831be9d77f",
+        "conversion": {
+          "arm": "original",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": "4181a3bb7c0b0cfcb526ee8314f6bfc6a01e1bc43ed5d7e5425022139657e939",
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "deb6de5ebd54357448eea076d3ab20c14a1388ed963d25ab0436cf49ce6a5b4f",
+          "torch": "2.16.0+cpu",
+          "f16": "0e65d06de5c5c9e6ec9a89b7f49e6d0c4fda006bbfb9b89bdd73a3c60d93f830",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        }
+      }
+    },
+    "comparisons": {
+      "taskmaster1": {
+        "incumbent/word vs incumbent/reply": {
+          "groups": 200,
+          "lost": 105,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -59.5,
+            -46
+          ],
+          "meanLatencyDeltaMs": [
+            -7.4,
+            4.53
+          ],
+          "directSavingsPct": [
+            -6.613,
+            -1.859
+          ]
+        },
+        "word/reply vs incumbent/reply": {
+          "groups": 200,
+          "lost": 105,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -59.5,
+            -46
+          ],
+          "meanLatencyDeltaMs": [
+            -331.055,
+            -285.755
+          ],
+          "directSavingsPct": [
+            -6.613,
+            -1.859
+          ]
+        },
+        "word/word vs incumbent/reply": {
+          "groups": 200,
+          "lost": 36,
+          "gained": 14,
+          "eligibleDeltaPP": [
+            -18,
+            -4.5
+          ],
+          "meanLatencyDeltaMs": [
+            -330.675,
+            -283.29
+          ],
+          "directSavingsPct": [
+            -4.027,
+            0.641
+          ]
+        },
+        "reply/reply vs incumbent/reply": {
+          "groups": 200,
+          "lost": 16,
+          "gained": 10,
+          "eligibleDeltaPP": [
+            -8,
+            2
+          ],
+          "meanLatencyDeltaMs": [
+            -82.615,
+            -69.845
+          ],
+          "directSavingsPct": [
+            -0.712,
+            2.004
+          ]
+        },
+        "reply/word vs incumbent/reply": {
+          "groups": 200,
+          "lost": 105,
+          "gained": 1,
+          "eligibleDeltaPP": [
+            -59,
+            -45
+          ],
+          "meanLatencyDeltaMs": [
+            -106.94,
+            -78.135
+          ],
+          "directSavingsPct": [
+            -6.613,
+            -1.859
+          ]
+        },
+        "mixed/reply vs incumbent/reply": {
+          "groups": 200,
+          "lost": 16,
+          "gained": 9,
+          "eligibleDeltaPP": [
+            -8.5,
+            1.5
+          ],
+          "meanLatencyDeltaMs": [
+            -20.465,
+            -4.285
+          ],
+          "directSavingsPct": [
+            -1.94,
+            0.142
+          ]
+        },
+        "mixed/word vs incumbent/reply": {
+          "groups": 200,
+          "lost": 42,
+          "gained": 12,
+          "eligibleDeltaPP": [
+            -22,
+            -8.5
+          ],
+          "meanLatencyDeltaMs": [
+            -361.385,
+            -314.815
+          ],
+          "directSavingsPct": [
+            -3.874,
+            0.851
+          ]
+        },
+        "base/reply vs incumbent/reply": {
+          "groups": 200,
+          "lost": 76,
+          "gained": 6,
+          "eligibleDeltaPP": [
+            -42.5,
+            -27.5
+          ],
+          "meanLatencyDeltaMs": [
+            68.11,
+            214.245
+          ],
+          "directSavingsPct": [
+            -4.819,
+            -0.582
+          ]
+        },
+        "base/word vs incumbent/reply": {
+          "groups": 200,
+          "lost": 99,
+          "gained": 1,
+          "eligibleDeltaPP": [
+            -56,
+            -42
+          ],
+          "meanLatencyDeltaMs": [
+            -331.39,
+            -248.89
+          ],
+          "directSavingsPct": [
+            -5.034,
+            -0.849
+          ]
+        },
+        "original/reply vs incumbent/reply": {
+          "groups": 200,
+          "lost": 2,
+          "gained": 1,
+          "eligibleDeltaPP": [
+            -2,
+            1
+          ],
+          "meanLatencyDeltaMs": [
+            23.885,
+            39.105
+          ],
+          "directSavingsPct": [
+            0,
+            0.464
+          ]
+        },
+        "original/word vs incumbent/reply": {
+          "groups": 200,
+          "lost": 105,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -59.5,
+            -46
+          ],
+          "meanLatencyDeltaMs": [
+            24.385,
+            39.41
+          ],
+          "directSavingsPct": [
+            -6.613,
+            -1.859
+          ]
+        },
+        "word/word vs reply/reply": {
+          "groups": 200,
+          "lost": 32,
+          "gained": 16,
+          "eligibleDeltaPP": [
+            -14.5,
+            -1.5
+          ],
+          "meanLatencyDeltaMs": [
+            -252.06,
+            -209.37
+          ],
+          "directSavingsPct": [
+            -4.618,
+            -0.233
+          ]
+        },
+        "mixed/word vs word/word": {
+          "groups": 200,
+          "lost": 16,
+          "gained": 8,
+          "eligibleDeltaPP": [
+            -9,
+            1
+          ],
+          "meanLatencyDeltaMs": [
+            -36.795,
+            -25.62
+          ],
+          "directSavingsPct": [
+            -0.297,
+            0.633
+          ]
+        },
+        "mixed/reply vs reply/reply": {
+          "groups": 200,
+          "lost": 7,
+          "gained": 6,
+          "eligibleDeltaPP": [
+            -4,
+            3
+          ],
+          "meanLatencyDeltaMs": [
+            56.74,
+            70.785
+          ],
+          "directSavingsPct": [
+            -2.438,
+            -0.552
+          ]
+        },
+        "incumbent/reply vs base/reply": {
+          "groups": 200,
+          "lost": 6,
+          "gained": 76,
+          "eligibleDeltaPP": [
+            27.5,
+            42
+          ],
+          "meanLatencyDeltaMs": [
+            -214.36,
+            -68.185
+          ],
+          "directSavingsPct": [
+            0.558,
+            4.595
+          ]
+        },
+        "incumbent/word vs base/word": {
+          "groups": 200,
+          "lost": 7,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -6,
+            -1
+          ],
+          "meanLatencyDeltaMs": [
+            247.075,
+            328.675
+          ],
+          "directSavingsPct": [
+            -3.425,
+            0.15
+          ]
+        },
+        "word/reply vs base/reply": {
+          "groups": 200,
+          "lost": 35,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -23,
+            -12.5
+          ],
+          "meanLatencyDeltaMs": [
+            -525.035,
+            -374.72
+          ],
+          "directSavingsPct": [
+            -3.351,
+            -0.142
+          ]
+        },
+        "word/word vs base/word": {
+          "groups": 200,
+          "lost": 2,
+          "gained": 78,
+          "eligibleDeltaPP": [
+            31,
+            45
+          ],
+          "meanLatencyDeltaMs": [
+            -54.31,
+            15.46
+          ],
+          "directSavingsPct": [
+            -0.728,
+            2.863
+          ]
+        },
+        "reply/reply vs base/reply": {
+          "groups": 200,
+          "lost": 6,
+          "gained": 70,
+          "eligibleDeltaPP": [
+            24.5,
+            39
+          ],
+          "meanLatencyDeltaMs": [
+            -290.79,
+            -144.495
+          ],
+          "directSavingsPct": [
+            1.231,
+            5.382
+          ]
+        },
+        "reply/word vs base/word": {
+          "groups": 200,
+          "lost": 7,
+          "gained": 1,
+          "eligibleDeltaPP": [
+            -6,
+            -0.5
+          ],
+          "meanLatencyDeltaMs": [
+            157.735,
+            237.45
+          ],
+          "directSavingsPct": [
+            -3.425,
+            0.15
+          ]
+        },
+        "mixed/reply vs base/reply": {
+          "groups": 200,
+          "lost": 5,
+          "gained": 68,
+          "eligibleDeltaPP": [
+            24.5,
+            38.5
+          ],
+          "meanLatencyDeltaMs": [
+            -226.19,
+            -82.925
+          ],
+          "directSavingsPct": [
+            0.083,
+            3.713
+          ]
+        },
+        "mixed/word vs base/word": {
+          "groups": 200,
+          "lost": 2,
+          "gained": 70,
+          "eligibleDeltaPP": [
+            27,
+            41
+          ],
+          "meanLatencyDeltaMs": [
+            -84.955,
+            -15.105
+          ],
+          "directSavingsPct": [
+            -0.623,
+            3.001
+          ]
+        },
+        "original/reply vs base/reply": {
+          "groups": 200,
+          "lost": 6,
+          "gained": 75,
+          "eligibleDeltaPP": [
+            27,
+            41.5
+          ],
+          "meanLatencyDeltaMs": [
+            -183.99,
+            -37.1
+          ],
+          "directSavingsPct": [
+            0.784,
+            4.689
+          ]
+        },
+        "original/word vs base/word": {
+          "groups": 200,
+          "lost": 7,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -6,
+            -1
+          ],
+          "meanLatencyDeltaMs": [
+            278.47,
+            364.08
+          ],
+          "directSavingsPct": [
+            -3.425,
+            0.15
+          ]
+        },
+        "baselines": {
+          "literal": 1101,
+          "local": 896.75
+        },
+        "effort": {
+          "incumbent/reply": {
+            "at250": 878.5,
+            "at500": 862.25,
+            "at1000": 850,
+            "scan": 815,
+            "gainVsLocalPct": 3.847,
+            "gainIntervalPct": [
+              1.813,
+              6.186
+            ]
+          },
+          "incumbent/word": {
+            "at250": 896.75,
+            "at500": 896.75,
+            "at1000": 896.75,
+            "scan": 896.75,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "word/reply": {
+            "at250": 896.75,
+            "at500": 896.75,
+            "at1000": 896.75,
+            "scan": 896.75,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "word/word": {
+            "at250": 877.25,
+            "at500": 875,
+            "at1000": 875,
+            "scan": 889.5,
+            "gainVsLocalPct": 2.425,
+            "gainIntervalPct": [
+              0.975,
+              4.295
+            ]
+          },
+          "reply/reply": {
+            "at250": 877.25,
+            "at500": 856.25,
+            "at1000": 853.75,
+            "scan": 817.5,
+            "gainVsLocalPct": 4.516,
+            "gainIntervalPct": [
+              2.307,
+              7.143
+            ]
+          },
+          "reply/word": {
+            "at250": 896.75,
+            "at500": 896.75,
+            "at1000": 896.75,
+            "scan": 896.75,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "mixed/reply": {
+            "at250": 882.25,
+            "at500": 868.5,
+            "at1000": 856.25,
+            "scan": 821.25,
+            "gainVsLocalPct": 3.15,
+            "gainIntervalPct": [
+              1.349,
+              5.432
+            ]
+          },
+          "mixed/word": {
+            "at250": 876.25,
+            "at500": 873.75,
+            "at1000": 873.75,
+            "scan": 889.25,
+            "gainVsLocalPct": 2.565,
+            "gainIntervalPct": [
+              1.114,
+              4.456
+            ]
+          },
+          "base/reply": {
+            "at250": 889.75,
+            "at500": 883.5,
+            "at1000": 882.25,
+            "scan": 877.25,
+            "gainVsLocalPct": 1.478,
+            "gainIntervalPct": [
+              0.141,
+              3.237
+            ]
+          },
+          "base/word": {
+            "at250": 885.25,
+            "at500": 885.25,
+            "at1000": 885.25,
+            "scan": 916.75,
+            "gainVsLocalPct": 1.282,
+            "gainIntervalPct": [
+              -0.15,
+              3.302
+            ]
+          },
+          "original/reply": {
+            "at250": 878.5,
+            "at500": 861,
+            "at1000": 850,
+            "scan": 815,
+            "gainVsLocalPct": 3.987,
+            "gainIntervalPct": [
+              1.924,
+              6.362
+            ]
+          },
+          "original/word": {
+            "at250": 896.75,
+            "at500": 896.75,
+            "at1000": 896.75,
+            "scan": 896.75,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "scope": "Exposed Taskmaster-1, 200 groups, normalized prompt and full answer screened"
+  },
+  "dev": {
+    "plan": "9dfc013860f04c8617537d3dcf212c8c34a8ba21a570161d1eb6abf2204aca60",
+    "runtime": "gguf",
+    "partial": false,
+    "missing": [],
+    "models": {
+      "incumbent": {
+        "run": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+        "artifact": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950",
+        "primary": "reply",
+        "retention": {
+          "initial": {
+            "n": 24,
+            "medianMs": 551.5,
+            "p95Ms": 636,
+            "legal": 12,
+            "echo": 0,
+            "usable": 12,
+            "exact": 2,
+            "onTime": 2
+          },
+          "completion": {
+            "n": 24,
+            "medianMs": 307,
+            "p95Ms": 379,
+            "legal": 19,
+            "echo": 0,
+            "usable": 17,
+            "exact": 5,
+            "onTime": 3
+          }
+        },
+        "reply": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 578.5,
+              "scan": 583.5
+            },
+            "synthetic": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 286.5,
+              "scan": 265.25
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 545,
+            "p95Ms": 764,
+            "legal": 243,
+            "exact": 228,
+            "eligibleExact": 228,
+            "direct": 578.5,
+            "scan": 583.5,
+            "eligible": 242,
+            "wrongEligible": 14,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 551.5,
+                "p95Ms": 769,
+                "legal": 139,
+                "exact": 127,
+                "eligibleExact": 127,
+                "direct": 335.25,
+                "scan": 339
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 527,
+                "p95Ms": 742,
+                "legal": 104,
+                "exact": 101,
+                "eligibleExact": 101,
+                "direct": 243.25,
+                "scan": 244.5
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 487.5,
+            "p95Ms": 738,
+            "legal": 38,
+            "exact": 24,
+            "eligibleExact": 18,
+            "direct": 286.5,
+            "scan": 265.25,
+            "eligible": 28,
+            "wrongEligible": 10,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 488.5,
+                "p95Ms": 705,
+                "legal": 22,
+                "exact": 12,
+                "eligibleExact": 10,
+                "direct": 145.75,
+                "scan": 137
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 485.5,
+                "p95Ms": 738,
+                "legal": 16,
+                "exact": 12,
+                "eligibleExact": 8,
+                "direct": 140.75,
+                "scan": 128.25
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 239,
+              "extraEligibleExact": 223,
+              "direct": 578.5,
+              "scan": 587.25
+            },
+            "synthetic": {
+              "extraEligible": 25,
+              "extraEligibleExact": 16,
+              "direct": 291.75,
+              "scan": 273.75
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 539,
+            "p95Ms": 769,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 581,
+            "scan": 581,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 549,
+                "p95Ms": 775,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 337.75,
+                "scan": 337.75
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 534,
+                "p95Ms": 746,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 243.25,
+                "scan": 243.25
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 496.5,
+            "p95Ms": 1386,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 325.5,
+            "scan": 325.5,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 2,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 503,
+                "p95Ms": 1366,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 169.75,
+                "scan": 169.75
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 489,
+                "p95Ms": 1386,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 155.75,
+                "scan": 155.75
+              }
+            }
+          }
+        },
+        "logSHA256": "7a924e63f7aa006c6fc34598e46d8771a5d50e4c8047f9c80ac13ffbcd995657",
+        "incumbentSuccessReview": [
+          {
+            "id": "fresh-02/complete",
+            "before": "ineligible",
+            "after": "ineligible",
+            "ms": 353
+          },
+          {
+            "id": "fresh-09/complete",
+            "before": "late",
+            "after": "late",
+            "ms": 379
+          },
+          {
+            "id": "fresh-10/initial",
+            "before": "timely",
+            "after": "timely",
+            "ms": 611
+          },
+          {
+            "id": "fresh-10/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 279
+          },
+          {
+            "id": "fresh-14/initial",
+            "before": "timely",
+            "after": "timely",
+            "ms": 449
+          },
+          {
+            "id": "fresh-14/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 320
+          },
+          {
+            "id": "fresh-15/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 283
+          }
+        ]
+      },
+      "word": {
+        "run": "c2e009a3-ec88-4ddb-9b85-3991c8be1458",
+        "artifact": "8c95bf7d2107b947d696129fbfb78d4a52b5261f2dfa6fb8e189fd3c890c7356",
+        "primary": "word",
+        "retention": {
+          "initial": {
+            "n": 24,
+            "medianMs": 327.5,
+            "p95Ms": 579,
+            "legal": 0,
+            "echo": 0,
+            "usable": 0,
+            "exact": 0,
+            "onTime": 0
+          },
+          "completion": {
+            "n": 24,
+            "medianMs": 321.5,
+            "p95Ms": 538,
+            "legal": 10,
+            "echo": 0,
+            "usable": 9,
+            "exact": 2,
+            "onTime": 1
+          }
+        },
+        "reply": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 233,
+              "extraEligibleExact": 143,
+              "direct": 578.5,
+              "scan": 679.75
+            },
+            "synthetic": {
+              "extraEligible": 37,
+              "extraEligibleExact": 11,
+              "direct": 306.25,
+              "scan": 295
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 299,
+            "p95Ms": 380,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 581,
+            "scan": 581,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 301,
+                "p95Ms": 385,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 337.75,
+                "scan": 337.75
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 297,
+                "p95Ms": 377,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 243.25,
+                "scan": 243.25
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 312,
+            "p95Ms": 372,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 325.5,
+            "scan": 325.5,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 323.5,
+                "p95Ms": 372,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 169.75,
+                "scan": 169.75
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 304,
+                "p95Ms": 359,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 155.75,
+                "scan": 155.75
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 578.5,
+              "scan": 681
+            },
+            "synthetic": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 306.25,
+              "scan": 295
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 300,
+            "p95Ms": 393,
+            "legal": 235,
+            "exact": 139,
+            "eligibleExact": 139,
+            "direct": 578.5,
+            "scan": 681,
+            "eligible": 230,
+            "wrongEligible": 91,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 302.5,
+                "p95Ms": 401,
+                "legal": 138,
+                "exact": 76,
+                "eligibleExact": 76,
+                "direct": 335.25,
+                "scan": 402.75
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 295,
+                "p95Ms": 369,
+                "legal": 97,
+                "exact": 63,
+                "eligibleExact": 63,
+                "direct": 243.25,
+                "scan": 278.25
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 340.5,
+            "p95Ms": 410,
+            "legal": 42,
+            "exact": 12,
+            "eligibleExact": 11,
+            "direct": 306.25,
+            "scan": 295,
+            "eligible": 40,
+            "wrongEligible": 29,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 358.5,
+                "p95Ms": 402,
+                "legal": 21,
+                "exact": 5,
+                "eligibleExact": 5,
+                "direct": 160.25,
+                "scan": 156.5
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 331.5,
+                "p95Ms": 412,
+                "legal": 21,
+                "exact": 7,
+                "eligibleExact": 6,
+                "direct": 146,
+                "scan": 138.5
+              }
+            }
+          }
+        },
+        "logSHA256": "f6cd6522cfaa789131c7741c72a26bf06ddc9d6cbbde1bfda2782e0c0293aa45",
+        "conversion": {
+          "arm": "word",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": "a689368f8327f3cef1dd59b2c6a848e7b807191c318b73493c849011dbb78185",
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "8c95bf7d2107b947d696129fbfb78d4a52b5261f2dfa6fb8e189fd3c890c7356",
+          "torch": "2.16.0+cpu",
+          "f16": "365a880febd59e82d3c1286d19e504bab6021029388ddbe7026fa5732335e619",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        },
+        "incumbentSuccessReview": [
+          {
+            "id": "fresh-02/complete",
+            "before": "ineligible",
+            "after": "ineligible",
+            "ms": 306
+          },
+          {
+            "id": "fresh-09/complete",
+            "before": "late",
+            "after": "invalid",
+            "ms": 310
+          },
+          {
+            "id": "fresh-10/initial",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 348
+          },
+          {
+            "id": "fresh-10/complete",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 318
+          },
+          {
+            "id": "fresh-14/initial",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 370
+          },
+          {
+            "id": "fresh-14/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 322
+          },
+          {
+            "id": "fresh-15/complete",
+            "before": "timely",
+            "after": "different",
+            "ms": 394
+          }
+        ]
+      },
+      "reply": {
+        "run": "7a8bcf1f-c3c5-4007-b975-0b461043858c",
+        "artifact": "e3ca1c8d70ecb606f67639b35ad8b8670dbc612bf654f2e85dad8cd243564aaa",
+        "primary": "reply",
+        "retention": {
+          "initial": {
+            "n": 24,
+            "medianMs": 352.5,
+            "p95Ms": 440,
+            "legal": 2,
+            "echo": 1,
+            "usable": 1,
+            "exact": 0,
+            "onTime": 0
+          },
+          "completion": {
+            "n": 24,
+            "medianMs": 285,
+            "p95Ms": 333,
+            "legal": 16,
+            "echo": 0,
+            "usable": 16,
+            "exact": 1,
+            "onTime": 1
+          }
+        },
+        "reply": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 578.5,
+              "scan": 607.25
+            },
+            "synthetic": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 284.5,
+              "scan": 266.5
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 469,
+            "p95Ms": 630,
+            "legal": 213,
+            "exact": 180,
+            "eligibleExact": 180,
+            "direct": 578.5,
+            "scan": 607.25,
+            "eligible": 212,
+            "wrongEligible": 32,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 469.5,
+                "p95Ms": 652,
+                "legal": 123,
+                "exact": 98,
+                "eligibleExact": 98,
+                "direct": 335.25,
+                "scan": 356.5
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 461,
+                "p95Ms": 629,
+                "legal": 90,
+                "exact": 82,
+                "eligibleExact": 82,
+                "direct": 243.25,
+                "scan": 250.75
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 435.5,
+            "p95Ms": 482,
+            "legal": 36,
+            "exact": 20,
+            "eligibleExact": 16,
+            "direct": 284.5,
+            "scan": 266.5,
+            "eligible": 26,
+            "wrongEligible": 10,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 443,
+                "p95Ms": 490,
+                "legal": 19,
+                "exact": 9,
+                "eligibleExact": 8,
+                "direct": 146,
+                "scan": 138.25
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 417,
+                "p95Ms": 465,
+                "legal": 17,
+                "exact": 11,
+                "eligibleExact": 8,
+                "direct": 138.5,
+                "scan": 128.25
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 207,
+              "extraEligibleExact": 170,
+              "direct": 578.5,
+              "scan": 613.5
+            },
+            "synthetic": {
+              "extraEligible": 23,
+              "extraEligibleExact": 14,
+              "direct": 291.25,
+              "scan": 275.75
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 460,
+            "p95Ms": 626,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 581,
+            "scan": 581,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 463,
+                "p95Ms": 628,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 337.75,
+                "scan": 337.75
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 458,
+                "p95Ms": 613,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 243.25,
+                "scan": 243.25
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 438.5,
+            "p95Ms": 482,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 325.5,
+            "scan": 325.5,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 447.5,
+                "p95Ms": 502,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 169.75,
+                "scan": 169.75
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 438,
+                "p95Ms": 480,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 155.75,
+                "scan": 155.75
+              }
+            }
+          }
+        },
+        "logSHA256": "537333bbd089dc90e227db0c7f479d77574e9b91bf031321ac4c6924aef21d59",
+        "conversion": {
+          "arm": "reply",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": "fad4e64193a5af4a3bb0bdfc7d2627b7b598699632261d7d437e30b9276c5a5f",
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "e3ca1c8d70ecb606f67639b35ad8b8670dbc612bf654f2e85dad8cd243564aaa",
+          "torch": "2.16.0+cpu",
+          "f16": "ddd587ed255fa00e5370d2ab230d2bc592672d27ac63d25bae86f51ffe3185c8",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        },
+        "incumbentSuccessReview": [
+          {
+            "id": "fresh-02/complete",
+            "before": "ineligible",
+            "after": "different",
+            "ms": 303
+          },
+          {
+            "id": "fresh-09/complete",
+            "before": "late",
+            "after": "invalid",
+            "ms": 258
+          },
+          {
+            "id": "fresh-10/initial",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 434
+          },
+          {
+            "id": "fresh-10/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 263
+          },
+          {
+            "id": "fresh-14/initial",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 381
+          },
+          {
+            "id": "fresh-14/complete",
+            "before": "timely",
+            "after": "different",
+            "ms": 335
+          },
+          {
+            "id": "fresh-15/complete",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 261
+          }
+        ]
+      },
+      "mixed": {
+        "run": "a1dfef42-1dcb-4e21-9307-6d8a4496ebf7",
+        "artifact": "91e17aed63ea4751a0c4456c72f55a50b67573f52843597abe2718c5633c8784",
+        "primary": "reply",
+        "retention": {
+          "initial": {
+            "n": 24,
+            "medianMs": 400.5,
+            "p95Ms": 504,
+            "legal": 1,
+            "echo": 0,
+            "usable": 1,
+            "exact": 0,
+            "onTime": 0
+          },
+          "completion": {
+            "n": 24,
+            "medianMs": 284.5,
+            "p95Ms": 343,
+            "legal": 12,
+            "echo": 0,
+            "usable": 11,
+            "exact": 4,
+            "onTime": 3
+          }
+        },
+        "reply": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 578.5,
+              "scan": 598.5
+            },
+            "synthetic": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 296,
+              "scan": 284.75
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 505,
+            "p95Ms": 697,
+            "legal": 190,
+            "exact": 165,
+            "eligibleExact": 165,
+            "direct": 578.5,
+            "scan": 598.5,
+            "eligible": 189,
+            "wrongEligible": 24,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 504.5,
+                "p95Ms": 697,
+                "legal": 109,
+                "exact": 92,
+                "eligibleExact": 92,
+                "direct": 335.25,
+                "scan": 347.75
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 509,
+                "p95Ms": 689,
+                "legal": 81,
+                "exact": 73,
+                "eligibleExact": 73,
+                "direct": 243.25,
+                "scan": 250.75
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 462.5,
+            "p95Ms": 545,
+            "legal": 27,
+            "exact": 14,
+            "eligibleExact": 11,
+            "direct": 296,
+            "scan": 284.75,
+            "eligible": 18,
+            "wrongEligible": 7,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 480.5,
+                "p95Ms": 551,
+                "legal": 13,
+                "exact": 5,
+                "eligibleExact": 4,
+                "direct": 156.5,
+                "scan": 154
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 456,
+                "p95Ms": 517,
+                "legal": 14,
+                "exact": 9,
+                "eligibleExact": 7,
+                "direct": 139.5,
+                "scan": 130.75
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 579.75,
+              "scan": 688.5
+            },
+            "synthetic": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 307.5,
+              "scan": 298.75
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 296,
+            "p95Ms": 363,
+            "legal": 226,
+            "exact": 129,
+            "eligibleExact": 129,
+            "direct": 579.75,
+            "scan": 688.5,
+            "eligible": 224,
+            "wrongEligible": 95,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 298,
+                "p95Ms": 360,
+                "legal": 132,
+                "exact": 69,
+                "eligibleExact": 69,
+                "direct": 336.5,
+                "scan": 407.75
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 294,
+                "p95Ms": 369,
+                "legal": 94,
+                "exact": 60,
+                "eligibleExact": 60,
+                "direct": 243.25,
+                "scan": 280.75
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 290.5,
+            "p95Ms": 325,
+            "legal": 32,
+            "exact": 10,
+            "eligibleExact": 9,
+            "direct": 307.5,
+            "scan": 298.75,
+            "eligible": 31,
+            "wrongEligible": 22,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 290.5,
+                "p95Ms": 324,
+                "legal": 17,
+                "exact": 3,
+                "eligibleExact": 3,
+                "direct": 161.5,
+                "scan": 160.25
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 290.5,
+                "p95Ms": 325,
+                "legal": 15,
+                "exact": 7,
+                "eligibleExact": 6,
+                "direct": 146,
+                "scan": 138.5
+              }
+            }
+          }
+        },
+        "logSHA256": "3cf9e25dcfb6a4912e6bebb5bb12479fc0a1bcfe4b688d07d23ef811a9b142b9",
+        "conversion": {
+          "arm": "mixed",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": "540f708be44fddb3375dc816887639f141dba30ecb26661cb7953a8f7535d2be",
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "91e17aed63ea4751a0c4456c72f55a50b67573f52843597abe2718c5633c8784",
+          "torch": "2.16.0+cpu",
+          "f16": "9423aeae689525edef8f646ef98449d5eb88f2ebb24f517b55df350d6806f79c",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        },
+        "incumbentSuccessReview": [
+          {
+            "id": "fresh-02/complete",
+            "before": "ineligible",
+            "after": "ineligible",
+            "ms": 286
+          },
+          {
+            "id": "fresh-09/complete",
+            "before": "late",
+            "after": "invalid",
+            "ms": 274
+          },
+          {
+            "id": "fresh-10/initial",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 469
+          },
+          {
+            "id": "fresh-10/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 266
+          },
+          {
+            "id": "fresh-14/initial",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 447
+          },
+          {
+            "id": "fresh-14/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 325
+          },
+          {
+            "id": "fresh-15/complete",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 283
+          }
+        ]
+      },
+      "base": {
+        "run": "Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc",
+        "artifact": "89159591d56f5c229d17d2e3e6912e420a369446bcf97c5fea395387f6a187dd",
+        "primary": "reply",
+        "retention": {
+          "initial": {
+            "n": 24,
+            "medianMs": 422.5,
+            "p95Ms": 546,
+            "legal": 0,
+            "echo": 0,
+            "usable": 0,
+            "exact": 0,
+            "onTime": 0
+          },
+          "completion": {
+            "n": 24,
+            "medianMs": 271,
+            "p95Ms": 321,
+            "legal": 8,
+            "echo": 0,
+            "usable": 8,
+            "exact": 0,
+            "onTime": 0
+          }
+        },
+        "reply": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 581,
+              "scan": 591
+            },
+            "synthetic": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 298.75,
+              "scan": 284.75
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 519,
+            "p95Ms": 2947,
+            "legal": 58,
+            "exact": 43,
+            "eligibleExact": 43,
+            "direct": 581,
+            "scan": 591,
+            "eligible": 51,
+            "wrongEligible": 8,
+            "timeouts": 5,
+            "truncated": 11,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 515,
+                "p95Ms": 1422,
+                "legal": 28,
+                "exact": 21,
+                "eligibleExact": 21,
+                "direct": 337.75,
+                "scan": 346.5
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 535,
+                "p95Ms": 2985,
+                "legal": 30,
+                "exact": 22,
+                "eligibleExact": 22,
+                "direct": 243.25,
+                "scan": 244.5
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 442.5,
+            "p95Ms": 502,
+            "legal": 24,
+            "exact": 14,
+            "eligibleExact": 11,
+            "direct": 298.75,
+            "scan": 284.75,
+            "eligible": 16,
+            "wrongEligible": 5,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 448,
+                "p95Ms": 503,
+                "legal": 12,
+                "exact": 7,
+                "eligibleExact": 5,
+                "direct": 154,
+                "scan": 147.5
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 427.5,
+                "p95Ms": 460,
+                "legal": 12,
+                "exact": 7,
+                "eligibleExact": 6,
+                "direct": 144.75,
+                "scan": 137.25
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 6,
+              "extraEligibleExact": 3,
+              "direct": 581,
+              "scan": 659.75
+            },
+            "synthetic": {
+              "extraEligible": 4,
+              "extraEligibleExact": 3,
+              "direct": 313.5,
+              "scan": 308.5
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 310,
+            "p95Ms": 545,
+            "legal": 124,
+            "exact": 15,
+            "eligibleExact": 15,
+            "direct": 581,
+            "scan": 656,
+            "eligible": 76,
+            "wrongEligible": 61,
+            "timeouts": 0,
+            "truncated": 1,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 315,
+                "p95Ms": 548,
+                "legal": 65,
+                "exact": 10,
+                "eligibleExact": 10,
+                "direct": 337.75,
+                "scan": 394
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 304,
+                "p95Ms": 537,
+                "legal": 59,
+                "exact": 5,
+                "eligibleExact": 5,
+                "direct": 243.25,
+                "scan": 262
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 286.5,
+            "p95Ms": 494,
+            "legal": 23,
+            "exact": 2,
+            "eligibleExact": 2,
+            "direct": 320.75,
+            "scan": 319.5,
+            "eligible": 14,
+            "wrongEligible": 12,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 290.5,
+                "p95Ms": 494,
+                "legal": 12,
+                "exact": 2,
+                "eligibleExact": 2,
+                "direct": 165,
+                "scan": 163.75
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 282.5,
+                "p95Ms": 467,
+                "legal": 11,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 155.75,
+                "scan": 155.75
+              }
+            }
+          }
+        },
+        "logSHA256": "4ffb2f93b97f670c6330d13b52c3feac99dff40a3184ab1c3466121c72afe094",
+        "conversion": {
+          "arm": "base",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": null,
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "89159591d56f5c229d17d2e3e6912e420a369446bcf97c5fea395387f6a187dd",
+          "torch": "2.16.0+cpu",
+          "f16": "d7f90b0802fc61357de8304c76d3e5b62fa2485fb67392c2bb8dc0869166a4e3",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        },
+        "incumbentSuccessReview": [
+          {
+            "id": "fresh-02/complete",
+            "before": "ineligible",
+            "after": "invalid",
+            "ms": 257
+          },
+          {
+            "id": "fresh-09/complete",
+            "before": "late",
+            "after": "invalid",
+            "ms": 265
+          },
+          {
+            "id": "fresh-10/initial",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 505
+          },
+          {
+            "id": "fresh-10/complete",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 266
+          },
+          {
+            "id": "fresh-14/initial",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 364
+          },
+          {
+            "id": "fresh-14/complete",
+            "before": "timely",
+            "after": "different",
+            "ms": 299
+          },
+          {
+            "id": "fresh-15/complete",
+            "before": "timely",
+            "after": "invalid",
+            "ms": 272
+          }
+        ]
+      },
+      "original": {
+        "run": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+        "artifact": "deb6de5ebd54357448eea076d3ab20c14a1388ed963d25ab0436cf49ce6a5b4f",
+        "primary": "reply",
+        "retention": {
+          "initial": {
+            "n": 24,
+            "medianMs": 516.5,
+            "p95Ms": 675,
+            "legal": 13,
+            "echo": 0,
+            "usable": 13,
+            "exact": 2,
+            "onTime": 2
+          },
+          "completion": {
+            "n": 24,
+            "medianMs": 290.5,
+            "p95Ms": 342,
+            "legal": 18,
+            "echo": 0,
+            "usable": 15,
+            "exact": 6,
+            "onTime": 4
+          }
+        },
+        "reply": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 578.5,
+              "scan": 583.5
+            },
+            "synthetic": {
+              "extraEligible": 0,
+              "extraEligibleExact": 0,
+              "direct": 284,
+              "scan": 265.25
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 551,
+            "p95Ms": 743,
+            "legal": 244,
+            "exact": 229,
+            "eligibleExact": 229,
+            "direct": 578.5,
+            "scan": 583.5,
+            "eligible": 243,
+            "wrongEligible": 14,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 555,
+                "p95Ms": 743,
+                "legal": 140,
+                "exact": 129,
+                "eligibleExact": 129,
+                "direct": 335.25,
+                "scan": 337.75
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 545,
+                "p95Ms": 736,
+                "legal": 104,
+                "exact": 100,
+                "eligibleExact": 100,
+                "direct": 243.25,
+                "scan": 245.75
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 506.5,
+            "p95Ms": 589,
+            "legal": 35,
+            "exact": 22,
+            "eligibleExact": 17,
+            "direct": 284,
+            "scan": 265.25,
+            "eligible": 26,
+            "wrongEligible": 9,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 517.5,
+                "p95Ms": 589,
+                "legal": 20,
+                "exact": 11,
+                "eligibleExact": 9,
+                "direct": 145.75,
+                "scan": 137
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 486,
+                "p95Ms": 531,
+                "legal": 15,
+                "exact": 11,
+                "eligibleExact": 8,
+                "direct": 138.25,
+                "scan": 128.25
+              }
+            }
+          }
+        },
+        "word": {
+          "alternateDiagnostic": {
+            "validation": {
+              "extraEligible": 240,
+              "extraEligibleExact": 226,
+              "direct": 578.5,
+              "scan": 583.5
+            },
+            "synthetic": {
+              "extraEligible": 28,
+              "extraEligibleExact": 19,
+              "direct": 282.75,
+              "scan": 261.5
+            }
+          },
+          "validation": {
+            "n": 251,
+            "medianMs": 552,
+            "p95Ms": 745,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 581,
+            "scan": 581,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 144,
+                "medianMs": 556.5,
+                "p95Ms": 745,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 337.75,
+                "scan": 337.75
+              },
+              "prefix": {
+                "n": 107,
+                "medianMs": 541,
+                "p95Ms": 724,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 243.25,
+                "scan": 243.25
+              }
+            }
+          },
+          "synthetic": {
+            "n": 48,
+            "medianMs": 518.5,
+            "p95Ms": 577,
+            "legal": 0,
+            "exact": 0,
+            "eligibleExact": 0,
+            "direct": 325.5,
+            "scan": 325.5,
+            "eligible": 0,
+            "wrongEligible": 0,
+            "timeouts": 0,
+            "truncated": 0,
+            "byCue": {
+              "marked": {
+                "n": 24,
+                "medianMs": 529,
+                "p95Ms": 594,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 169.75,
+                "scan": 169.75
+              },
+              "prefix": {
+                "n": 24,
+                "medianMs": 508.5,
+                "p95Ms": 556,
+                "legal": 0,
+                "exact": 0,
+                "eligibleExact": 0,
+                "direct": 155.75,
+                "scan": 155.75
+              }
+            }
+          }
+        },
+        "logSHA256": "b299b0e1b9176a9f87d5d343886406c2c9db378398b1e92e1f477eed82beb3fa",
+        "conversion": {
+          "arm": "original",
+          "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+          "adapter": "4181a3bb7c0b0cfcb526ee8314f6bfc6a01e1bc43ed5d7e5425022139657e939",
+          "template": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+          "artifact": "deb6de5ebd54357448eea076d3ab20c14a1388ed963d25ab0436cf49ce6a5b4f",
+          "torch": "2.16.0+cpu",
+          "f16": "0e65d06de5c5c9e6ec9a89b7f49e6d0c4fda006bbfb9b89bdd73a3c60d93f830",
+          "quantizer": "e954c37ebd1c026e71d3d1fc44d6c0f089d9a9bfb2f2e10fdbfdcf74c3122778"
+        },
+        "incumbentSuccessReview": [
+          {
+            "id": "fresh-02/complete",
+            "before": "ineligible",
+            "after": "ineligible",
+            "ms": 301
+          },
+          {
+            "id": "fresh-09/complete",
+            "before": "late",
+            "after": "timely",
+            "ms": 273
+          },
+          {
+            "id": "fresh-10/initial",
+            "before": "timely",
+            "after": "timely",
+            "ms": 486
+          },
+          {
+            "id": "fresh-10/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 287
+          },
+          {
+            "id": "fresh-14/initial",
+            "before": "timely",
+            "after": "timely",
+            "ms": 487
+          },
+          {
+            "id": "fresh-14/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 342
+          },
+          {
+            "id": "fresh-15/complete",
+            "before": "timely",
+            "after": "timely",
+            "ms": 286
+          }
+        ]
+      }
+    },
+    "comparisons": {
+      "validation": {
+        "incumbent/word vs incumbent/reply": {
+          "groups": 74,
+          "lost": 228,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -94.834,
+            -86.381
+          ],
+          "meanLatencyDeltaMs": [
+            -1.247,
+            10.262
+          ],
+          "directSavingsPct": [
+            -1.096,
+            0
+          ]
+        },
+        "word/word vs reply/reply": {
+          "groups": 74,
+          "lost": 61,
+          "gained": 20,
+          "eligibleDeltaPP": [
+            -24.481,
+            -8.678
+          ],
+          "meanLatencyDeltaMs": [
+            -187.051,
+            -156.13
+          ],
+          "directSavingsPct": [
+            0,
+            0
+          ]
+        },
+        "mixed/word vs word/word": {
+          "groups": 74,
+          "lost": 21,
+          "gained": 11,
+          "eligibleDeltaPP": [
+            -8.955,
+            0.81
+          ],
+          "meanLatencyDeltaMs": [
+            -14.088,
+            1.6
+          ],
+          "directSavingsPct": [
+            -0.695,
+            0
+          ]
+        },
+        "mixed/reply vs reply/reply": {
+          "groups": 74,
+          "lost": 29,
+          "gained": 14,
+          "eligibleDeltaPP": [
+            -11.618,
+            -0.402
+          ],
+          "meanLatencyDeltaMs": [
+            38.027,
+            49.29
+          ],
+          "directSavingsPct": [
+            0,
+            0
+          ]
+        },
+        "baselines": {
+          "literal": 1114,
+          "local": 581
+        },
+        "effort": {
+          "incumbent/reply": {
+            "at250": 581,
+            "at500": 578.5,
+            "at1000": 578.5,
+            "scan": 583.5,
+            "gainVsLocalPct": 0.43,
+            "gainIntervalPct": [
+              0,
+              1.085
+            ]
+          },
+          "incumbent/word": {
+            "at250": 581,
+            "at500": 581,
+            "at1000": 581,
+            "scan": 581,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "word/reply": {
+            "at250": 581,
+            "at500": 581,
+            "at1000": 581,
+            "scan": 581,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "word/word": {
+            "at250": 578.5,
+            "at500": 578.5,
+            "at1000": 578.5,
+            "scan": 681,
+            "gainVsLocalPct": 0.43,
+            "gainIntervalPct": [
+              0,
+              1.085
+            ]
+          },
+          "reply/reply": {
+            "at250": 581,
+            "at500": 578.5,
+            "at1000": 578.5,
+            "scan": 607.25,
+            "gainVsLocalPct": 0.43,
+            "gainIntervalPct": [
+              0,
+              1.085
+            ]
+          },
+          "reply/word": {
+            "at250": 581,
+            "at500": 581,
+            "at1000": 581,
+            "scan": 581,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "mixed/reply": {
+            "at250": 581,
+            "at500": 578.5,
+            "at1000": 578.5,
+            "scan": 598.5,
+            "gainVsLocalPct": 0.43,
+            "gainIntervalPct": [
+              0,
+              1.085
+            ]
+          },
+          "mixed/word": {
+            "at250": 579.75,
+            "at500": 579.75,
+            "at1000": 579.75,
+            "scan": 688.5,
+            "gainVsLocalPct": 0.215,
+            "gainIntervalPct": [
+              0,
+              0.684
+            ]
+          },
+          "base/reply": {
+            "at250": 581,
+            "at500": 581,
+            "at1000": 581,
+            "scan": 591,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "base/word": {
+            "at250": 581,
+            "at500": 581,
+            "at1000": 581,
+            "scan": 656,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "original/reply": {
+            "at250": 581,
+            "at500": 578.5,
+            "at1000": 578.5,
+            "scan": 583.5,
+            "gainVsLocalPct": 0.43,
+            "gainIntervalPct": [
+              0,
+              1.085
+            ]
+          },
+          "original/word": {
+            "at250": 581,
+            "at500": 581,
+            "at1000": 581,
+            "scan": 581,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "synthetic": {
+        "incumbent/word vs incumbent/reply": {
+          "groups": 24,
+          "lost": 18,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -56.25,
+            -20.833
+          ],
+          "meanLatencyDeltaMs": [
+            19.208,
+            1460882.896
+          ],
+          "directSavingsPct": [
+            -26.642,
+            -4.737
+          ]
+        },
+        "word/reply vs incumbent/reply": {
+          "groups": 24,
+          "lost": 18,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -56.25,
+            -20.833
+          ],
+          "meanLatencyDeltaMs": [
+            -290.354,
+            -163.771
+          ],
+          "directSavingsPct": [
+            -26.642,
+            -4.737
+          ]
+        },
+        "word/word vs incumbent/reply": {
+          "groups": 24,
+          "lost": 10,
+          "gained": 3,
+          "eligibleDeltaPP": [
+            -33.333,
+            2.083
+          ],
+          "meanLatencyDeltaMs": [
+            -265.917,
+            -133.813
+          ],
+          "directSavingsPct": [
+            -17.196,
+            0.709
+          ]
+        },
+        "reply/reply vs incumbent/reply": {
+          "groups": 24,
+          "lost": 5,
+          "gained": 3,
+          "eligibleDeltaPP": [
+            -20.833,
+            10.417
+          ],
+          "meanLatencyDeltaMs": [
+            -171.271,
+            -55.417
+          ],
+          "directSavingsPct": [
+            -5.119,
+            7.713
+          ]
+        },
+        "reply/word vs incumbent/reply": {
+          "groups": 24,
+          "lost": 18,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -56.25,
+            -20.833
+          ],
+          "meanLatencyDeltaMs": [
+            -165.021,
+            -45.042
+          ],
+          "directSavingsPct": [
+            -26.642,
+            -4.737
+          ]
+        },
+        "mixed/reply vs incumbent/reply": {
+          "groups": 24,
+          "lost": 8,
+          "gained": 1,
+          "eligibleDeltaPP": [
+            -29.167,
+            -2.083
+          ],
+          "meanLatencyDeltaMs": [
+            -134.271,
+            -15.479
+          ],
+          "directSavingsPct": [
+            -9.753,
+            1.71
+          ]
+        },
+        "mixed/word vs incumbent/reply": {
+          "groups": 24,
+          "lost": 12,
+          "gained": 3,
+          "eligibleDeltaPP": [
+            -37.5,
+            -2.083
+          ],
+          "meanLatencyDeltaMs": [
+            -309,
+            -187.75
+          ],
+          "directSavingsPct": [
+            -17.731,
+            0.262
+          ]
+        },
+        "base/reply vs incumbent/reply": {
+          "groups": 24,
+          "lost": 9,
+          "gained": 2,
+          "eligibleDeltaPP": [
+            -31.25,
+            0
+          ],
+          "meanLatencyDeltaMs": [
+            -159.833,
+            -44.896
+          ],
+          "directSavingsPct": [
+            -13.277,
+            2.434
+          ]
+        },
+        "base/word vs incumbent/reply": {
+          "groups": 24,
+          "lost": 16,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -50,
+            -18.75
+          ],
+          "meanLatencyDeltaMs": [
+            -280.042,
+            -132.604
+          ],
+          "directSavingsPct": [
+            -24.168,
+            -3.723
+          ]
+        },
+        "original/reply vs incumbent/reply": {
+          "groups": 24,
+          "lost": 1,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -6.25,
+            0
+          ],
+          "meanLatencyDeltaMs": [
+            -93.125,
+            23.354
+          ],
+          "directSavingsPct": [
+            0,
+            2.321
+          ]
+        },
+        "original/word vs incumbent/reply": {
+          "groups": 24,
+          "lost": 18,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -56.25,
+            -20.833
+          ],
+          "meanLatencyDeltaMs": [
+            -85.729,
+            34.208
+          ],
+          "directSavingsPct": [
+            -26.642,
+            -4.737
+          ]
+        },
+        "word/word vs reply/reply": {
+          "groups": 24,
+          "lost": 7,
+          "gained": 2,
+          "eligibleDeltaPP": [
+            -27.083,
+            4.167
+          ],
+          "meanLatencyDeltaMs": [
+            -102.583,
+            -68.688
+          ],
+          "directSavingsPct": [
+            -19.034,
+            0.893
+          ]
+        },
+        "mixed/word vs word/word": {
+          "groups": 24,
+          "lost": 2,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -10.417,
+            0
+          ],
+          "meanLatencyDeltaMs": [
+            -59.667,
+            -38.667
+          ],
+          "directSavingsPct": [
+            -1.414,
+            0
+          ]
+        },
+        "mixed/reply vs reply/reply": {
+          "groups": 24,
+          "lost": 6,
+          "gained": 1,
+          "eligibleDeltaPP": [
+            -22.917,
+            0
+          ],
+          "meanLatencyDeltaMs": [
+            30.583,
+            46.854
+          ],
+          "directSavingsPct": [
+            -10.556,
+            0.372
+          ]
+        },
+        "incumbent/reply vs base/reply": {
+          "groups": 24,
+          "lost": 2,
+          "gained": 9,
+          "eligibleDeltaPP": [
+            0,
+            31.25
+          ],
+          "meanLatencyDeltaMs": [
+            44.771,
+            159.813
+          ],
+          "directSavingsPct": [
+            -2.506,
+            11.712
+          ]
+        },
+        "incumbent/word vs base/word": {
+          "groups": 24,
+          "lost": 2,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -10.417,
+            0
+          ],
+          "meanLatencyDeltaMs": [
+            176.563,
+            1461132.396
+          ],
+          "directSavingsPct": [
+            -4.276,
+            0
+          ]
+        },
+        "word/reply vs base/reply": {
+          "groups": 24,
+          "lost": 11,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -41.667,
+            -8.333
+          ],
+          "meanLatencyDeltaMs": [
+            -137.688,
+            -107.521
+          ],
+          "directSavingsPct": [
+            -19.779,
+            -2.063
+          ]
+        },
+        "word/word vs base/word": {
+          "groups": 24,
+          "lost": 0,
+          "gained": 9,
+          "eligibleDeltaPP": [
+            8.333,
+            33.333
+          ],
+          "meanLatencyDeltaMs": [
+            -25.833,
+            40.333
+          ],
+          "directSavingsPct": [
+            0.947,
+            9.808
+          ]
+        },
+        "reply/reply vs base/reply": {
+          "groups": 24,
+          "lost": 4,
+          "gained": 9,
+          "eligibleDeltaPP": [
+            -8.333,
+            29.167
+          ],
+          "meanLatencyDeltaMs": [
+            -17.833,
+            -1.333
+          ],
+          "directSavingsPct": [
+            -3.571,
+            13.535
+          ]
+        },
+        "reply/word vs base/word": {
+          "groups": 24,
+          "lost": 2,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -10.417,
+            0
+          ],
+          "meanLatencyDeltaMs": [
+            66.75,
+            137.875
+          ],
+          "directSavingsPct": [
+            -4.276,
+            0
+          ]
+        },
+        "mixed/reply vs base/reply": {
+          "groups": 24,
+          "lost": 4,
+          "gained": 4,
+          "eligibleDeltaPP": [
+            -12.5,
+            14.583
+          ],
+          "meanLatencyDeltaMs": [
+            19.5,
+            39.313
+          ],
+          "directSavingsPct": [
+            -5.218,
+            7.703
+          ]
+        },
+        "mixed/word vs base/word": {
+          "groups": 24,
+          "lost": 1,
+          "gained": 8,
+          "eligibleDeltaPP": [
+            4.167,
+            27.083
+          ],
+          "meanLatencyDeltaMs": [
+            -72.313,
+            -9.938
+          ],
+          "directSavingsPct": [
+            0.354,
+            9.407
+          ]
+        },
+        "original/reply vs base/reply": {
+          "groups": 24,
+          "lost": 2,
+          "gained": 8,
+          "eligibleDeltaPP": [
+            -2.083,
+            29.167
+          ],
+          "meanLatencyDeltaMs": [
+            56.271,
+            82.167
+          ],
+          "directSavingsPct": [
+            -2.034,
+            12.789
+          ]
+        },
+        "original/word vs base/word": {
+          "groups": 24,
+          "lost": 2,
+          "gained": 0,
+          "eligibleDeltaPP": [
+            -10.417,
+            0
+          ],
+          "meanLatencyDeltaMs": [
+            144.854,
+            217.458
+          ],
+          "directSavingsPct": [
+            -4.276,
+            0
+          ]
+        },
+        "baselines": {
+          "literal": 318,
+          "local": 325.5
+        },
+        "effort": {
+          "incumbent/reply": {
+            "at250": 302.25,
+            "at500": 286.5,
+            "at1000": 284,
+            "scan": 265.25,
+            "gainVsLocalPct": 11.982,
+            "gainIntervalPct": [
+              4.492,
+              20.956
+            ]
+          },
+          "incumbent/word": {
+            "at250": 325.5,
+            "at500": 325.5,
+            "at1000": 325.5,
+            "scan": 325.5,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "word/reply": {
+            "at250": 325.5,
+            "at500": 325.5,
+            "at1000": 325.5,
+            "scan": 325.5,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "word/word": {
+            "at250": 306.25,
+            "at500": 306.25,
+            "at1000": 306.25,
+            "scan": 295,
+            "gainVsLocalPct": 5.914,
+            "gainIntervalPct": [
+              1.498,
+              11.975
+            ]
+          },
+          "reply/reply": {
+            "at250": 300.75,
+            "at500": 284.5,
+            "at1000": 284,
+            "scan": 266.5,
+            "gainVsLocalPct": 12.596,
+            "gainIntervalPct": [
+              4.335,
+              21.827
+            ]
+          },
+          "reply/word": {
+            "at250": 325.5,
+            "at500": 325.5,
+            "at1000": 325.5,
+            "scan": 325.5,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          },
+          "mixed/reply": {
+            "at250": 307.25,
+            "at500": 296,
+            "at1000": 296,
+            "scan": 284.75,
+            "gainVsLocalPct": 9.063,
+            "gainIntervalPct": [
+              2.26,
+              17.403
+            ]
+          },
+          "mixed/word": {
+            "at250": 307.5,
+            "at500": 307.5,
+            "at1000": 307.5,
+            "scan": 298.75,
+            "gainVsLocalPct": 5.53,
+            "gainIntervalPct": [
+              1.117,
+              11.495
+            ]
+          },
+          "base/reply": {
+            "at250": 311.25,
+            "at500": 298.75,
+            "at1000": 298.5,
+            "scan": 284.75,
+            "gainVsLocalPct": 8.218,
+            "gainIntervalPct": [
+              2.013,
+              16.508
+            ]
+          },
+          "base/word": {
+            "at250": 320.75,
+            "at500": 320.75,
+            "at1000": 320.75,
+            "scan": 319.5,
+            "gainVsLocalPct": 1.459,
+            "gainIntervalPct": [
+              0,
+              4.094
+            ]
+          },
+          "original/reply": {
+            "at250": 301.5,
+            "at500": 284,
+            "at1000": 284,
+            "scan": 265.25,
+            "gainVsLocalPct": 12.75,
+            "gainIntervalPct": [
+              4.85,
+              21.963
+            ]
+          },
+          "original/word": {
+            "at250": 325.5,
+            "at500": 325.5,
+            "at1000": 325.5,
+            "scan": 325.5,
+            "gainVsLocalPct": 0,
+            "gainIntervalPct": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "scope": "Validation is incumbent-exposed. Do not use it to select against incumbent. Synthetic cases are development diagnostics."
+  }
+}

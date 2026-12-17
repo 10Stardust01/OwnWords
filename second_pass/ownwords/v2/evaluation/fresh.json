@@ -1,0 +1,246 @@
+{
+  "version": "ow2-synthetic-diagnostic-v1",
+  "provenance": "New assistant-authored synthetic episodes, frozen after aggregate iteration-one score became visible, before case-level neural predictions; not independent human data.",
+  "cases": [
+    {
+      "id": "fresh-01",
+      "context": [
+        "The receptionist asks whether the appointment can move to Friday."
+      ],
+      "target": "Please keep my Thursday appointment.",
+      "slot": 3,
+      "wrong": "Tuesday",
+      "tag": "schedule"
+    },
+    {
+      "id": "fresh-02",
+      "context": [
+        "Your friend asks whether you want the window open."
+      ],
+      "target": "Please do not open the window.",
+      "slot": 2,
+      "wrong": "now",
+      "tag": "negation"
+    },
+    {
+      "id": "fresh-03",
+      "context": [
+        "The delivery driver asks where to leave the box."
+      ],
+      "target": "Leave it beside the blue bench.",
+      "slot": 5,
+      "wrong": "basket",
+      "tag": "location"
+    },
+    {
+      "id": "fresh-04",
+      "context": [
+        "The librarian asks which author you are looking for."
+      ],
+      "target": "I need the novel by Mira Sen.",
+      "slot": 5,
+      "wrong": "Mina",
+      "tag": "name"
+    },
+    {
+      "id": "fresh-05",
+      "context": [
+        "Your colleague asks whether to include the attachment."
+      ],
+      "target": "Send the email without the attachment.",
+      "slot": 3,
+      "wrong": "with",
+      "tag": "negation"
+    },
+    {
+      "id": "fresh-06",
+      "context": [
+        "The bus driver asks where you need to get off."
+      ],
+      "target": "I am getting off at Market Square.",
+      "slot": 5,
+      "wrong": "Museum",
+      "tag": "location"
+    },
+    {
+      "id": "fresh-07",
+      "context": [
+        "Your brother asks what he should bring on the walk."
+      ],
+      "target": "Bring my waterproof jacket, please.",
+      "slot": 2,
+      "wrong": "woollen",
+      "tag": "objects"
+    },
+    {
+      "id": "fresh-08",
+      "context": [
+        "The technician asks which cable stopped working."
+      ],
+      "target": "The charging cable is damaged.",
+      "slot": 1,
+      "wrong": "connecting",
+      "tag": "objects"
+    },
+    {
+      "id": "fresh-09",
+      "context": [
+        "Your neighbor asks which day to collect the parcel."
+      ],
+      "target": "Collect it on Wednesday, not Monday.",
+      "slot": 3,
+      "wrong": "Weekend",
+      "tag": "schedule"
+    },
+    {
+      "id": "fresh-10",
+      "context": [
+        "The shop assistant asks which size fits you."
+      ],
+      "target": "I would prefer the medium size.",
+      "slot": 4,
+      "wrong": "miniature",
+      "tag": "objects"
+    },
+    {
+      "id": "fresh-11",
+      "context": [
+        "The organizer asks who will introduce the speaker."
+      ],
+      "target": "Ask Rohan to introduce the speaker.",
+      "slot": 1,
+      "wrong": "Rohit",
+      "tag": "name"
+    },
+    {
+      "id": "fresh-12",
+      "context": [
+        "The cafe worker asks how to prepare your tea."
+      ],
+      "target": "I want tea without any sugar.",
+      "slot": 3,
+      "wrong": "with",
+      "tag": "negation"
+    },
+    {
+      "id": "fresh-13",
+      "context": [
+        "A friend asks what you want to watch tonight."
+      ],
+      "target": "Let's watch the wildlife documentary.",
+      "slot": 3,
+      "wrong": "weather",
+      "tag": "leisure"
+    },
+    {
+      "id": "fresh-14",
+      "context": [
+        "The repair shop asks which device needs attention."
+      ],
+      "target": "My laptop needs a replacement battery.",
+      "slot": 1,
+      "wrong": "lamp",
+      "tag": "objects"
+    },
+    {
+      "id": "fresh-15",
+      "context": [
+        "The station attendant asks which platform you need."
+      ],
+      "target": "Please show me platform seven.",
+      "slot": 4,
+      "wrong": "six",
+      "tag": "number"
+    },
+    {
+      "id": "fresh-16",
+      "context": [
+        "Your teammate asks where to store the shared supplies."
+      ],
+      "target": "Put the markers in the middle drawer.",
+      "slot": 5,
+      "wrong": "metal",
+      "tag": "location"
+    },
+    {
+      "id": "fresh-17",
+      "context": [
+        "The host asks what you want to drink."
+      ],
+      "target": "I would like sparkling water, please.",
+      "slot": 3,
+      "wrong": "still",
+      "tag": "food"
+    },
+    {
+      "id": "fresh-18",
+      "context": [
+        "The museum guide asks how you want to explore."
+      ],
+      "target": "I'd prefer the quieter exhibition room.",
+      "slot": 3,
+      "wrong": "quickest",
+      "tag": "preference"
+    },
+    {
+      "id": "fresh-19",
+      "context": [
+        "Your sister asks if she should turn off the light."
+      ],
+      "target": "No, leave the hallway light on.",
+      "slot": 3,
+      "wrong": "house",
+      "tag": "negation"
+    },
+    {
+      "id": "fresh-20",
+      "context": [
+        "The receptionist asks which person to contact."
+      ],
+      "target": "Please call Kavita first.",
+      "slot": 2,
+      "wrong": "Karina",
+      "tag": "name"
+    },
+    {
+      "id": "fresh-21",
+      "context": [
+        "Your friend asks how many tickets you need."
+      ],
+      "target": "Book three tickets for Saturday.",
+      "slot": 1,
+      "wrong": "two",
+      "tag": "number"
+    },
+    {
+      "id": "fresh-22",
+      "context": [
+        "The cashier asks whether you need the receipt."
+      ],
+      "target": "Please print the receipt, not the invoice.",
+      "slot": 5,
+      "wrong": "now",
+      "tag": "negation"
+    },
+    {
+      "id": "fresh-23",
+      "context": [
+        "The volunteer asks where to place your bag."
+      ],
+      "target": "Put it under the wooden table.",
+      "slot": 4,
+      "wrong": "white",
+      "tag": "location"
+    },
+    {
+      "id": "fresh-24",
+      "context": [
+        "Your colleague asks which document to review."
+      ],
+      "target": "Review the revised budget before lunch.",
+      "slot": 2,
+      "wrong": "recent",
+      "tag": "work"
+    }
+  ]
+}

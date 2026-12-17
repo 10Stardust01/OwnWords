@@ -1,0 +1,312 @@
+{
+  "plan": "9dfc013860f04c8617537d3dcf212c8c34a8ba21a570161d1eb6abf2204aca60",
+  "runtime": "gguf",
+  "partial": true,
+  "missing": [
+    "word",
+    "reply",
+    "mixed"
+  ],
+  "models": {
+    "incumbent": {
+      "run": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+      "artifact": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950",
+      "primary": "reply",
+      "retention": {
+        "initial": {
+          "n": 24,
+          "medianMs": 551.5,
+          "p95Ms": 636,
+          "legal": 12,
+          "echo": 0,
+          "usable": 12,
+          "exact": 2,
+          "onTime": 2
+        },
+        "completion": {
+          "n": 24,
+          "medianMs": 307,
+          "p95Ms": 379,
+          "legal": 19,
+          "echo": 0,
+          "usable": 17,
+          "exact": 5,
+          "onTime": 3
+        }
+      },
+      "reply": {
+        "alternateDiagnostic": {
+          "validation": {
+            "extraEligible": 0,
+            "extraEligibleExact": 0,
+            "direct": 578.5,
+            "scan": 583.5
+          },
+          "synthetic": {
+            "extraEligible": 0,
+            "extraEligibleExact": 0,
+            "direct": 286.5,
+            "scan": 265.25
+          }
+        },
+        "validation": {
+          "n": 251,
+          "medianMs": 545,
+          "p95Ms": 764,
+          "legal": 243,
+          "exact": 228,
+          "eligibleExact": 228,
+          "direct": 578.5,
+          "scan": 583.5,
+          "eligible": 242,
+          "wrongEligible": 14,
+          "timeouts": 0,
+          "truncated": 0,
+          "byCue": {
+            "marked": {
+              "n": 144,
+              "medianMs": 551.5,
+              "p95Ms": 769,
+              "legal": 139,
+              "exact": 127,
+              "eligibleExact": 127,
+              "direct": 335.25,
+              "scan": 339
+            },
+            "prefix": {
+              "n": 107,
+              "medianMs": 527,
+              "p95Ms": 742,
+              "legal": 104,
+              "exact": 101,
+              "eligibleExact": 101,
+              "direct": 243.25,
+              "scan": 244.5
+            }
+          }
+        },
+        "synthetic": {
+          "n": 48,
+          "medianMs": 487.5,
+          "p95Ms": 738,
+          "legal": 38,
+          "exact": 24,
+          "eligibleExact": 18,
+          "direct": 286.5,
+          "scan": 265.25,
+          "eligible": 28,
+          "wrongEligible": 10,
+          "timeouts": 0,
+          "truncated": 0,
+          "byCue": {
+            "marked": {
+              "n": 24,
+              "medianMs": 488.5,
+              "p95Ms": 705,
+              "legal": 22,
+              "exact": 12,
+              "eligibleExact": 10,
+              "direct": 145.75,
+              "scan": 137
+            },
+            "prefix": {
+              "n": 24,
+              "medianMs": 485.5,
+              "p95Ms": 738,
+              "legal": 16,
+              "exact": 12,
+              "eligibleExact": 8,
+              "direct": 140.75,
+              "scan": 128.25
+            }
+          }
+        }
+      },
+      "word": {
+        "alternateDiagnostic": {
+          "validation": {
+            "extraEligible": 239,
+            "extraEligibleExact": 223,
+            "direct": 578.5,
+            "scan": 587.25
+          },
+          "synthetic": {
+            "extraEligible": 25,
+            "extraEligibleExact": 16,
+            "direct": 291.75,
+            "scan": 273.75
+          }
+        },
+        "validation": {
+          "n": 251,
+          "medianMs": 539,
+          "p95Ms": 769,
+          "legal": 0,
+          "exact": 0,
+          "eligibleExact": 0,
+          "direct": 581,
+          "scan": 581,
+          "eligible": 0,
+          "wrongEligible": 0,
+          "timeouts": 0,
+          "truncated": 0,
+          "byCue": {
+            "marked": {
+              "n": 144,
+              "medianMs": 549,
+              "p95Ms": 775,
+              "legal": 0,
+              "exact": 0,
+              "eligibleExact": 0,
+              "direct": 337.75,
+              "scan": 337.75
+            },
+            "prefix": {
+              "n": 107,
+              "medianMs": 534,
+              "p95Ms": 746,
+              "legal": 0,
+              "exact": 0,
+              "eligibleExact": 0,
+              "direct": 243.25,
+              "scan": 243.25
+            }
+          }
+        },
+        "synthetic": {
+          "n": 48,
+          "medianMs": 496.5,
+          "p95Ms": 1386,
+          "legal": 0,
+          "exact": 0,
+          "eligibleExact": 0,
+          "direct": 325.5,
+          "scan": 325.5,
+          "eligible": 0,
+          "wrongEligible": 0,
+          "timeouts": 2,
+          "truncated": 0,
+          "byCue": {
+            "marked": {
+              "n": 24,
+              "medianMs": 503,
+              "p95Ms": 1366,
+              "legal": 0,
+              "exact": 0,
+              "eligibleExact": 0,
+              "direct": 169.75,
+              "scan": 169.75
+            },
+            "prefix": {
+              "n": 24,
+              "medianMs": 489,
+              "p95Ms": 1386,
+              "legal": 0,
+              "exact": 0,
+              "eligibleExact": 0,
+              "direct": 155.75,
+              "scan": 155.75
+            }
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "validation": {
+      "incumbent/word vs incumbent/reply": {
+        "groups": 74,
+        "lost": 228,
+        "gained": 0,
+        "eligibleDeltaPP": [
+          -94.834,
+          -86.381
+        ],
+        "meanLatencyDeltaMs": [
+          -1.247,
+          10.262
+        ],
+        "directSavingsPct": [
+          -1.096,
+          0
+        ]
+      },
+      "baselines": {
+        "literal": 1114,
+        "local": 581
+      },
+      "effort": {
+        "incumbent/reply": {
+          "at250": 581,
+          "at500": 578.5,
+          "at1000": 578.5,
+          "scan": 583.5,
+          "gainVsLocalPct": 0.43,
+          "gainIntervalPct": [
+            0,
+            1.085
+          ]
+        },
+        "incumbent/word": {
+          "at250": 581,
+          "at500": 581,
+          "at1000": 581,
+          "scan": 581,
+          "gainVsLocalPct": 0,
+          "gainIntervalPct": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "synthetic": {
+      "incumbent/word vs incumbent/reply": {
+        "groups": 24,
+        "lost": 18,
+        "gained": 0,
+        "eligibleDeltaPP": [
+          -56.25,
+          -20.833
+        ],
+        "meanLatencyDeltaMs": [
+          19.208,
+          1460882.896
+        ],
+        "directSavingsPct": [
+          -26.642,
+          -4.737
+        ]
+      },
+      "baselines": {
+        "literal": 318,
+        "local": 325.5
+      },
+      "effort": {
+        "incumbent/reply": {
+          "at250": 302.25,
+          "at500": 286.5,
+          "at1000": 284,
+          "scan": 265.25,
+          "gainVsLocalPct": 11.982,
+          "gainIntervalPct": [
+            4.492,
+            20.956
+          ]
+        },
+        "incumbent/word": {
+          "at250": 325.5,
+          "at500": 325.5,
+          "at1000": 325.5,
+          "scan": 325.5,
+          "gainVsLocalPct": 0,
+          "gainIntervalPct": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Validation is incumbent-exposed. Do not use it to select against incumbent. Synthetic cases are development diagnostics."
+}

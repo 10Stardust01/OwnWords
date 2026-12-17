@@ -1,0 +1,30 @@
+{
+  "arm": "incumbent",
+  "expectedRun": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+  "archiveSHA256": "22585fbb89e0c323902bed711389ee02584dd31a60d0a8ce66dee8c31003ea7d",
+  "adapterSHA256": "4181a3bb7c0b0cfcb526ee8314f6bfc6a01e1bc43ed5d7e5425022139657e939",
+  "templateSHA256": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364",
+  "base": "togethercomputer/Qwen3.5-2B",
+  "revision": null,
+  "textConfigDifferences": [
+    "use_cache"
+  ],
+  "rank": 64,
+  "alpha": 128,
+  "tensorCount": 192,
+  "parameters": 43646976,
+  "allFinite": true,
+  "sharedTokenIDs": 248070,
+  "extraSpecialTokens": [
+    "<|audio_start|>",
+    "<|audio_end|>",
+    "<tts_pad>",
+    "<tts_text_bos>",
+    "<tts_text_eod>",
+    "<tts_text_bos_single>",
+    "<|audio_pad|>"
+  ],
+  "sharedMerges": 247587,
+  "ggufSHA256": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950",
+  "provenance": "Recorded export and GGUF hashes verified. Merge not rerun."
+}

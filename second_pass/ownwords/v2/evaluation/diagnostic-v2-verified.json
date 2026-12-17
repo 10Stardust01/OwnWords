@@ -1,0 +1,97 @@
+{
+  "status": "completed-rerun-raw-results-received-and-scorer-recomputed",
+  "experiment_id": "e3117050-8010-4e9a-bcff-73fda1c54700",
+  "protocol": "ow2-diagnostic-v2",
+  "source": "User-uploaded Kaggle output; assistant recomputed scores from raw responses against frozen notebook fixtures; not a second independent inference execution.",
+  "resultFile": "ownwords-diagnostic-v2.json",
+  "resultSha256": "941b5593a833c367cd49336d80bde7cee6d0561950faa2ca1634ee4c96ea7912",
+  "notebookSha256": "75bafeaed6d7cca5a6295ac584850f2bc702396a5f9abaaa4e97317d51606097",
+  "fixtureSha256": "97c2351b4fe199ddd747db775faf1a1d4ce501ee73c2843060f7fde059824946",
+  "trainSha256": "d0bd8116408da76f33b96b4ecb45089922bb967fb118f9ac903a9abc5adb177f",
+  "adapterSha256": "f84d996726508d3d2f539894c3db9d4f504cec6fb16ee6f807dc53b3f1c54fb5",
+  "baseRevision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "trainingBaseRevisionVerified": false,
+  "cases": 96,
+  "groups": 24,
+  "rawOutputs": 192,
+  "verified": [
+    "96 case IDs and prompt hashes against frozen notebook",
+    "192 raw output scores and token counts",
+    "All aggregate metrics and cluster bootstrap reproduced"
+  ],
+  "normalization": "Strip terminal CR/LF only; post hoc rule fixed before rerun; every output ended in newline, and token suffix [248046,198,248044]. Original strict scores both zero retained.",
+  "counts": {
+    "base": {
+      "rawExact": 0,
+      "exact": 13,
+      "structuralLegal": 66,
+      "nonEchoLegal": 50,
+      "initialEcho": 18
+    },
+    "adapted": {
+      "rawExact": 0,
+      "exact": 42,
+      "structuralLegal": 78,
+      "nonEchoLegal": 78,
+      "initialEcho": 0
+    }
+  },
+  "byTask": {
+    "initial": {
+      "n": 24,
+      "baseExact": 0,
+      "adaptedExact": 2
+    },
+    "marked": {
+      "n": 24,
+      "baseExact": 4,
+      "adaptedExact": 14
+    },
+    "prefix": {
+      "n": 24,
+      "baseExact": 6,
+      "adaptedExact": 17
+    },
+    "complete": {
+      "n": 24,
+      "baseExact": 3,
+      "adaptedExact": 9
+    }
+  },
+  "pairs": {
+    "adaptedOnly": 30,
+    "baseOnly": 1,
+    "bothCorrect": 12,
+    "neither": 53
+  },
+  "exactDelta": 0.3020833333333333,
+  "descriptiveClusterInterval": {
+    "lower": 0.20833333333333334,
+    "upper": 0.3958333333333333,
+    "draws": 10000,
+    "seed": 19412
+  },
+  "latencyMs": {
+    "baseMean": 889.4778125,
+    "adaptedMean": 1099.1830208333333,
+    "baseP95": 1130.86,
+    "adaptedP95": 1359.83
+  },
+  "runtime": {
+    "gpu": "Tesla T4",
+    "reportedDtype": "torch.bfloat16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "greedy": true,
+    "oneWarmupPerArm": true
+  },
+  "limitations": [
+    "Repeat of same 24 synthetic scenarios, not external confirmation or clinical evaluation.",
+    "Names: zero exact on 12 views for both models. Initial-only generation remains weak.",
+    "Adapted latency higher; mean and p95 exceed planned relative latency gates. Reported BF16 on T4 does not imply native BF16 acceleration.",
+    "Top-level stage metadata retains obsolete four-case smoke-test wording; completed_cases and suite identify actual 96-case run.",
+    "Raw JSON retained in user-uploaded artifact; repository contains this summary and checksum, not raw outputs.",
+    "Adaptive Data effect and actual communication-effort savings not isolated."
+  ]
+}

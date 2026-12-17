@@ -1,0 +1,27 @@
+:root{font:16px/1.5 system-ui,sans-serif;color:#20233f;background:#f5f5fb;--accent:#4e42c7}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(12px,3vw,36px)}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}.brand{font-weight:800;font-size:24px}.brand span{display:block;font-size:14px;font-weight:500}#engine{background:#e9e6ff;border-radius:24px;padding:8px 16px}.panel{background:white;border:1px solid #e4e3f0;border-radius:20px;padding:clamp(14px,3vw,26px);margin:16px 0}h1,h2{line-height:1.2;margin:0 0 16px}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:20px}label{display:block;font-weight:600;margin:12px 0 6px}button,input,textarea,select{font:inherit;color:inherit}button,select{min-height:48px;border-radius:12px;border:1px solid #aaa9c3;background:white;padding:8px 14px;cursor:pointer}button:disabled{cursor:default;opacity:.5}.primary{color:white;background:var(--accent);border-color:var(--accent);font-weight:700}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3026a3;outline-offset:3px}textarea,input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #aaa9c3;border-radius:12px}textarea{font-size:clamp(24px,4vw,36px);resize:vertical}.offers{min-height:4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}.offers button{text-align:left;font-size:20px;overflow-wrap:anywhere}#keyboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}#keyboard button{min-width:48px;padding:6px}.marked{border:2px solid #4e42c7;background:#ece9ff}.message{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(24px,5vw,44px)}dialog{width:min(92vw,680px);border:1px solid #aaa9c3;border-radius:20px;padding:24px;color:inherit}dialog::backdrop{background:#20233f88}footer{font-size:14px;color:#4e5069;margin:24px 0}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.switch-settings{border:1px solid #aaa9c3;border-radius:12px;padding:12px;margin:12px 0}.switch-settings label{display:inline;margin:0 8px}.switch-settings p{margin:6px 0} [data-switch-target]{outline:4px solid #bb4b00!important;outline-offset:3px!important} [data-switch-target="back"]{outline-style:dashed!important}
+
+#keyboard{display:grid;grid-template-columns:1fr;gap:12px}.keyboard-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px;border-radius:8px}
+/* Keep the offer and draft in view together on wider screens. */
+:root{--accent:#285447;background:#f2f5f1;color:#172e31}
+main{max-width:1260px}
+.panel,.switch-settings{background:#fff;border:1px solid #cfdcd5;border-radius:18px;padding:clamp(14px,2vw,24px)}
+header{padding:4px 0 10px}.brand{color:#163e35}#engine{color:#155443;background:#dceee4;border-radius:20px;padding:7px 14px;font-size:.93rem;font-weight:650}
+h1,h2{margin:0 0 .6em;line-height:1.16;letter-spacing:-.025em}
+button,select,input,textarea{border-color:#9aafa8}button{font-weight:600}button:hover:not(:disabled){background:#e4f5ee;color:#164538}
+button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline-color:#005e84}
+.example{font-size:.94rem;color:#365953}.example span{flex:1;min-width:min(15em,100%)}#example,#ask{color:#174f40;background:#edf8f3;border-color:#8db9a8}
+#draft{font-size:clamp(23px,2.4vw,30px);line-height:1.35}
+#review{margin-left:auto}#neural-status,#assist-info,#status{color:#375950;line-height:1.45}
+#neural-settings{margin:14px 0}#neural{width:22px;height:22px;vertical-align:middle;accent-color:var(--accent)}
+.offers button{background:#edf8f3;border:2px solid #387664;color:#143f34;min-height:84px;padding:16px}
+#phrases li{padding:8px;overflow-wrap:anywhere}#phrases button{margin:4px}
+#display-text,#review-text{overflow-wrap:anywhere}#display-text{font-size:clamp(2rem,5vw,4rem)}
+@media(min-width:940px){
+ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+ main>*{grid-column:1/-1;margin:0!important}
+ main>section[aria-labelledby=compose-title]{grid-column:1}
+ main>section[aria-labelledby=suggestions-title]{grid-column:2}
+ .switch-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 18px}
+ .switch-settings p{font-size:.9rem;margin:0}.switch-settings p:last-child{flex:1;min-width:260px}
+}

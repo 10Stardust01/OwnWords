@@ -1,0 +1,76 @@
+{
+  "status": "expansion-gate-passed-offline-curriculum-frozen-not-uploaded",
+  "source": {
+    "providerProcessedRows": 250,
+    "providerStatus": "succeeded",
+    "quotedCredits": 3,
+    "actualDebitReconciled": false,
+    "promptSha256": "ccd938cb3d7f8024124e3f4dfb6f7f93ce6949053d4ae7513484eb80f0329f7b",
+    "keysSha256": "1885f06934c1ff242142851ec2a6d8e8be9f7f68b161f63cf1ab11ee103c17b4",
+    "returnedSha256": "aa7693d01b5d4642fafc83fa5e6382138b937289e880fe07a2db7b4cd7c8931d",
+    "priorPilotTrainSha256": "6c1d733f946578fb7b786f7be6d6cd10dc0c1e60e46e347e7c1770c046453b8b",
+    "priorPilotLineageSha256": "eb2d958ea8b7bb0d642b48756039fe29220a82391e5a9218cebfbbcd0275cb6f"
+  },
+  "audit": {
+    "mechanicallyValid": 240,
+    "mechanicallyInvalid": 10,
+    "changedWrongSlots": 9,
+    "invalidShape": 1,
+    "reviewApproved": 165,
+    "reviewRejected": 75,
+    "duplicateView": 2,
+    "accepted": 163,
+    "unknownPrompt": 0,
+    "duplicateReturnedPrompt": 0,
+    "reviewMismatch": 0,
+    "gate": "pass",
+    "thresholds": {
+      "mechanical": 200,
+      "usablePairedSources": 150
+    },
+    "reviewer": "AI-assisted contextual plausibility review; no independent human review.",
+    "recovery": "Reconstructed missing selection keys and prior pilot lineage from original source and exact deterministic selection; both matched the previously frozen SHA-256 digests. Prior pilot train hash verified."
+  },
+  "candidate": {
+    "rows": 16384,
+    "groups": 843,
+    "tasks": {
+      "complete": 4096,
+      "prefix": 4096,
+      "marked": 4096,
+      "initial": 4096
+    },
+    "pilotDerivedRows": 38,
+    "expansionDerivedRows": 326,
+    "platformDerivedRows": 364,
+    "platformDerivedFraction": 0.022216796875,
+    "trainSha256": "5381d51f0e09d522867dab676a40cab96475d51c4432373c3860344b751a3110",
+    "lineageSha256": "3c9b2bc30ee97f90b2d03d0a0596c1a723bd2707b63dead60db83135e5aa3def",
+    "reviewLogSha256": "bb9df696dacdb11ddb577a781e1b0c4f02f312a1c5e0569a0f50ea7b0b38d2f2"
+  },
+  "providerEvaluation": {
+    "status": "succeeded",
+    "gradeBefore": "A",
+    "gradeAfter": "B",
+    "scoreBefore": 9,
+    "scoreAfter": 7.9,
+    "improvementPercent": -12.2,
+    "evaluatedInputRows": 100,
+    "interpretation": "Generic quality diagnostic on intentionally incorrect drafts, not an evaluation of the corrected SFT curriculum or model. Score decreased; no claim of platform quality uplift. Task-specific review rejects invalid or implausible counterfactuals."
+  },
+  "next": {
+    "proposedModel": "Qwen/Qwen3.5-4B",
+    "catalogVerified": true,
+    "method": "instruction",
+    "trainingType": "lora",
+    "augmentationDomainRows": 0,
+    "augmentationGeneralRows": 0,
+    "trainingAuthorized": false,
+    "limitations": [
+      "Actual debit not reconciled.",
+      "No neural training or evaluation has been performed.",
+      "No upload of the final SFT curriculum has been authorized.",
+      "Raw provider exports and private review decisions are excluded from this commit."
+    ]
+  }
+}

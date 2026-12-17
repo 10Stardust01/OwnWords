@@ -1,0 +1,40 @@
+{
+  "status": "V1 failed predeclared audit gate; no training files produced; semantic review not started",
+  "dataset": "96fc53b6-75d6-478d-bbde-861c7b091cdf",
+  "export_sha256": "a0bb824dd4ce57fbec355880f6e115dcd4c4387cc8552a0b2dd3118034e9f215",
+  "rows": 1600,
+  "exact_prompt_joins": 1600,
+  "unknown": 0,
+  "counts": {
+    "pass": 1338,
+    "identical_local": 217,
+    "changed_wrong_slots": 32,
+    "wrong_initial": 1,
+    "shape": 2,
+    "review_sensitive": 1,
+    "word_count": 2,
+    "duplicate_training_prompt": 5,
+    "prefix_or_negation": 2
+  },
+  "structural": 1560,
+  "audit": {
+    "n": 60,
+    "usable": 47,
+    "required": 48,
+    "identical_local": 13,
+    "strata": {
+      "representative": 24,
+      "headroom": 14,
+      "ambiguity": 9
+    }
+  },
+  "retry": {
+    "rows": 262,
+    "policy": "One retry per V1 non-pass row, regardless of audit membership; keep 1338 V1 passes, ban comparator replacement explicitly, join exact retry prompt hash, no repeated attempts; missing/duplicate retry records retain rejected V1 output; apply same quality thresholds and masked semantic review. No benchmark outcomes used.",
+    "prompts_sha256": "c0b1588279ad38ec66d11a65ee9256598a133ffc13a776ae5cb1998b00d708e4",
+    "map_sha256": "46b9067302ea6d2f7440f014e3c89e6d7bb67a3de96e6f1bfcb488c983805b05",
+    "mechanical_log_sha256": "4242c3745253fa22ffa7c48490d37ecc4ebee89bbc1e739ea6c81eeb76b40333",
+    "regression": "Replay of original rejected outputs retains 47/60 audit and fails."
+  },
+  "limitation": "V2 remediation specified after V1 quality failure, not the original unchanged protocol; report both attempts and do not claim first-pass success. Semantic review, final matched dataset overlap and training authorization remain pending."
+}

@@ -1,0 +1,167 @@
+{
+  "stage": "independently rescored 2B evidence and exploratory one-offer asynchronous replay",
+  "runId": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+  "zipSha256": "a04e61030d66284b3445c0ebbdcd3cac8b4cd0dcac2e0c8176b4281af0d19f70",
+  "files": {
+    "ownwords-2b-external.json": "442cdde8e568400c96c557bd287ce761d906c542e47e4befd0d5cfe1d70fd7f1",
+    "ownwords-2b-receipt.json": "014ea95bbbacbdcf65a5bc55e0005fb298e636b0deacd35564b58e07fb5b80cf"
+  },
+  "checkpoint": {
+    "base": "Qwen/Qwen3.5-2B",
+    "publicRevision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "providerRevisionVerified": false,
+    "adapterSha256": "4181a3bb7c0b0cfcb526ee8314f6bfc6a01e1bc43ed5d7e5425022139657e939",
+    "archiveSha256": "22585fbb89e0c323902bed711389ee02584dd31a60d0a8ce66dee8c31003ea7d",
+    "tensors": 192,
+    "adapterParameters": 43646976,
+    "weightBytesInEvidence": false
+  },
+  "verification": {
+    "cases": 800,
+    "groups": 200,
+    "predictionsRescored": 3200,
+    "archived4BPredictionsIdentical": 1600,
+    "balancedOrderPerTask": [
+      100,
+      100
+    ],
+    "fixture": "2ca77ecb477a6c813bdbf70a74c517fe57b4521d9e5f738d3c8384b33f91c7bc",
+    "scoreRule": "terminal CR/LF only; recomputed structural legality and echoes from original fixture"
+  },
+  "arms": [
+    "base2",
+    "adapted2",
+    "base4_archive",
+    "adapted4_archive"
+  ],
+  "exactCounts": {
+    "all": [
+      80,
+      383,
+      212,
+      434
+    ],
+    "initial": [
+      0,
+      5,
+      1,
+      10
+    ],
+    "marked": [
+      29,
+      124,
+      73,
+      138
+    ],
+    "prefix": [
+      44,
+      133,
+      78,
+      150
+    ],
+    "complete": [
+      7,
+      121,
+      60,
+      136
+    ]
+  },
+  "nonEchoLegal": [
+    213,
+    569,
+    468,
+    636
+  ],
+  "meanMs": [
+    973.9729375,
+    998.17245,
+    1182.8871875,
+    1439.72315
+  ],
+  "p95Ms": [
+    2449.54,
+    1828.38,
+    2045.55,
+    2464.2
+  ],
+  "deadlineMet": [
+    614,
+    499,
+    428,
+    253
+  ],
+  "timelyExact": [
+    70,
+    229,
+    99,
+    139
+  ],
+  "completionDeadlineMet": [
+    123,
+    0,
+    0,
+    0
+  ],
+  "paired": {
+    "adapted2VsBase2": {
+      "wins": 312,
+      "losses": 9,
+      "delta": 0.37875,
+      "reportedDescriptive95CI": [
+        0.3375,
+        0.42125
+      ]
+    },
+    "adapted2VsAdapted4": {
+      "wins": 26,
+      "losses": 77,
+      "delta": -0.06375,
+      "reportedDescriptive95CI": [
+        -0.09125,
+        -0.03625
+      ]
+    }
+  },
+  "asyncReplay": {
+    "guidedCases": 600,
+    "price": 0.25,
+    "expiryMs": 3000,
+    "oneNewOfferPerBoundary": true,
+    "priority": "neural first",
+    "localRefreshCost": 2297.25,
+    "rows": [
+      {
+        "cadenceMs": 250,
+        "hybrid4Cost": 2289.75,
+        "hybrid2Cost": 2276.25
+      },
+      {
+        "cadenceMs": 500,
+        "hybrid4Cost": 2255.5,
+        "hybrid2Cost": 2234
+      },
+      {
+        "cadenceMs": 1000,
+        "hybrid4Cost": 2194.75,
+        "hybrid2Cost": 2195.5
+      }
+    ],
+    "descriptiveClusterCI500ms": {
+      "hybrid4VsLocal": [
+        0.007505518763796903,
+        0.03099582325785888
+      ],
+      "hybrid2VsLocal": [
+        0.01380417335473516,
+        0.0441811426850085
+      ]
+    }
+  },
+  "limitations": [
+    "2B and 4B timing sessions differ; no controlled speed claim.",
+    "External suite development-exposed; no prospective confirmation.",
+    "Replay models cost under assumed typing cadences, not observed human interaction; no clinical claims.",
+    "2B checkpoint hash reported by receipt, not independently checked against tensor bytes.",
+    "Neither adapted model meets 350 ms completion deadline."
+  ]
+}

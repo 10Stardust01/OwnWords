@@ -1,0 +1,21 @@
+{
+  "status": "V2 failed before selection on movies blob integrity check; corrected transcription error in V3, no new model outcomes viewed",
+  "previous_amendment": "71a819c48880c36a2c3fc8a9a297b07876c49b5e",
+  "source_revision": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
+  "movies_sha_previous": "4d0112272ce72d7b954f2a5a2b3d077513382c",
+  "movies_sha_corrected": "4d0112272ce72d7b954f2a5a2a2b3d077513382c",
+  "source_sizes": {
+    "flights": 23029880,
+    "food-ordering": 5376675,
+    "hotels": 22507266,
+    "movies": 21189893,
+    "music": 8981720,
+    "restaurant-search": 21472680,
+    "sports": 19549440
+  },
+  "notebook_sha256": "cf03f534d30496ed07736a3f3c8698adbc1c792e11d8b4adcfb74d92d6a8c899",
+  "selector_sha256": "789b2e9a1cf03f025bf7c5da0787b0883f7dcda8e64658c9207f6a7b7004e224",
+  "tests": "Local syntax, 40-character SHA validation, mocked verified download/cache reuse/corrupt cache recovery/oversize rejection/same-size wrong hash rejection all passed.",
+  "unchanged": "Pinned source revision, duplicate exclusion, selection, overlap rules, seed, quotas and scoring.",
+  "limitation": "Local environment cannot resolve raw.githubusercontent.com; full real-source execution remains pending."
+}

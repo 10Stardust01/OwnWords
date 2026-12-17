@@ -1,0 +1,65 @@
+{
+  "status": "first-neural-diagnostic-strict-result-invalid-for-normalized-text-comparison; corrected-rerun-prepared-not-executed",
+  "experiment": "e3117050-8010-4e9a-bcff-73fda1c54700",
+  "publicBaseRevision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "trainingBaseRevisionVerified": false,
+  "adapter": {
+    "sha256": "f84d996726508d3d2f539894c3db9d4f504cec6fb16ee6f807dc53b3f1c54fb5",
+    "verifiedMatchingTensors": 256,
+    "parameterCount": 84934656
+  },
+  "original": {
+    "cases": 96,
+    "syntheticGroups": 24,
+    "strictExact": {
+      "base": 0,
+      "adapted": 0
+    },
+    "strictStructuralLegal": {
+      "base": 0,
+      "adapted": 0
+    },
+    "meanLatencyMs": {
+      "base": 927.9747916666666,
+      "adapted": 1105.4637500000001
+    },
+    "issue": "All strict scores zero despite visibly correct printed texts. Trailing line breaks suspected; original raw file lost on session reset. Do not erase original scores."
+  },
+  "reconstructed": {
+    "file": "ownwords-recovered-diagnostic.json",
+    "sha256": "b5cfa2111a0f1026ecaef35161a24feea41b252694aba473f2aecad9bcec1f3a",
+    "exactCount": {
+      "base": 13,
+      "adapted": 42
+    },
+    "structuralLegalCount": {
+      "base": 66,
+      "adapted": 78
+    },
+    "pairedExactWins": 30,
+    "pairedExactLosses": 1,
+    "limitations": "Display-log reconstruction only; raw whitespace and per-response latency unavailable. Structural legality includes some initial echoes; not semantic quality."
+  },
+  "corrected": {
+    "file": "OwnWords-Kaggle-diagnostics-v2.ipynb",
+    "sha256": "75bafeaed6d7cca5a6295ac584850f2bc702396a5f9abaaa4e97317d51606097",
+    "localValidation": [
+      "Notebook structural validation and Python syntax checks excluding IPython magics",
+      "Regression tests for symmetric terminal CR/LF normalization, preserving internal and trailing spaces, locked-word and punctuation constraints, rejected words, completion and initial echo checks",
+      "All 96 synthetic and 1076 historical fixture references pass structural rules",
+      "Verified frozen training SHA and original historical source hashes; zero exact prompt matches across both suites; zero historical train group-ID overlap",
+      "Reconstructed counts independently recomputed"
+    ],
+    "scoring": "Preserve raw scores and tokens, report only terminal CR/LF normalized score separately; no other postprocessing. Normalization is post hoc after first diagnostic, not a preregistered independent confirmation.",
+    "latency": "Separate warmup, matched decoding, CUDA synchronization, mean and p95; no latency pass claimed.",
+    "backup": "Atomic per-pair JSON save plus JSON-escaped raw pair cell outputs; user must download files or save private version before session loss.",
+    "historical": "Optional, off by default. 269 dialogue groups, one target per group selected by fixed hash without model outcomes; three existing task views and one derived completion; development-exposed, not confirmatory.",
+    "execution": "Not run on GPU yet. Notebook artifact provided separately, not in Git."
+  },
+  "prohibitedClaims": [
+    "No independently confirmed normalized score yet",
+    "No clinical benefit or communication-effort improvement established",
+    "No isolated Adaptive Data causal effect",
+    "No evidence of exact stock training-base identity"
+  ]
+}

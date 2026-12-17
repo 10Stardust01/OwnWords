@@ -1,0 +1,85 @@
+{
+  "status": "quality-reviewed-candidate-not-uploaded",
+  "providerGenericEvaluation": {
+    "before": 9,
+    "after": 7.9,
+    "gradeBefore": "A",
+    "gradeAfter": "B",
+    "remeasured": false,
+    "interpretation": "The generic quality score decreased. Task-specific comparison is separate and does not establish generic score recovery."
+  },
+  "matchedSlotComparison": {
+    "mechanicallyValidPairs": 240,
+    "reviewedPairs": 60,
+    "initiallyRetainedSample": 40,
+    "otherValidSample": 20,
+    "scale": "0 broken/implausible; 1 awkward but recognizable; 2 natural credible error",
+    "review": "AI contextual assessment, randomized masked A/B ordering but reviewer previously saw provider outputs; not independent or fully blinded",
+    "localComparator": "Original fold-excluded count-based ranking restricted to identical word slot; reconstructed training dialogue histories, 829/843 complete",
+    "platformMean": 1.45,
+    "localMean": 0.23333333333333334,
+    "platformNatural": 35,
+    "localNatural": 3,
+    "platformWins": 45,
+    "localWins": 3,
+    "ties": 12,
+    "retained": {
+      "platformMean": 1.775,
+      "localMean": 0.175,
+      "wins": 36,
+      "losses": 0,
+      "ties": 4
+    },
+    "other": {
+      "platformMean": 0.8,
+      "localMean": 0.35,
+      "wins": 9,
+      "losses": 3,
+      "ties": 8
+    },
+    "limitation": "Stratified sample conditional on mechanical validity; descriptive subjective results, not model performance."
+  },
+  "reReview": {
+    "expansionPreviouslyAccepted": 163,
+    "expansionRemoved": 20,
+    "expansionRestored": 8,
+    "expansionUsableSources": 151,
+    "expansionThreshold": 150,
+    "pilotPreviouslyAccepted": 19,
+    "pilotRemoved": 2,
+    "pilotUsableSources": 17,
+    "pilotThreshold": 15,
+    "gate": "pass"
+  },
+  "candidate": {
+    "previousTrainSha256": "5381d51f0e09d522867dab676a40cab96475d51c4432373c3860344b751a3110",
+    "rows": 16384,
+    "groups": 843,
+    "tasks": {
+      "complete": 4096,
+      "prefix": 4096,
+      "marked": 4096,
+      "initial": 4096
+    },
+    "platformDerivedRows": 336,
+    "platformDerivedFraction": 0.0205078125,
+    "trainSha256": "d0bd8116408da76f33b96b4ecb45089922bb967fb118f9ac903a9abc5adb177f",
+    "lineageSha256": "a8e96935ee8cfdbb83d478d5b2d9ac3f92f25afe3bc53ddb12621c494b0aa693"
+  },
+  "control": {
+    "rows": 16384,
+    "matchedSources": 168,
+    "affectedRows": 336,
+    "identicalRows": 4,
+    "differentRows": 332,
+    "trainSha256": "2d20f11df0b24737e069be999a9024f2e8b55a6ffef0b4916c366301eac0d424",
+    "lineageSha256": "edd56a71ffa37f8d73696dd809d1588aeba3dc54bf8b69062cc4fb44c5d4ff36",
+    "matching": "same source, target, marked slot, row order and task mix; only generated mistake differs on 332 rows"
+  },
+  "limitations": [
+    "No independent human review or clinical data.",
+    "No neural training, final-curriculum provider evaluation or model ablation performed.",
+    "No new upload, training, or paid operation launched.",
+    "Private training and review package excluded from commit."
+  ]
+}

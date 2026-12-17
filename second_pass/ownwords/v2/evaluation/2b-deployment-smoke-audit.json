@@ -1,0 +1,70 @@
+{
+  "status": "Kaggle conversion receipt received; raw exact agreement and timing recounted; actual Windows integration pending",
+  "run": "f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce",
+  "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "provider_base_revision_verified": false,
+  "adapter_sha256": "4181a3bb7c0b0cfcb526ee8314f6bfc6a01e1bc43ed5d7e5425022139657e939",
+  "llama_cpp_commit": "2d8a32502909ca065c41c4cf5f2fb1c427c047fc",
+  "quantization": "Q4_K_M",
+  "gguf": {
+    "bytes": 1285207552,
+    "sha256": "105a898a01756cc299dc88c2dfbf2584bd9e156cf9bcd371895437e92f699950"
+  },
+  "template": {
+    "bytes": 7650,
+    "sha256": "d78de6bee4c952ca3145eb161921560a6ede7b59a34e7e4be815f3c5386b4364"
+  },
+  "cases": 32,
+  "exact_counts": {
+    "archived": 18,
+    "unmerged": 18,
+    "merged": 18,
+    "quantized": 18
+  },
+  "non_echo_legal_counts_reported": 23,
+  "parity": {
+    "unmerged_raw_vs_archived": 32,
+    "merged_normalized_vs_archived": 31,
+    "quantized_normalized_vs_merged": 25
+  },
+  "quantized_cpu": {
+    "mean_ms": 2756.6079235624984,
+    "p95_ms_reported": 3887.7968499999724,
+    "within_3000ms": 19,
+    "timely_exact_3000ms": 12,
+    "completion_within_350ms": 0,
+    "by_task": {
+      "initial": {
+        "n": 8,
+        "exact": 1,
+        "within_3000ms": 5,
+        "timely_exact": 1
+      },
+      "marked": {
+        "n": 8,
+        "exact": 5,
+        "within_3000ms": 5,
+        "timely_exact": 4
+      },
+      "prefix": {
+        "n": 8,
+        "exact": 6,
+        "within_3000ms": 1,
+        "timely_exact": 1
+      },
+      "complete": {
+        "n": 8,
+        "exact": 6,
+        "within_3000ms": 8,
+        "timely_exact": 6
+      }
+    }
+  },
+  "limitations": [
+    "32 development-exposed smoke cases, not representative independent accuracy evaluation.",
+    "Legality flags reported by receipt, not independently revalidated against prompts in this step.",
+    "GGUF and template hashes reported, artifact bytes not received.",
+    "CPU timings from Kaggle, not Dell laptop; broker and UI overhead not included.",
+    "No claim of deployment readiness or clinical benefit."
+  ]
+}

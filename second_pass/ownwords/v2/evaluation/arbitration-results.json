@@ -1,0 +1,470 @@
+{
+  "quality": {
+    "marked": [
+      0.396648,
+      0.739726
+    ],
+    "prefix": [
+      0.564706,
+      0.863636
+    ],
+    "complete": [
+      0.637681,
+      0.72619
+    ]
+  },
+  "folds": [
+    {
+      "marked": [
+        0.407895,
+        0.746032
+      ],
+      "prefix": [
+        0.577465,
+        0.864865
+      ],
+      "complete": [
+        0.652542,
+        0.722222
+      ]
+    },
+    {
+      "marked": [
+        0.359712,
+        0.699115
+      ],
+      "prefix": [
+        0.530303,
+        0.833333
+      ],
+      "complete": [
+        0.609524,
+        0.70229
+      ]
+    },
+    {
+      "marked": [
+        0.372414,
+        0.712963
+      ],
+      "prefix": [
+        0.536232,
+        0.826531
+      ],
+      "complete": [
+        0.628571,
+        0.694656
+      ]
+    },
+    {
+      "marked": [
+        0.413043,
+        0.765217
+      ],
+      "prefix": [
+        0.576923,
+        0.903846
+      ],
+      "complete": [
+        0.610619,
+        0.773438
+      ]
+    },
+    {
+      "marked": [
+        0.430556,
+        0.766129
+      ],
+      "prefix": [
+        0.6,
+        0.878261
+      ],
+      "complete": [
+        0.681416,
+        0.735714
+      ]
+    }
+  ],
+  "scenarios": {
+    "500-0-0": {
+      "literal": {
+        "cost": 2889.0,
+        "taps": 2889,
+        "views": 0,
+        "neuralShown": 0,
+        "hits": 0,
+        "calls": 0
+      },
+      "local": {
+        "cost": 2243.25,
+        "taps": 2034,
+        "views": 837,
+        "neuralShown": 0,
+        "hits": 401,
+        "calls": 0
+      },
+      "existing": {
+        "cost": 2243.75,
+        "taps": 2034,
+        "views": 839,
+        "neuralShown": 2,
+        "hits": 401,
+        "calls": 64
+      },
+      "parallel": {
+        "cost": 2212.25,
+        "taps": 1996,
+        "views": 865,
+        "neuralShown": 50,
+        "hits": 417,
+        "calls": 600
+      },
+      "priority": {
+        "cost": 2160.0,
+        "taps": 1944,
+        "views": 864,
+        "neuralShown": 78,
+        "hits": 438,
+        "calls": 600
+      },
+      "proposed": {
+        "cost": 2160.0,
+        "taps": 1944,
+        "views": 864,
+        "neuralShown": 78,
+        "hits": 438,
+        "calls": 600
+      },
+      "discount": {
+        "cost": 2164.5,
+        "taps": 1948,
+        "views": 866,
+        "neuralShown": 75,
+        "hits": 435,
+        "calls": 600
+      },
+      "long": {
+        "cost": 2167.25,
+        "taps": 1951,
+        "views": 865,
+        "neuralShown": 73,
+        "hits": 433,
+        "calls": 600
+      },
+      "gainVsLocal": [
+        3.7111,
+        2.1185,
+        5.576
+      ],
+      "gainVsExisting": [
+        3.7326,
+        2.137,
+        5.5909
+      ]
+    },
+    "500-0-1": {
+      "literal": {
+        "cost": 2889.0,
+        "taps": 2889,
+        "views": 0,
+        "neuralShown": 0,
+        "hits": 0,
+        "calls": 0
+      },
+      "local": {
+        "cost": 2277.5,
+        "taps": 2034,
+        "views": 974,
+        "neuralShown": 0,
+        "hits": 401,
+        "calls": 0
+      },
+      "existing": {
+        "cost": 2278.0,
+        "taps": 2034,
+        "views": 976,
+        "neuralShown": 2,
+        "hits": 401,
+        "calls": 64
+      },
+      "parallel": {
+        "cost": 2246.75,
+        "taps": 1996,
+        "views": 1003,
+        "neuralShown": 50,
+        "hits": 417,
+        "calls": 600
+      },
+      "priority": {
+        "cost": 2190.0,
+        "taps": 1944,
+        "views": 984,
+        "neuralShown": 83,
+        "hits": 438,
+        "calls": 600
+      },
+      "proposed": {
+        "cost": 2190.0,
+        "taps": 1944,
+        "views": 984,
+        "neuralShown": 83,
+        "hits": 438,
+        "calls": 600
+      },
+      "discount": {
+        "cost": 2194.75,
+        "taps": 1948,
+        "views": 987,
+        "neuralShown": 78,
+        "hits": 435,
+        "calls": 600
+      },
+      "long": {
+        "cost": 2198.5,
+        "taps": 1951,
+        "views": 990,
+        "neuralShown": 76,
+        "hits": 433,
+        "calls": 600
+      },
+      "gainVsLocal": [
+        3.8419,
+        2.1459,
+        5.8618
+      ],
+      "gainVsExisting": [
+        3.863,
+        2.1657,
+        5.8702
+      ]
+    },
+    "250-0-1": {
+      "literal": {
+        "cost": 2889.0,
+        "taps": 2889,
+        "views": 0,
+        "neuralShown": 0,
+        "hits": 0,
+        "calls": 0
+      },
+      "local": {
+        "cost": 2277.5,
+        "taps": 2034,
+        "views": 974,
+        "neuralShown": 0,
+        "hits": 401,
+        "calls": 0
+      },
+      "existing": {
+        "cost": 2277.5,
+        "taps": 2034,
+        "views": 974,
+        "neuralShown": 0,
+        "hits": 401,
+        "calls": 64
+      },
+      "parallel": {
+        "cost": 2267.5,
+        "taps": 2023,
+        "views": 978,
+        "neuralShown": 9,
+        "hits": 407,
+        "calls": 600
+      },
+      "priority": {
+        "cost": 2246.25,
+        "taps": 2001,
+        "views": 981,
+        "neuralShown": 23,
+        "hits": 420,
+        "calls": 600
+      },
+      "proposed": {
+        "cost": 2246.25,
+        "taps": 2001,
+        "views": 981,
+        "neuralShown": 23,
+        "hits": 420,
+        "calls": 600
+      },
+      "discount": {
+        "cost": 2247.25,
+        "taps": 2002,
+        "views": 981,
+        "neuralShown": 22,
+        "hits": 419,
+        "calls": 600
+      },
+      "long": {
+        "cost": 2248.5,
+        "taps": 2003,
+        "views": 982,
+        "neuralShown": 22,
+        "hits": 419,
+        "calls": 600
+      },
+      "gainVsLocal": [
+        1.3721,
+        0.5652,
+        2.3592
+      ],
+      "gainVsExisting": [
+        1.3721,
+        0.5652,
+        2.3592
+      ]
+    },
+    "1000-0-1": {
+      "literal": {
+        "cost": 2889.0,
+        "taps": 2889,
+        "views": 0,
+        "neuralShown": 0,
+        "hits": 0,
+        "calls": 0
+      },
+      "local": {
+        "cost": 2277.5,
+        "taps": 2034,
+        "views": 974,
+        "neuralShown": 0,
+        "hits": 401,
+        "calls": 0
+      },
+      "existing": {
+        "cost": 2248.0,
+        "taps": 1996,
+        "views": 1008,
+        "neuralShown": 55,
+        "hits": 417,
+        "calls": 64
+      },
+      "parallel": {
+        "cost": 2248.0,
+        "taps": 1996,
+        "views": 1008,
+        "neuralShown": 55,
+        "hits": 417,
+        "calls": 600
+      },
+      "priority": {
+        "cost": 2147.75,
+        "taps": 1909,
+        "views": 955,
+        "neuralShown": 108,
+        "hits": 446,
+        "calls": 600
+      },
+      "proposed": {
+        "cost": 2147.75,
+        "taps": 1909,
+        "views": 955,
+        "neuralShown": 108,
+        "hits": 446,
+        "calls": 600
+      },
+      "discount": {
+        "cost": 2152.5,
+        "taps": 1913,
+        "views": 958,
+        "neuralShown": 103,
+        "hits": 443,
+        "calls": 600
+      },
+      "long": {
+        "cost": 2166.25,
+        "taps": 1924,
+        "views": 969,
+        "neuralShown": 93,
+        "hits": 436,
+        "calls": 600
+      },
+      "gainVsLocal": [
+        5.697,
+        3.4399,
+        8.2886
+      ],
+      "gainVsExisting": [
+        4.4595,
+        2.4365,
+        6.9015
+      ]
+    },
+    "2500-1250-1": {
+      "literal": {
+        "cost": 2889.0,
+        "taps": 2889,
+        "views": 0,
+        "neuralShown": 0,
+        "hits": 0,
+        "calls": 0
+      },
+      "local": {
+        "cost": 2277.5,
+        "taps": 2034,
+        "views": 974,
+        "neuralShown": 0,
+        "hits": 401,
+        "calls": 0
+      },
+      "existing": {
+        "cost": 2248.0,
+        "taps": 1996,
+        "views": 1008,
+        "neuralShown": 55,
+        "hits": 417,
+        "calls": 64
+      },
+      "parallel": {
+        "cost": 2248.0,
+        "taps": 1996,
+        "views": 1008,
+        "neuralShown": 55,
+        "hits": 417,
+        "calls": 600
+      },
+      "priority": {
+        "cost": 2115.5,
+        "taps": 1885,
+        "views": 922,
+        "neuralShown": 142,
+        "hits": 447,
+        "calls": 600
+      },
+      "proposed": {
+        "cost": 2115.5,
+        "taps": 1885,
+        "views": 922,
+        "neuralShown": 142,
+        "hits": 447,
+        "calls": 600
+      },
+      "discount": {
+        "cost": 2127.0,
+        "taps": 1895,
+        "views": 928,
+        "neuralShown": 130,
+        "hits": 441,
+        "calls": 600
+      },
+      "long": {
+        "cost": 2136.5,
+        "taps": 1903,
+        "views": 934,
+        "neuralShown": 119,
+        "hits": 436,
+        "calls": 600
+      },
+      "gainVsLocal": [
+        7.1131,
+        4.8235,
+        9.6831
+      ],
+      "gainVsExisting": [
+        5.8941,
+        3.7726,
+        8.2278
+      ]
+    }
+  }
+}

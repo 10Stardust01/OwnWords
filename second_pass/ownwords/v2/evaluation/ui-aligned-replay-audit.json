@@ -1,0 +1,60 @@
+{
+  "status": "Exploratory development-exposed replay of implemented UI launch constraint; no fresh benchmark or actual device inference",
+  "editorCommit": "6325beefe2f2bdba2506d749fe6b202dd7ebfba2",
+  "scriptSha256": "9af790043039882f79e14690674e8d10d7617572b755cde015c0b27c3b88748a",
+  "resultsSha256": "32557a6dac4752b60d7c5fb64ff20de1c8027dce2bac307e0d1798008dd15cc7",
+  "cases": 600,
+  "groups": 200,
+  "periodMs": 500,
+  "inspectionPrice": 0.25,
+  "debounceMs": 120,
+  "expiryMs": 3000,
+  "localPolicy": "actual ui/local-policy.cjs in editor preview",
+  "distinctInspection": {
+    "literal": 2889,
+    "local": 2300.25,
+    "ui2": 2298.5,
+    "parallel2": 2297,
+    "optimistic2": 2241.75,
+    "ui4": 2297.5,
+    "parallel4": 2294.25,
+    "optimistic4": 2265.5
+  },
+  "adapted2": {
+    "ui": {
+      "launches": 64,
+      "neuralShown": 1,
+      "relativeSavings": 0.0007607868709922361,
+      "descriptive95Interval": [
+        0,
+        0.002387496377479175
+      ]
+    },
+    "parallelLocalFirst": {
+      "launches": 600,
+      "neuralShown": 3,
+      "relativeSavings": 0.0014128899032713749,
+      "descriptive95Interval": [
+        0,
+        0.0033710368826181964
+      ]
+    },
+    "optimisticNeuralFirst": {
+      "launches": 600,
+      "neuralShown": 63,
+      "relativeSavings": 0.02543201825888486,
+      "descriptive95Interval": [
+        0.011690879018995393,
+        0.04221677391491837
+      ]
+    }
+  },
+  "interpretation": "The currently implemented gate has much less modeled neural benefit than the previously investigated optimistic scheduler. Starting every neural request without changing local-first display priority yields negligible additional modeled benefit. Investigate stable boundary arbitration, actual late-prefix requests, and device timing before modifying safety behavior.",
+  "limitations": [
+    "One starting-prefix archived neural response per case; later-prefix neural calls not modeled.",
+    "UI scheduling approximated at action boundaries; no actual human, device or browser latency measurement.",
+    "Inspection per distinct displayed word is optimistic; per-display sensitivity retained in results.",
+    "Archived 2B and 4B timings from separate sessions.",
+    "No training, data changes, public release or new credits."
+  ]
+}

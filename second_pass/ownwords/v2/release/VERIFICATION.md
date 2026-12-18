@@ -1,6 +1,6 @@
 # OwnWords · Verify the public release
 
-[Open the editor](https://ownwords-2b.afloatdolphin9.chatgpt.site/) · [Run the model](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Download the editor and evidence](https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Judges-v6.2.zip)
+[Open the editor](https://div0110-ownwords.static.hf.space/) · [Run the model](https://div0110-ownwords.static.hf.space/?try=model) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Download the editor and evidence](https://div0110-ownwords.static.hf.space/OwnWords-Judges-v6.2.zip)
 
 ## Check the weights and editor
 
@@ -15,7 +15,7 @@ node Evidence/verify.cjs
 node Evidence/verify.cjs --gguf PATH_TO_GGUF
 ```
 
-The verifier checks task, domain and stratum totals, saved digests, threshold arithmetic, and the packaged controller. It cannot regenerate individual neural outputs or confidence intervals from aggregates alone. Evidence/README.md explains how to reproduce the separate keyboard studies with the frozen v4 and v5 predictors. To see real inference, use the [executed notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) or [load the model in the browser](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model).
+The verifier checks task, domain and stratum totals, saved digests, threshold arithmetic, and the packaged controller. It cannot regenerate individual neural outputs or confidence intervals from aggregates alone. Evidence/README.md explains how to reproduce the separate keyboard studies with the frozen v4 and v5 predictors. To see real inference, use the [executed notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) or [load the model in the browser](https://div0110-ownwords.static.hf.space/?try=model).
 
 The selected run’s exported curriculum matches the [pre-existing lock](../evaluation/tm2-prospective-lock-plan.json) after restoring source order and canonical serialization. See [the data checks](../training/audit/README.md). This verifies dataset contents. It does not recreate the provider's training process or the conversion from base weights.
 

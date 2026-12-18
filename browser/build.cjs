@@ -14,7 +14,7 @@ const code='(function(){"use strict";const modules={'+modules.join(',')+'},cache
 fs.mkdirSync('dist',{recursive:true});
 const kit='OwnWords-Judges-v6.2.zip';
 const page=readText('page.html').replace('__OWNWORDS_BUNDLE__',()=>code);
-fs.writeFileSync('dist/index.html',fs.existsSync('dist/'+kit)?page:page.replace('href="'+kit+'"','href="https://ownwords-2b.afloatdolphin9.chatgpt.site/'+kit+'"'));
+fs.writeFileSync('dist/index.html',fs.existsSync('dist/'+kit)?page:page.replace('href="'+kit+'"','href="https://div0110-ownwords.static.hf.space/'+kit+'"'));
 esbuild.buildSync({entryPoints:['runtime.js'],bundle:true,format:'esm',platform:'browser',outfile:'dist/reader.js'});
 const w='node_modules/@wllama/wllama/';
 fs.copyFileSync(w+'esm/wasm/wllama.wasm','dist/wllama.wasm');

@@ -1,6 +1,6 @@
 # OwnWords engineering guide
 
-[Open the editor](https://ownwords-2b.afloatdolphin9.chatgpt.site/) · [Run the model](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Download the editor and evidence](https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Judges-v6.2.zip)
+[Open the editor](https://div0110-ownwords.static.hf.space/) · [Run the model](https://div0110-ownwords.static.hf.space/?try=model) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Download the editor and evidence](https://div0110-ownwords.static.hf.space/OwnWords-Judges-v6.2.zip)
 
 The v2 directory holds the controller and evaluation code shared by the current editor. The browser interface is in [browser](../../../browser). The version in this directory name refers to the underlying engineering project. The user-facing editor is 6.2.
 

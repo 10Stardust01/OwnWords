@@ -2,7 +2,7 @@
 
 **One intended reply, four ways to ask for help.** The writer might know the first letter of every word, need to correct a mistake, or just want to finish typing. Each task gives the model different information about the reply the writer wants.
 
-[Try the editor](https://ownwords-2b.afloatdolphin9.chatgpt.site/) · [Explore the training charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#training) · [Model selection](../evaluation/SELECTION.md)
+[Try the editor](https://div0110-ownwords.static.hf.space/) · [Explore the training charts](https://div0110-ownwords.static.hf.space/#training) · [Model selection](../evaluation/SELECTION.md)
 
 ## How a conversation becomes a task
 

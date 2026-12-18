@@ -18,7 +18,7 @@ OwnWords-2B is a 1.29 GB English writing model for people who type or use a swit
 
 **647 exact matches, up from 218.** Across 1,120 prospective Taskmaster-2 tasks, adapting Qwen3.5-2B raised exact recovery from 19.46% to 57.77%. Word completion reached 73.93% and spelling-guided repair reached 80.71%. Completion saved 13.13% simulated effort. Overall simulated savings were 0.81%, with most baseline effort spent on the shared initials fallback.
 
-[Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Try the editor](https://ownwords-2b.afloatdolphin9.chatgpt.site/) · [Run OwnWords-2B in your browser](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Source and evaluation](https://github.com/10Stardust01/OwnWords)
+[Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Try the editor](https://div0110-ownwords.static.hf.space/) · [Run OwnWords-2B in your browser](https://div0110-ownwords.static.hf.space/?try=model) · [Source and evaluation](https://github.com/10Stardust01/OwnWords)
 
 Use it with a separate validator and confirmation step. Model outputs alone can change meaning, names or negation. Never connect generation directly to speech, messaging or device actions.
 

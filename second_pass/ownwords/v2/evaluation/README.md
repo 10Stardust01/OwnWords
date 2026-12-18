@@ -1,6 +1,6 @@
 # OwnWords evaluation guide
 
-Read the [1,120-task comparison](TM2-REPORT.md) for the released 2B model. The [development comparison](SELECTION.md) explains model selection. The [public evidence kit](https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Judges-v6.2.zip) includes aggregate verification and the TicketTalk replays.
+Read the [1,120-task comparison](TM2-REPORT.md) for the released 2B model. The [development comparison](SELECTION.md) explains model selection. The [public evidence kit](https://div0110-ownwords.static.hf.space/OwnWords-Judges-v6.2.zip) includes aggregate verification and the TicketTalk replays.
 
 ## Why capitalization matters
 

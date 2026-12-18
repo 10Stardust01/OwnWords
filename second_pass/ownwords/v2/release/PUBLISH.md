@@ -4,7 +4,7 @@
 
 Both platforms distribute the same Q4_K_M weights. The Kaggle v1 download keeps its original development card. Its public overview and the current Hugging Face card also describe the [1,120-task comparison](../evaluation/TM2-REPORT.md). For model identity, compare the GGUF digest in [Verification](VERIFICATION.md). README files and their checksums can differ by host and revision.
 
-The 18 December check downloaded Kaggle version 1 anonymously. The [Visualize charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#training) describe a post-training subset. The [full curriculum check](../training/README.md) uses the selected run’s export. These analyses came after model selection.
+The 18 December check downloaded Kaggle version 1 anonymously. The [Visualize charts](https://div0110-ownwords.static.hf.space/#training) describe a post-training subset. The [full curriculum check](../training/README.md) uses the selected run’s export. These analyses came after model selection.
 
 ## Completed 17 December 2026
 

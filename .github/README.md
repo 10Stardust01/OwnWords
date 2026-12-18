@@ -2,11 +2,11 @@
 
 ### Fewer keystrokes. Every word yours.
 
-[**Open the writer**](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=space) · [Run OwnWords-2B](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Hugging Face](https://huggingface.co/Div0110/OwnWords-2B) · [Kaggle](https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Results & charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#results)
+[**Open the writer**](https://div0110-ownwords.static.hf.space/?try=space) · [Run OwnWords-2B](https://div0110-ownwords.static.hf.space/?try=model) · [Hugging Face](https://huggingface.co/Div0110/OwnWords-2B) · [Kaggle](https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Results & charts](https://div0110-ownwords.static.hf.space/#results)
 
 **When you type one switch press at a time, a wrong guess shouldn’t make you start over.**
 
-Say you want to write “I need help.” You enter [**Inh**](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=initials). If OwnWords guesses wrong, choose **Build word by word**. Keep the **I**, use **n** to start “need” and **h** to start “help”. You can finish each word yourself or pick a suggestion.
+Say you want to write “I need help.” You enter [**Inh**](https://div0110-ownwords.static.hf.space/?try=initials). If OwnWords guesses wrong, choose **Build word by word**. Keep the **I**, use **n** to start “need” and **h** to start “help”. You can finish each word yourself or pick a suggestion.
 
 Sometimes the whole sentence is right except for one word.
 
@@ -20,11 +20,11 @@ Mark **with** and type **witho**. OwnWords locks every other word, space and pun
 
 | Start here | What to do | What to notice |
 |---|---|---|
-| [Finish a reply](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=space) | Pick **help** in “I need he”, then type **n**. | The next word starts with a space. A question mark would attach directly to “help”. |
-| [Keep your initials](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=initials) | Start from **Inh**. Choose **Build word by word**. | Even when the whole reply is hard to guess, the writer can reuse each letter for “I need help”. |
-| [Reverse the instruction](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=repair) | Mark **with**, extend the cue to **witho** and choose **without**. | Check the surrounding sentence, then undo or review. |
+| [Finish a reply](https://div0110-ownwords.static.hf.space/?try=space) | Pick **help** in “I need he”, then type **n**. | The next word starts with a space. A question mark would attach directly to “help”. |
+| [Keep your initials](https://div0110-ownwords.static.hf.space/?try=initials) | Start from **Inh**. Choose **Build word by word**. | Even when the whole reply is hard to guess, the writer can reuse each letter for “I need help”. |
+| [Reverse the instruction](https://div0110-ownwords.static.hf.space/?try=repair) | Mark **with**, extend the cue to **witho** and choose **without**. | Check the surrounding sentence, then undo or review. |
 
-These examples work immediately. To try the **actual adapted model**, [open the marked typo](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) and choose **Load model**. The browser checks the 1.29 GB GGUF and runs it on your device. In a live Chrome test, the model proposed “queen of spades” for “queen of spadw”. The homepage also offers a labeled replay of that run.
+These examples work immediately. To try the **actual adapted model**, [open the marked typo](https://div0110-ownwords.static.hf.space/?try=model) and choose **Load model**. The browser checks the 1.29 GB GGUF and runs it on your device. In a live Chrome test, the model proposed “queen of spades” for “queen of spadw”. The homepage also offers a labeled replay of that run.
 
 ## Why the model and editor work together
 
@@ -56,14 +56,14 @@ That raised a different question. **When a guess fails, why should the writer lo
 
 These local simulations answer different questions. Their percentages cannot be added. The current browser editor uses the later continuous policy. The original prospective model comparison remains unchanged. Human typing speed and clinical benefit have not been measured.
 
-After training, I used **Adaption Visualize** to examine 5,000 curriculum examples. Of 2,475 repairs, 1,847 marked just one position (74.6%). The median repair reply still spanned 35 characters. A later audit of all 8,192 training repairs found that **83.5% of word positions stayed unchanged**. The editor checks every proposed repair against the writer’s locks. [Explore the charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#training)
+After training, I used **Adaption Visualize** to examine 5,000 curriculum examples. Of 2,475 repairs, 1,847 marked just one position (74.6%). The median repair reply still spanned 35 characters. A later audit of all 8,192 training repairs found that **83.5% of word positions stayed unchanged**. The editor checks every proposed repair against the writer’s locks. [Explore the charts](https://div0110-ownwords.static.hf.space/#training)
 
 ## Run and verify
 
 [Release guide](../OWNWORDS_RELEASE_READINESS.md) · [Demonstration walkthrough](../second_pass/ownwords/v2/release/SUBMISSION.md) · [Publication record](../second_pass/ownwords/v2/release/PUBLISH.md)
 
 - **Browser** · [Source, build commands and tests](../browser/README.md) · [Verification notebook](../browser/OwnWords-Verification.ipynb)
-- **Desktop** · [Download the editor and evidence](https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Judges-v6.2.zip) · [Native walkthrough](../second_pass/ownwords/v2/release/DEMO.md)
+- **Desktop** · [Download the editor and evidence](https://div0110-ownwords.static.hf.space/OwnWords-Judges-v6.2.zip) · [Native walkthrough](../second_pass/ownwords/v2/release/DEMO.md)
 - **Study** · [Training](../second_pass/ownwords/v2/training) · [Prospective report](../second_pass/ownwords/v2/evaluation/TM2-REPORT.md) · [Pre-access amendment](../second_pass/ownwords/v2/evaluation/TM2-AMENDMENT.md) · [Artifact checks](../second_pass/ownwords/v2/release/VERIFICATION.md)
 
 From the extracted evidence kit, run `node Evidence/verify.cjs` with Node 24. Add `--gguf PATH_TO_GGUF` to verify the weights. The public checks validate the packaged aggregates and controller. They do not rerun the original neural evaluation. See `Evidence/README.md` for the separate replay commands.

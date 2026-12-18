@@ -1,10 +1,10 @@
 # OwnWords · Run the editor
 
-[Open the editor](https://ownwords-2b.afloatdolphin9.chatgpt.site/) · [Run the model](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Download the editor and evidence](https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Judges-v6.2.zip)
+[Open the editor](https://div0110-ownwords.static.hf.space/) · [Run the model](https://div0110-ownwords.static.hf.space/?try=model) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Download the editor and evidence](https://div0110-ownwords.static.hf.space/OwnWords-Judges-v6.2.zip)
 
 ## Browser
 
-Open the [live writer](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=space) and choose **help**. Type **n** to begin the next word. To test automatic punctuation boundaries, type “Thanks!” and select the next word. Undo restores “Thanks!”. For the neural model, open [the typo example](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) and select **Load model**. The verified model runs on the device.
+Open the [live writer](https://div0110-ownwords.static.hf.space/?try=space) and choose **help**. Type **n** to begin the next word. To test automatic punctuation boundaries, type “Thanks!” and select the next word. Undo restores “Thanks!”. For the neural model, open [the typo example](https://div0110-ownwords.static.hf.space/?try=model) and select **Load model**. The verified model runs on the device.
 
 ## Desktop from a source checkout
 

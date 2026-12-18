@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 345" font-family="system-ui, sans-serif" fill="#143d33" font-size="19" role="img" aria-labelledby="title desc">
+<title id="title">Exact recovery by task</title>
+<desc id="desc">Base and adapted model results from 280 attempts per task, counting timeouts as misses.</desc>
+<rect width="890" height="345" rx="18" fill="#f2f7f4"/>
+<text x="26" y="42" font-size="23" font-weight="700">Exact matches out of 280</text>
+<text x="707" y="41" text-anchor="end" fill="#506477">Base</text>
+<text x="863" y="41" text-anchor="end" font-weight="700">OwnWords</text>
+<path d="M26 60H864" stroke="#cfdfd7"/><text x="26" y="99">Word completion</text>
+<rect x="227" y="77" width="390" height="13" rx="3" fill="#dfebe4"/><rect x="227" y="77" width="19.50" height="13" rx="3" fill="#687f94"/><text x="707" y="99" fill="#687f94" text-anchor="end" font-weight="700">14 (5.00%)</text>
+<rect x="227" y="95" width="390" height="13" rx="3" fill="#dfebe4"/><rect x="227" y="95" width="288.32" height="13" rx="3" fill="#12664b"/><text x="863" y="99" fill="#12664b" text-anchor="end" font-weight="700">207 (73.93%)</text>
+<path d="M26 129H864" stroke="#cfdfd7"/><text x="26" y="168">Prefix repair</text>
+<rect x="227" y="146" width="390" height="13" rx="3" fill="#dfebe4"/><rect x="227" y="146" width="139.29" height="13" rx="3" fill="#687f94"/><text x="707" y="168" fill="#687f94" text-anchor="end" font-weight="700">100 (35.71%)</text>
+<rect x="227" y="164" width="390" height="13" rx="3" fill="#dfebe4"/><rect x="227" y="164" width="314.79" height="13" rx="3" fill="#12664b"/><text x="863" y="168" fill="#12664b" text-anchor="end" font-weight="700">226 (80.71%)</text>
+<path d="M26 198H864" stroke="#cfdfd7"/><text x="26" y="237">Marked repair</text>
+<rect x="227" y="215" width="390" height="13" rx="3" fill="#dfebe4"/><rect x="227" y="215" width="143.46" height="13" rx="3" fill="#687f94"/><text x="707" y="237" fill="#687f94" text-anchor="end" font-weight="700">103 (36.79%)</text>
+<rect x="227" y="233" width="390" height="13" rx="3" fill="#dfebe4"/><rect x="227" y="233" width="285.54" height="13" rx="3" fill="#12664b"/><text x="863" y="237" fill="#12664b" text-anchor="end" font-weight="700">205 (73.21%)</text>
+<path d="M26 267H864" stroke="#cfdfd7"/><text x="26" y="306">Initials</text>
+<rect x="227" y="284" width="390" height="13" rx="3" fill="#dfebe4"/><rect x="227" y="284" width="1.39" height="13" rx="3" fill="#687f94"/><text x="707" y="306" fill="#687f94" text-anchor="end" font-weight="700">1 (0.36%)</text>
+<rect x="227" y="302" width="390" height="13" rx="3" fill="#dfebe4"/><rect x="227" y="302" width="12.54" height="13" rx="3" fill="#12664b"/><text x="863" y="306" fill="#12664b" text-anchor="end" font-weight="700">9 (3.21%)</text>
+</svg>

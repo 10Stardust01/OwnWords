@@ -1,0 +1,8 @@
+{
+  "name":"ownwords-browser","private":true,"scripts":{"build":"node build.cjs","test":"node test.cjs && node prediction.test.cjs"},
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@wllama/wllama": "^4.1.0",
+    "esbuild": "^0.25.12"
+  }
+}

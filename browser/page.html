@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://hf.co blob:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>OwnWords · Fewer keystrokes. Every word yours.</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#20233f;background:#f5f5fb;--accent:#4e42c7}*{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(12px,3vw,36px)}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}.brand{font-weight:800;font-size:24px}.brand span{display:block;font-size:14px;font-weight:500}#engine{background:#e9e6ff;border-radius:24px;padding:8px 16px}.panel{background:white;border:1px solid #e4e3f0;border-radius:20px;padding:clamp(14px,3vw,26px);margin:16px 0}h1,h2{line-height:1.2;margin:0 0 16px}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:20px}label{display:block;font-weight:600;margin:12px 0 6px}button,input,textarea,select{font:inherit;color:inherit}button,select{min-height:48px;border-radius:12px;border:1px solid #aaa9c3;background:white;padding:8px 14px;cursor:pointer}button:disabled{cursor:default;opacity:.5}.primary{color:white;background:var(--accent);border-color:var(--accent);font-weight:700}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3026a3;outline-offset:3px}textarea,input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #aaa9c3;border-radius:12px}textarea{font-size:clamp(24px,4vw,36px);resize:vertical}.offers{min-height:4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}.offers button{text-align:left;font-size:20px;overflow-wrap:anywhere}#keyboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}#keyboard button{min-width:48px;padding:6px}.marked{border:2px solid #4e42c7;background:#ece9ff}.message{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(24px,5vw,44px)}dialog{width:min(92vw,680px);border:1px solid #aaa9c3;border-radius:20px;padding:24px;color:inherit}dialog::backdrop{background:#20233f88}footer{font-size:14px;color:#4e5069;margin:24px 0}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.switch-settings{border:1px solid #aaa9c3;border-radius:12px;padding:12px;margin:12px 0}.switch-settings label{display:inline;margin:0 8px}.switch-settings p{margin:6px 0} [data-switch-target]{outline:4px solid #bb4b00!important;outline-offset:3px!important} [data-switch-target="back"]{outline-style:dashed!important}
+
+#keyboard{display:grid;grid-template-columns:1fr;gap:12px}.keyboard-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px;border-radius:8px}
+/* Keep the offer and draft in view together on wider screens. */
+:root{--accent:#285447;background:#f2f5f1;color:#172e31}
+main{max-width:1260px}
+.panel,.switch-settings{background:#fff;border:1px solid #cfdcd5;border-radius:18px;padding:clamp(14px,2vw,24px)}
+header{padding:4px 0 10px}.brand{color:#163e35}#engine{color:#155443;background:#dceee4;border-radius:20px;padding:7px 14px;font-size:.93rem;font-weight:650}
+h1,h2{margin:0 0 .6em;line-height:1.16;letter-spacing:-.025em}
+button,select,input,textarea{border-color:#9aafa8}button{font-weight:600}button:hover:not(:disabled){background:#e4f5ee;color:#164538}
+button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline-color:#005e84}
+.example{font-size:.94rem;color:#365953}.example span{flex:1;min-width:min(15em,100%)}#example,#ask{color:#174f40;background:#edf8f3;border-color:#8db9a8}
+#draft{font-size:clamp(23px,2.4vw,30px);line-height:1.35}
+#review{margin-left:auto}#neural-status,#assist-info,#status{color:#375950;line-height:1.45}
+#neural-settings{margin:14px 0}#neural{width:22px;height:22px;vertical-align:middle;accent-color:var(--accent)}
+.offers button{background:#edf8f3;border:2px solid #387664;color:#143f34;min-height:84px;padding:16px}
+#phrases li{padding:8px;overflow-wrap:anywhere}#phrases button{margin:4px}
+#display-text,#review-text{overflow-wrap:anywhere}#display-text{font-size:clamp(2rem,5vw,4rem)}
+@media(min-width:940px){
+ main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+ main>*{grid-column:1/-1;margin:0!important}
+ main>section[aria-labelledby=compose-title]{grid-column:1}
+ main>section[aria-labelledby=suggestions-title]{grid-column:2}
+ .switch-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 18px}
+ .switch-settings p{font-size:.9rem;margin:0}.switch-settings p:last-child{flex:1;min-width:260px}
+}
+
+.spacing{display:flex;align-items:center;gap:.65rem;min-height:44px}
+#spacing{width:22px;height:22px;accent-color:var(--accent)}
+#spacing-note,#cue-info,#save-note{font-size:.93rem;color:#365953;margin:.2rem 0 .8rem}
+
+.offers button{white-space:pre-wrap;line-height:1.6}
+.offers mark{color:#163b2d;background:#c8eed3;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+#save{width:22px;height:22px;vertical-align:middle;accent-color:var(--accent)}
+#cue-tools{border-left:3px solid #387664;padding:.3rem .9rem;margin-top:.8rem}
+
+#overview{max-width:1120px;margin:auto;padding:18px clamp(18px,4vw,48px) 64px;color:#15352f;font-size:17px}
+#overview a{color:#175e51;text-underline-offset:4px}
+#overview nav,.backbar,.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#overview nav{border-bottom:1px solid #c0cec4;padding:8px 0 20px}
+#overview nav strong{font-size:24px;letter-spacing:-1px}#overview nav strong:before{content:"";display:inline-block;width:13px;height:19px;background:#23775b;margin-right:10px;border-radius:3px 3px 3px 0;transform:skewY(-16deg)}
+#overview nav div{display:flex;align-items:center;gap:18px;font-size:15px}
+#overview button,.backbar button{border:0;background:#174e40;color:#fff;padding:13px 22px;border-radius:10px}
+#overview button:hover,.backbar button:hover{background:#226c57}
+#overview .hero{padding:clamp(28px,5vw,60px) 0 32px;display:grid;grid-template-columns:1.05fr 1fr;gap:5%;align-items:center}
+#overview h1{font-size:clamp(40px,5vw,64px);line-height:1.02;letter-spacing:-.055em;margin:.3em 0}
+#overview h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.04em;margin:.35em 0}
+#overview h3{margin:.3em 0;font-size:20px}
+#overview p{max-width:75ch;margin:.65rem 0 1rem;line-height:1.55}
+#overview .caps{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;font-weight:750;color:#336052}
+#overview .sample{background:#103e35;border-radius:20px;padding:clamp(21px,3vw,35px);color:#fff}
+#overview .sample .caps{color:#afdcce}#overview .sample p{font-size:clamp(21px,2.2vw,28px);letter-spacing:-.02em;line-height:1.45;margin-top:.45rem}
+#overview del{color:#ffe2bb}#overview ins{text-decoration:none;background:#b7f0c7;color:#123e32;border-radius:5px;padding:0 .12em}
+#overview .sample hr{border:0;border-top:1px solid #538174;margin:23px 0}
+#overview .small,#overview small{font-size:14px;color:#425e55}
+#overview .rowtitle{border-top:1px solid #bbcec5;padding-top:26px;margin-top:22px}
+#overview .chart{background:#fff;border-radius:18px;padding:20px clamp(12px,3vw,28px);margin-top:18px;overflow:auto}
+#overview table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:15px}
+#overview th,#overview td{text-align:right;padding:10px 6px;border-bottom:1px solid #dae4dd}
+#overview th:first-child{text-align:left}#overview tr:last-child>*{border:0}
+#overview .bars{width:37%}#overview .bars i{height:8px;display:block;border-radius:0 3px 3px 0;margin:.3em 0;background:#9aabb1}
+#overview i+i{background:#208059}
+#overview .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+#overview .pair>div{min-width:0}
+#overview summary{font-weight:700;cursor:pointer}
+#overview details{margin:20px 0;padding:14px 0 0;border-top:1px solid #bbcec5}
+#overview .result{font-size:clamp(30px,4vw,48px);font-weight:750;letter-spacing:-.05em;line-height:1.05;display:block;color:#136748}
+#overview .cta{justify-content:start;margin-top:22px}
+.backbar{padding:14px clamp(12px,3vw,36px) 0;margin:auto;max-width:1260px}
+@media(max-width:740px){#overview .pair,#overview .hero{grid-template-columns:1fr;gap:20px}#overview .bars{display:none}#overview th,#overview td{font-size:14px;padding:9px 4px}#overview nav div{gap:12px}}
+#overview .paths{padding:23px 26px 12px;background:#103e35;border-radius:20px;color:white}
+#overview .paths .caps{color:#b3e8d4}
+#overview .paths a{color:white;display:grid;grid-template-columns:1fr auto;align-items:center;text-decoration:none;padding:15px 0;gap:3px 9px;border-bottom:1px solid #487065}
+#overview .paths a:last-child{border:0}
+#overview .paths a:hover b,#overview .paths a:focus b{text-decoration:underline}
+#overview .paths a:focus-visible{outline:3px solid #c2f8be;outline-offset:3px}
+#overview .paths span{grid-column:1;color:#d1e9e2;font-size:16px}
+#overview .paths i{grid-row:1/3;grid-column:2;font-style:normal;font-size:24px;color:#beefb8}
+#overview .paths em{font-style:normal;font-weight:700;color:#c6ffba}
+#overview .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:22px 0;border-block:1px solid #bfd1c9}
+#overview .metrics strong{display:block;font-size:clamp(24px,3vw,36px);color:#136748;letter-spacing:-.045em}
+#overview .metrics span{font-size:15px;line-height:1.4}
+#overview .hero{grid-template-columns:1.08fr 1fr;gap:4%}
+#overview .links{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:15px;margin:18px 0}
+#overview nav div{flex-wrap:wrap}
+#overview .hero h1{font-size:clamp(36px,4.5vw,58px);line-height:1.07}
+@media(max-width:740px){#overview .hero{grid-template-columns:1fr;gap:22px}#overview .metrics{grid-template-columns:1fr;gap:12px}#overview .paths{padding:18px 18px 6px}#overview .metrics strong{display:inline;margin-right:10px}#overview nav div{font-size:14px}#overview .hero h1{font-size:clamp(32px,8.7vw,46px)}}
+#model-box details{margin:12px 0}#model-box summary{cursor:pointer}#model-box button{margin:5px 0}#model-box p{font-size:15px;line-height:1.4}#model-box input[type=checkbox]{width:20px;min-height:20px}#model-box [hidden]{display:none!important}#overview .replay{margin:24px 0 30px;background:#153e35;color:#fff;padding:clamp(20px,3vw,34px);border-radius:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:26px;align-items:center}
+#overview .replay .caps{color:#aee1ca}#overview .replay p{color:#def1e9;margin-bottom:0}
+#overview .replay button{margin:12px 3px 0 0;font-size:15px;color:#10382e;background:#d0f4db;border:1px solid #d0f4db}
+#overview #live-test{background:transparent;color:#fff}
+#before,#after{font-size:clamp(23px,2.3vw,30px)}#before del{color:#ffd9a3}#after mark{background:#b1f2ce;color:#193c31;border-radius:5px;padding:0 4px}
+#studio main{padding-top:8px;max-width:1150px}#studio header{justify-content:flex-start;gap:12px;margin-bottom:0}#studio #engine{margin-left:auto}#scan-open{min-height:42px}
+#studio .panel{box-shadow:0 4px 18px #16322706}#studio summary{cursor:pointer;font-weight:650;padding:6px 0}
+#studio details.panel{padding:13px 22px}#studio #guide{color:#426459;font-size:15px;margin:10px 0 16px}
+#studio .example button{border-radius:28px;min-height:44px;color:#194f3e;background:#edf7f1;border:1px solid #b8d9c8}
+#studio #context{background:#f4f7f4}#studio #draft{background:#fcfefc;border:1.5px solid #759b8a;min-height:152px}
+#studio #model-box{background:#edf5f0;border:1px solid #cbdfd4!important;border-radius:16px;padding:16px!important}
+#studio #model-box.active{background:#e8f5ee}#studio .model-heading{font-size:20px;font-weight:750;display:flex;align-items:center;justify-content:space-between}
+#model-state{border-radius:18px;background:white;padding:4px 11px;font-size:14px;color:#365950}
+#model-box.active #model-state,#studio #model-load{background:#17493b;color:white}
+#model-box .opt{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:550;margin:6px 0}
+#studio .offers:empty{display:none}#studio #prefs{margin-top:16px}#studio #prediction{width:100%}
+#studio .offers button{min-height:62px}#studio #model-answer button{background:#164738;color:white}
+#studio #model-status{margin:8px 0}#studio #model-setup details{margin-bottom:0}#studio main>*{min-width:0}
+@media(min-width:850px){#studio main{grid-template-columns:minmax(0,1.5fr) minmax(345px,1fr)}}
+@media(max-width:850px){#studio header .brand{display:none}#studio #engine{margin-left:0}#studio header{justify-content:space-between}#studio #draft{min-height:98px;height:106px}#studio .example{gap:5px}#studio .example button{font-size:14px;padding:6px 9px}}
+</style>
+<body>
+<article id="overview">
+<nav><strong>OwnWords</strong><div><a href="#results">Model</a><a href="#keyboard-study">Typing</a><a href="#training">Data</a><button id="write">Open writer</button></div></nav>
+<div class="hero"><div><span class="caps">Offline assistive writing</span>
+<h1>Fewer keystrokes.<br>Every word yours.</h1>
+<p>When every keypress takes effort, even a short reply can be hard work. Start with initials, finish a word or fix one detail. You decide exactly what appears on screen.</p>
+<div class="cta"><button id="compose">Write a message</button><button id="model-open">Run OwnWords-2B</button><a href="#results">See the results</a></div>
+<p class="small">Use a keyboard or a single switch. No speech required.</p></div>
+<div class="paths"><div class="caps">Try a live example</div>
+<a href="?try=complete" data-example="complete"><b>Finish a word</b><span>I need he<em>lp</em></span><i aria-hidden="true">›</i></a>
+<a href="?try=initials" data-example="initials"><b>Build from initials</b><span><em>Inh</em> becomes “I need help” as you type</span><i aria-hidden="true">›</i></a>
+<a href="?try=space" data-example="space"><b>Skip the spacebar</b><span>Pick “help”, then type <em>n</em> for “now”</span><i aria-hidden="true">›</i></a>
+<a href="?try=repair" data-example="repair" aria-label="Change one word. Replace with by without in the email example."><b>Change one word</b><span>Send the email <del>with</del> <em>without</em> the attachment.</span><i aria-hidden="true">›</i></a>
+</div></div>
+<section class="replay"><div><div class="caps">OwnWords-2B · Recorded browser run</div><h2>Can it read past a typo?</h2><p>Only the marked word can change. See what the adapted model returned with just “s” as the cue.</p></div><div><div id="before">queen of <del>spadw</del></div><div id="after" role="status"></div><button id="reveal">Reveal model reply</button> <button id="live-test">Try this in the writer</button></div></section><div class="metrics"><div><strong>2.97×</strong><span>the exact recovery rate across 1,120 tasks</span></div><div><strong>5% → 73.93%</strong><span>word completion accuracy</span></div><div><strong>1,276</strong><span>fewer simulated keyboard actions across 500 conversations</span></div></div>
+<p><b>OwnWords-2B</b> is a specialized Qwen3.5-2B model trained on 16,384 examples with Adaption AutoScientist. Start writing instantly. Load the verified model for automatic suggestions as you pause. Choose “Keep model on this device” to reuse it. Your draft stays in this browser.</p>
+<div class="links"><a href="OwnWords-Judges-v6.1.zip" download>Download editor &amp; evidence</a><a href="https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Source-v6.1.zip">Browser source · v6</a><a href="https://github.com/10Stardust01/OwnWords/tree/feature/ownwords-guided-recovery">GitHub · core editor</a><a href="https://huggingface.co/Div0110/OwnWords-2B">Hugging Face</a><a href="https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m">Kaggle</a></div>
+<div class="rowtitle" id="results"><span class="caps">01 &nbsp; / &nbsp; Model performance</span></div>
+<h2>647 exact matches, up from 218</h2>
+<p>Each of 280 Taskmaster-2 conversations supplied four related tasks. The selected model matched <b>57.77%</b> of references, up from <b>19.46%</b> for unadapted Qwen3.5-2B. The paired gain was 38.30 percentage points (95% interval 35.09–41.52).</p>
+<div class="chart">
+<table aria-label="Exact matches out of 280, and relative reduction in simulated effort compared with base">
+<thead><tr><th>Task</th><th class="bars" style="text-align:left"><span style="color:#556773">Base</span> / <span style="color:#126748">OwnWords</span></th><th>Base</th><th>OwnWords</th><th>Effort saved</th></tr></thead>
+<tbody><tr><th scope="row">Initials</th><td class="bars" aria-hidden="true"><i style="width:0.357%"></i><i style="width:3.214%"></i></td><td>1</td><td><b>9</b></td><td>0.00%</td></tr><tr><th scope="row">Marked repair</th><td class="bars" aria-hidden="true"><i style="width:36.786%"></i><i style="width:73.214%"></i></td><td>103</td><td><b>205</b></td><td>4.46%</td></tr><tr><th scope="row">Prefix repair</th><td class="bars" aria-hidden="true"><i style="width:35.714%"></i><i style="width:80.714%"></i></td><td>100</td><td><b>226</b></td><td>2.67%</td></tr><tr><th scope="row">Completion</th><td class="bars" aria-hidden="true"><i style="width:5.000%"></i><i style="width:73.929%"></i></td><td>14</td><td><b>207</b></td><td>13.13%</td></tr></tbody></table>
+<small>280 attempts per task. The bars show exact matches on a 0–100% scale. Timeouts count as misses.</small></div>
+<div class="pair"><div><h3>Why train on full replies?</h3><p>Adaption AutoScientist tuned a 2B model on 16,384 examples. Adaptive Data contributed alternative errors. On development repairs a faster word-only specialist offered 104 wrong but structurally eligible edits, compared with 30 for the selected full-reply model.</p></div>
+<div><h3>Where did the effort go?</h3><p>Despite the accuracy gain, simulated effort fell just <b>0.81%</b>. The shared initials fallback accounted for 86% of baseline effort. That raised a design question. Why make a writer start over when a guess misses?</p></div></div>
+<details><summary>How the comparison worked</summary>
+<p>The model was selected before the prospective comparison. Both arms used greedy decoding on the same Intel Arc system. The adapted model had a slower median response (696 vs 565.5 ms), a lower p95 (1,298 vs 1,482 ms) and zero timeouts versus 33. Even crediting the base with all 33 would leave a 35.36-point exact advantage.</p>
+<p>The original simulation saved 0.81% (95% interval 0.56–1.09%), below the 3% target. The keyboard studies below tested separate changes. Human communication speed and clinical benefit remain unmeasured.</p><p>A simulation charged a quarter action per inspected word, assumed perfect rejection and allowed 500 ms per action. Intervals resampled complete conversations 10,000 times. Role labels differed from the editor convention in 68 dialogues. The comparison cannot isolate the effect of data rewriting or quantization.</p></details>
+<div class="rowtitle" id="continuous"><span class="caps">Local predictor · v5, used in v6</span></div>
+<h2>Keep typing, even after a typo</h2>
+<p>Try <b>queen</b> and look for the next word. Type <b>queen of spad</b> to finish the word, or mark <b>spadw</b> for repair. The local predictor compares the full spelling as well as the cue. You choose what goes into the draft.</p>
+<div class="metrics"><div><strong>132 → 306</strong>correct first suggestions in 397 typo tests</div><div><strong>1,411</strong>fewer keyboard actions with Continuous</div><div><strong>457</strong>fewer keyboard actions with Balanced</div></div>
+<details><summary>How much attention do suggestions cost?</summary><p>In a post-hoc replay of the same 500 TicketTalk turns used during development, with spacing enabled and all useful offers caught, v4 took 15,326 keystrokes and selections. Continuous took 13,915 (9.21% fewer), Balanced 14,869 (2.98% fewer). Charging a quarter action per suggestion inspected raised total simulated effort by 3.40% with Continuous and 0.02% with Balanced. A second replay of 248 turns cut actions by 9.25% and 3.12% respectively.</p>
+<p>The typo test swapped the final two letters of one eligible word per turn. The intended word appeared among the revised suggestions in 332 of 397 cases. These tests used local predictions only. The model comparison above and original interaction studies below are separate.</p></details><div class="rowtitle" id="keyboard-study"><span class="caps">02 &nbsp; / &nbsp; Original spacing study · v4</span></div>
+<h2>One fewer key between words</h2>
+<p>Turn on <b>Space before the next word</b>. Type <b>I need he</b>, choose <b>help</b>, then type <b>n</b>. The draft becomes “I need help n”. A question mark instead gives “I need help?”. The writer can always enter a space directly.</p>
+<div class="pair"><div><span class="result" id="saving">8.25%</span><h3>less simulated effort</h3><p id="costs"></p></div>
+<div><label for="miss">Useful offers missed in simulation</label><select id="miss"><option value="0">0% · all caught</option><option value="0.2">20% missed</option><option value="0.5">50% missed</option></select><p class="small">Choose a measured scenario. The comparison holds the local predictor fixed and changes spacing and the pause after selection.</p></div></div>
+<p>With all useful suggestions caught, predictive spacing reduced simulated effort in <b>421 of 500 conversations</b>. The other 79 were unchanged. Counting only keystrokes and selections, the total fell from 16,602 to 15,326.</p><details><summary>Keyboard study design</summary><p>Each TicketTalk dialogue contributed one screened customer turn. Both keyboards started blank and used the same local predictor. The spacing option also pauses suggestions immediately after a pick. Each inspected word costs a quarter action. This study measures keyboard behavior separately from model quality.</p></details>
+<div class="rowtitle" id="recovery"><span class="caps">03 &nbsp; / &nbsp; Initials recovery · v4</span></div>
+<h2>Keep the initials you already typed</h2>
+<p>In the writer, choose <b>Initials</b>, enter <b>Inh</b> and select <b>Build word by word</b>. Start with “I”. One tap starts “n” for “need”, another starts “h” for “help”. Finish each word yourself or use a suggestion.</p>
+<div class="pair"><div><span class="result">11.28%</span><h3>less simulated effort after entering initials</h3><p>On 248 new TicketTalk conversations, keeping the cue beat restarting with the same autocomplete and spacing. The paired 95% interval was 10.98–11.58%. Both strategies paid for entering initials and trying a guess.</p></div>
+<div><h3>When to use it</h3><p>For a new message, full text took the fewest actions. Already typed initials? Keeping them saved 23.15% in simulated effort compared with retyping from scratch.</p></div></div>
+<details><summary>How we measured initials recovery</summary><p>One local guess matched a whole reply. Each strategy starting from initials included the cost of entering the cue and trying a guess. Recovery used the original capitalization. This simulation assumes accurate choices and excludes switch travel and elapsed time.</p></details><div class="rowtitle" id="training"><span class="caps">04 &nbsp; / &nbsp; Training data</span></div><h2>Four ways to help a writer</h2><p>After training, I used Adaption Visualize to examine 5,000 examples from the 16,384-example curriculum. These are descriptive checks on a subset. The four training tasks each had 4,096 examples in the full curriculum.</p><div class="pair"><div><h3>Task coverage</h3><p style="font-size:16px;margin:12px 0">Completion · <b>1,269</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:84.6%"></span></span></p><p style="font-size:16px;margin:12px 0">Marked repair · <b>1,266</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:84.4%"></span></span></p><p style="font-size:16px;margin:12px 0">Initials · <b>1,256</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:83.73333333333333%"></span></span></p><p style="font-size:16px;margin:12px 0">Prefix repair · <b>1,209</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:80.6%"></span></span></p></div><div><h3>Median reply length</h3><p style="font-size:16px;margin:12px 0">Repairs combined · <b>35</b> characters<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:87.5%"></span></span></p><p style="font-size:16px;margin:12px 0">Initials · <b>34</b> characters<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:85.0%"></span></span></p><p style="font-size:16px;margin:12px 0">Completion · <b>4</b> characters<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:10.0%"></span></span></p></div></div><div class="pair"><div><h3>Positions marked per repair</h3><p style="font-size:16px;margin:12px 0">One · <b>1,847</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:92.35%"></span></span></p><p style="font-size:16px;margin:12px 0">Two · <b>508</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:25.4%"></span></span></p><p style="font-size:16px;margin:12px 0">Three · <b>87</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:4.35%"></span></span></p><p style="font-size:16px;margin:12px 0">Four or more · <b>33</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:1.65%"></span></span></p></div><div><h3>Initials with multiple replies</h3><p style="font-size:16px;margin:12px 0">1–3 letters · <b>6</b> rows<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:7.792207792207792%"></span></span></p><p style="font-size:16px;margin:12px 0">Longer cues · <b>0</b> rows<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:0.0%"></span></span></p></div></div><p>One position was marked in 1,847 of 2,475 repairs (74.6%). Even so, the typical repair reply spanned 35 characters. A short cue can require reproducing a whole sentence accurately. The editor checks the surrounding text before offering a change.</p><p>Ignoring context, three initials cues each mapped to multiple replies. They accounted for 6 of 77 short-cue rows and 0 of 1,179 longer rows. A short cue can fit several messages. The writer can choose a saved phrase or build the reply one word at a time.</p><details><summary>Open weights, sources and acknowledgments</summary><p><a href="credits.txt">Dictionary and browser runtime licenses</a> · SCOWL, wllama and Noble Hashes.</p><p><a href="https://huggingface.co/Div0110/OwnWords-2B">Hugging Face</a> &nbsp;·&nbsp; <a href="https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m">Kaggle</a>. Qwen3.5-2B, text-only Q4_K_M under Apache 2.0. The project used AI assistants for implementation, evaluation and documentation.</p>
+<p>Local word statistics and simulated editing tasks derive from Keith Vertanen’s <a href="https://zenodo.org/records/23565608">English crowdsourced dialogues</a>. Benchmark tasks derive from <a href="https://github.com/google-research-datasets/Taskmaster">Google Taskmaster-2 and TicketTalk</a> by Bill Byrne, Karthik Krishnamoorthi, Saravanan Ganesh and the Taskmaster contributors. Sources under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details>
+<div class="rowtitle"><span class="caps">Your turn</span></div><h2>What would you like to say?</h2><p>Try a message you use often. Review it, save it for this session, then bring it back with just the initials.</p><button id="finish">Open the writer</button></article>
+<div id="studio" hidden><div class="backbar"><button id="back">Back to OwnWords</button><span>Private by default · English</span></div>
+<main>
+<header><div class="brand">OwnWords</div><span id="engine">Local · on device</span><button id="scan-open" aria-expanded="false">Switch access</button></header><div id="switch-options" class="switch-settings" hidden><button type="button" id="scan-toggle" aria-pressed="false">Start switch scan</button><label for="scan-speed">Scan interval</label><select id="scan-speed"><option value="750">0.75 s</option><option value="1250" selected>1.25 s</option><option value="2000">2 s</option><option value="3000">3 s</option></select><p id="scan-status" aria-live="off">Switch scan off.</p><p>F8 selects the highlighted group or control. F9 stops scanning. Use a separate switch press to confirm a reviewed message.</p></div>
+<section aria-labelledby="compose-title" class="panel">
+<h1 id="compose-title">What would you like to say?</h1>
+<div class="row example"><button id="need">Finish a reply</button><button id="memory-demo">Use initials</button><button id="example">Fix a word</button></div><p id="guide">Try an example or start your own message.</p><div class="row"><label for="mode">Write with</label><select id="mode"><option value="complete">Words</option><option value="initial">Initials</option></select></div>
+<div id="cue-tools" hidden><p id="cue-info" role="status"></p><div class="row"><button id="guess" type="button">Try one local guess</button><button id="build-words" type="button">Build word by word</button><button id="restart" type="button">Start full text instead</button></div></div>
+<div id="word-guide" hidden><p id="remaining" role="status"></p><div class="row"><button type="button" id="advance-word"></button><button type="button" id="end-guide">Dismiss initials</button></div></div>
+<label for="context">What did they say? (optional)</label><input id="context" placeholder="Add a question or a little context" maxlength="1024" autocomplete="off">
+<label for="draft">Message</label><textarea id="draft" placeholder="Write your reply…" rows="3" maxlength="4096" spellcheck="false" autocomplete="off"></textarea>
+<div id="repair" class="row" aria-label="Words to replace"></div>
+<div class="row" id="write-actions"><button id="undo">Undo</button><button id="mark">Repair words</button><button id="literal" hidden>Return to full text</button><button id="review" class="primary">Review message</button></div>
+<div class="row" id="assist-actions"><button id="spelling" hidden>Use my spelling</button><button id="ask" hidden>Check with local model</button><span id="assist-info"></span></div>
+</section>
+<section class="panel" aria-labelledby="suggestions-title"><h2 id="suggestions-title">Suggestions</h2><p id="status" role="status" aria-live="polite">Start typing. Suggestions are optional.</p><div id="offers" class="offers"></div>
+<div id="model-box" style="border-top:1px solid #a5bcb3;margin-top:16px;padding-top:14px"><div class="model-heading">OwnWords-2B <span id="model-state">Off</span></div>
+<p id="model-status" role="status">Instant suggestions are on. Load the model for context-aware replies on this device.</p>
+<div id="model-answer" class="offers"></div>
+<button type="button" id="model-ask" hidden>Suggest now</button>
+<label class="opt"><input id="auto-run" type="checkbox" checked> Suggest when I pause</label>
+<button type="button" id="model-load">Load model · 1.29 GB</button> <button type="button" id="model-stop" hidden>Cancel loading</button>
+<div id="model-setup"><label class="opt"><input id="save-model" type="checkbox"> Keep model on this device</label><div id="cache-note"></div><button id="forget-model" hidden>Remove saved model</button><details><summary>Local file &amp; CPU options</summary><p>Use a desktop with several GB free. Only model weights are saved if you opt in. You can remove them after unloading.</p><input id="model-file" aria-label="Published GGUF file" type="file" accept=".gguf" style="width:100%"><label><input type="checkbox" id="model-cpu"> CPU only (slower)</label><p><a href="https://huggingface.co/Div0110/OwnWords-2B/resolve/6b881739dd603512666da534f96f838d45caf231/OwnWords-2B-Q4_K_M.gguf" target="_blank" rel="noopener">Download the GGUF from Hugging Face</a></p></details>
+</div></div><details id="prefs"><summary>Prediction settings</summary><label for="prediction">Suggestion policy</label><select id="prediction"><option value="0.25">Selective (balanced)</option><option value="0.05" selected>Continuous · more suggestions</option><option value="1">Fewer suggestions</option><option value="cache">Simple predictor</option><option value="off">No suggestions</option></select><label class="spacing"><input id="spacing" type="checkbox" checked> Space before the next word</label><p id="spacing-note">Choose a next word or type a letter. With spacing on, a letter starts a new word after a pick. Punctuation stays attached.</p><div id="neural-settings" hidden><label><input type="checkbox" id="neural"> Optional local neural assistance</label><p id="neural-status">Off. Draft and context stay on this computer.</p></div></details></section>
+<details class="panel" id="keys-panel"><summary>On-screen keyboard</summary><div class="row" id="keyboard-actions"><button id="case-key" aria-pressed="false">Uppercase</button><button id="symbol-key" aria-pressed="false">Numbers &amp; symbols</button><button id="caret-left">Move left</button><button id="caret-right">Move right</button><button id="mode-key">Switch writing mode</button></div><div id="keyboard"></div></details>
+<details class="panel"><summary>Personal phrases</summary><p>Only phrases you explicitly save here are remembered for this session.</p><ul id="phrases"></ul><button id="clear-memory">Clear saved phrases</button></details>
+<dialog id="confirm-dialog" aria-labelledby="review-title"><h2 id="review-title">Check your exact message</h2><p id="review-text" class="message"></p><label><input type="checkbox" id="save"> Save this phrase for this session</label><p id="save-note" hidden>Only single-line phrases without tabs can be saved. You can still show this message.</p><div class="row"><button id="cancel">Keep editing</button><button class="primary" id="show">Show this message</button></div></dialog>
+<section id="display" class="panel" hidden><h2>Your message</h2><p id="display-text" class="message"></p><button id="another">Write another</button></section>
+<footer>Local writing assistance · You decide what to communicate.</footer>
+</main>
+</div>
+<script>
+const report=document.getElementById('overview'),studio=document.getElementById('studio'),miss=document.getElementById('miss');
+const measured={"spacing_0": {"cost": [18337.25, 16825.25], "pct": [8.24551, 7.88757, 8.60303], "winTieLoss": [421, 79, 0]}, "spacing_0.2": {"cost": [18837.25, 17465.5], "pct": [7.28211, 6.94243, 7.61344], "winTieLoss": [410, 90, 0]}, "spacing_0.5": {"cost": [19819.25, 18783], "pct": [5.2285, 4.94003, 5.5196], "winTieLoss": [385, 115, 0]}};
+function scenario(){
+ const r=measured['spacing_'+miss.value];
+ document.getElementById('saving').textContent=r.pct[0].toFixed(2)+'%';
+ document.getElementById('costs').textContent=r.cost.map(x=>x.toLocaleString('en-US')).join(' → ')+' action equivalents. Paired 95% interval '+r.pct[1].toFixed(2)+'–'+r.pct[2].toFixed(2)+'%.';
+}
+scenario();miss.onchange=scenario;
+const field=id=>document.getElementById(id);
+function openWriter(){
+ report.hidden=true;studio.hidden=false;window.dispatchEvent(new Event('ownwords-view'));
+ field('draft').focus();window.scrollTo(0,0);
+}
+for(const id of ['write','compose','finish'])field(id).onclick=openWriter;
+field('model-open').onclick=()=>{openWriter();if(!field('display').hidden)return;field('model-box').scrollIntoView({block:'center'});field('model-load').focus({preventScroll:true})};
+const scanOptions=field('switch-options');
+field('scan-open').onclick=()=>{
+ if(!scanOptions.hidden&&field('scan-toggle').getAttribute('aria-pressed')==='true')return field('scan-toggle').focus();
+ scanOptions.hidden=!scanOptions.hidden;field('scan-open').setAttribute('aria-expanded',String(!scanOptions.hidden));
+};
+field('scan-toggle').addEventListener('click',()=>{
+ if(field('scan-toggle').getAttribute('aria-pressed')!=='true'){field('keys-panel').open=true;field('prefs').open=true;}
+});
+field('reveal').onclick=()=>{
+ const revealed=field('after').textContent;
+ field('after').replaceChildren();
+ if(!revealed){const mark=document.createElement('mark');mark.textContent='spades';field('after').append('queen of ',mark)}
+ field('reveal').textContent=revealed?'Reveal model reply':'Reset replay';
+};
+function emptyWriter(){
+ if(field('draft').value||field('context').value||!field('display').hidden||!field('word-guide').hidden||field('scan-toggle').getAttribute('aria-pressed')==='true'){
+  field('guide').textContent='Finish your current message first. Your draft is unchanged.';return false;
+ }
+ return true;
+}
+field('need').onclick=()=>{if(emptyWriter()){startExample('space');field('context').value='What do you need?';field('context').dispatchEvent(new Event('input'));}};
+field('memory-demo').onclick=()=>{if(emptyWriter())startExample('initials')};
+field('live-test').onclick=()=>{
+ openWriter();if(!emptyWriter())return;
+ field('mode').value='complete';field('mode').dispatchEvent(new Event('change'));
+ field('context').value='hi';field('context').dispatchEvent(new Event('input'));
+ field('draft').value='queen of spadw';field('draft').dispatchEvent(new Event('input'));
+ field('mark').click();field('repair').querySelectorAll('button')[2]?.click();
+ field('guide').textContent='Compare the instant options with the live model. Load OwnWords-2B below to run the same example on your device.';
+};
+
+function startExample(name){
+ if(name==='model'){field('live-test').click();return;}
+ if(!['complete','space','initials','repair'].includes(name))return;
+ openWriter();
+ if(name==='repair'){
+ field('example').click();
+ field('guide').textContent='Select “Keep 4: with” to mark the word. Extend the prefix to “witho” and choose the sentence with “without”.';
+ return;
+ }
+ const initials=name==='initials',spaced=name==='space';
+ field('mode').value=initials?'initial':'complete';
+ field('mode').dispatchEvent(new Event('change'));
+ field('spacing').checked=true;
+ field('spacing').dispatchEvent(new Event('change'));
+ field('draft').value=initials?'Inh':'I need he';
+ field('draft').dispatchEvent(new Event('input'));
+ field('guide').textContent=initials?'Choose Build word by word. Start the next word with “n”, finish “need”, then use “h” to start “help”.':spaced?'Pick “help”, then type “now” without pressing Space. Try punctuation after a word pick too.':'Choose “help” under Suggestions, then review the message. You decide when to show it.';
+ field('draft').focus();
+}
+for(const link of report.querySelectorAll('[data-example]'))link.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(field('draft').value||field('context').value||!field('display').hidden||field('word-guide').hidden===false||field('scan-toggle').getAttribute('aria-pressed')==='true'){
+ link.target='_blank';link.rel='noopener';return;
+ }
+ e.preventDefault();startExample(link.dataset.example);
+};
+window.addEventListener('DOMContentLoaded',()=>startExample(new URLSearchParams(location.search).get('try')));
+document.getElementById('back').onclick=()=>{
+ if(document.getElementById('scan-toggle').getAttribute('aria-pressed')==='true')document.getElementById('scan-toggle').click();
+ studio.hidden=true;report.hidden=false;window.dispatchEvent(new Event('ownwords-view'));document.getElementById('write').focus();window.scrollTo(0,0);
+};
+</script>
+<script>__OWNWORDS_BUNDLE__</script>
+</body></html>

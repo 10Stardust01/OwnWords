@@ -1,34 +1,32 @@
-# OwnWords | release decision and coordination record
+# OwnWords · Release guide
 
-**16 December 2026 · Research branch · Submission not verified ready.** The engineering ledger update through 5230c2d is included. Preserve the first-pass MetricWitness archive and earlier dated research records. This is the current entry point for arbitration research. See [the operations ledger](second_pass/ownwords/adaption/ledger.json) and its most recent reconciliation for the current platform record.
+**18 December 2026 · Editor 6.2 · OwnWords-2B Q4_K_M**
 
-## Decision for the coordinating chat
+[Open the editor](https://ownwords-2b.afloatdolphin9.chatgpt.site/) · [Run the model](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Download the editor and evidence](https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Judges-v6.2.zip)
 
-Keep the local count worker, optional loopback neural priority, stable publication windows, deferred same-prefix reuse and full-reply generation. Preserve fresh confirmation, rejection tracking, context clearing, profile isolation and fallback. No production reader or UI change in this pass. Do not wait for new training to prepare the current release. The main project coordination chat owns training decisions, costs and authorization. No new paid training, provider operations, publication to model hubs or competition submission was performed in this research pass.
+## Choose a starting point
 
-The existing [2B evidence](second_pass/ownwords/v2/evaluation/2b-external-audit.json) reports 383/800 exact for the adapted 2B vs 80/800 for its named public reference. These are exposed development results, not a fresh benchmark, GGUF accuracy guarantee or proof of a specific Adaptive Data effect. Initial reconstruction only recovered 5/200. The provider's precise base revision remains unverified in that record. The matched 4B intervention did not establish a material overall advantage over its fine-tuning control. Do not compare provider win rates between runs. Lead with exact author-controlled repair, independent replay and evidence from the actual artifact selected for release.
+| Goal | Where to start | What runs |
+|---|---|---|
+| Try completion, repair or initials | [Browser writer](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=space) | The instant local predictor needs no model download. |
+| Compare instant and neural suggestions | [Live example](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) | Choose **Load model** to fetch and verify 1.29 GB. The model runs on this device. |
+| See real inference without downloading weights | [Executed notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) | CPU generation with the published model. The homepage also includes a labeled recorded example. |
+| Run from source | [Browser build](browser/README.md) or [native setup](second_pass/ownwords/v2/release/DEMO.md) | The browser uses WebAssembly. The native editor can use llama.cpp on CPU or Intel Arc. |
+| Check the release | [Verification guide](second_pass/ownwords/v2/release/VERIFICATION.md) | Run the evidence checks, verify the model digest and replay the separate keyboard studies. |
 
-## Submission-critical work
+## What changed
 
-The [organizer overview](https://hackculture.io/blog/build-your-own-ai-model-adaptive-intelligence-challenge) specifies the December 17 closing date, model release on both Hugging Face and Kaggle, and a brief description and links. Use the participant-provided cutoff of 17 December 2026, 23:59 IST and check the portal clock. Treat the following times as internal targets. Confirm anything already done outside this repository before duplicating it.
+The current editor separates the next accepted word from sentence punctuation. Select “you” after “Thanks!” to get “Thanks! you”. Existing spaces remain intact. The phone layout puts instant suggestions next to the message. Browser and desktop builds share the word predictor and spelling dictionary. The desktop editor starts in Selective mode with spacing off. Choose **More suggestions** and enable **Space before the next word** to match the browser defaults.
 
-| Priority and owner | Completion evidence |
+The [Hugging Face model](https://huggingface.co/Div0110/OwnWords-2B) and [Kaggle variation](https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m) contain identical weights. The model and original evaluation results are unchanged. Use each host’s own documentation and manifest. The [publication record](second_pass/ownwords/v2/release/PUBLISH.md) explains the different card revisions.
+
+## Which results describe which system?
+
+| Evidence | Scope |
 |---|---|
-| Immediately · coordinator | Select one trained checkpoint and record experiment, selected iteration, adapter, exact base or explicit public comparator, tokenizer, template, quantization and artifact hashes. Confirm release rights, notices, attribution and account approval. Keep the model used for each reported number identifiable. |
-| Before final comparisons · evaluation owner | Freeze the intended inference settings, scorer, baselines and claims. Preserve the prospective Taskmaster-2 seal. No targets, tuning or premature comparisons. Only the designated coordinator can make a later protocol-compliant evaluation decision. If still pending, use clearly labeled existing evidence. |
-| By Dec 17 noon IST · release owner | Build a clean allowlist and neural model card. Verify stand-alone load and representative predictions. Include reproducibility commands, disclosure of assistance, data sourcing, limitations, correct base comparisons and evidence of actual Adaptive Data, AutoScientist and Visualize work. Preserve the matched-control null finding. No raw credentials, private ledgers, blind keys, logs or wholesale repository publication. |
-| By 17:00 IST · authorized publisher | Following separate approval, put the same canonical trained model on both hubs. Verify signed-out downloads, pinned versions, digests and cold reload. Keep evidence of both working model links. A code branch and a dataset link do not fulfill this step. |
-| By 20:00 IST · demo and QA | From a clean build, test offline typing, real neural repair, stale-response rejection, switch stop/reset, rejection history, new-message isolation, review cancellation and explicit display. Record an honest fallback demo and measured latency. Ensure no accidental display. |
-| By 21:00 IST · participant | Verify eligibility, disclosure and portal fields. Submit the concise description with both verified model links and save the confirmation before the cutoff. Leave time for a failed upload or inaccessible model. |
+| [Model selection](second_pass/ownwords/v2/evaluation/SELECTION.md) | 200 development repairs informed the choice of a whole-reply model. The decision record preserves the approval state on the day of selection. Publication followed. |
+| [Prospective comparison](second_pass/ownwords/v2/evaluation/TM2-REPORT.md) | The selected 2B model recovered 647 of 1,120 references against 218 for the base. The original hybrid saved 0.81% simulated effort. |
+| [Spacing](https://ownwords-2b.afloatdolphin9.chatgpt.site/#keyboard-study) and [initials](https://ownwords-2b.afloatdolphin9.chatgpt.site/#recovery) | Separate local simulations found 8.25% and 11.28% savings under different comparisons. The evidence kit keeps the benchmark predictors fixed. |
+| [Training analysis](second_pass/ownwords/v2/training/README.md) | The 5,000-row Visualize sample and the full curriculum audit were both retrospective. |
 
-The current root README and several planning documents describe earlier phases. Do not use them as the final product landing page. The reviewed [publication plan](handover/PUBLICATION_PLAN.md) contains a useful packaging checklist, but its dated run status predates later receipts. A current neural model card, public artifact verification and portal receipt have not been established by this research branch. These are release blockers until confirmed.
-
-## Experimental work that can stay off the submission path
-
-* [Strict ranking study and reproducible results](second_pass/ownwords/v2/evaluation/BOUNDARY_STUDY.md). The 48 original synthetic repairs gave 430.5 vs 552 ms median for strict vs full, 20 vs 18 eligible exact, and 829 vs 650 ms p95. Strict lost one eligible case to unchecked ranking. The estimated direct savings interval includes zero. A separate train-exposed diagnostic showed that unchecked single tokens fail on multi-token words. Keep this as research.
-* [Three-arm evaluation protocol](second_pass/ownwords/v2/evaluation/FORMAT_PROTOCOL.md). Matched datasets can be rebuilt locally. Six evaluation cells, 502 prompts per checkpoint, 251 paired examples, 74 validation groups. The harness and mock data path passed. There are no matched trained checkpoint results from this pass. Coordinate any launch separately, never mix these arms into the existing provider experiment.
-* [Adaptive inference](second_pass/ownwords/v2/ADAPTIVE_INFERENCE.md) and [original arbitration](second_pass/ownwords/v2/ARBITRATION.md). Keep calibration, extra caching, speculative decoding and automatic personalization experimental. The switch test is a browser regression, not an accessibility study. No clinical or human speed claims.
-
-## Verification record
-
-Locally passed 13 JavaScript test scripts, both Python curriculum tests, paired-format manifest reconstruction, mock scoring on all 251 validation cases and structural regeneration of both boundary reports. CI now exercises the format harness on a regenerated dataset. Remote CI status is separate. The Arc logs concern the existing adapter only. Development fixtures and existing training data were the only experiment inputs. No prospective targets were inspected.
+The 6.2 fixes have functional regression tests. Human typing speed, clinical benefit and a new end-to-end effort result for this release remain unmeasured. The [root checksum list](SHA256SUMS.txt) covers the earlier MetricWitness archive. Use the manifest in the editor kit for this release.

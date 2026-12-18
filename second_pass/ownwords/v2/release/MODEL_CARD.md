@@ -14,7 +14,13 @@ tags:
 
 # OwnWords 2B · Q4_K_M
 
-An English text-only reader for a writer-controlled communication editor. It takes a draft, conversational context and a partial spelling cue. It can suggest a complete revision or complete a single word. Use it with a separate validator and confirmation step. Model outputs alone can change meaning, names or negation. Never connect generation directly to speech, messaging or device actions.
+OwnWords-2B is a 1.29 GB English writing model for people who type or use a switch to communicate. It can finish a word or propose a correction in context. The companion editor locks every unmarked word, space and punctuation mark during repair. The writer chooses what to accept.
+
+**647 exact matches, up from 218.** Across 1,120 prospective Taskmaster-2 tasks, adapting Qwen3.5-2B raised exact recovery from 19.46% to 57.77%. Word completion reached 73.93% and spelling-guided repair reached 80.71%. Completion saved 13.13% simulated effort. Overall simulated savings were 0.81%, with most baseline effort spent on the shared initials fallback.
+
+[Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Try the editor](https://ownwords-2b.afloatdolphin9.chatgpt.site/) · [Run OwnWords-2B in your browser](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Source and evaluation](https://github.com/10Stardust01/OwnWords)
+
+Use it with a separate validator and confirmation step. Model outputs alone can change meaning, names or negation. Never connect generation directly to speech, messaging or device actions.
 
 ## Run locally
 
@@ -44,7 +50,7 @@ The intended example reply is “Send the email without the attachment.” Only 
 
 ## Provenance and limitations
 
-The candidate is a text GGUF conversion of a Qwen3.5-2B specialist. Adaption AutoScientist run f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce recorded LoRA rank 64, alpha 128, dropout 0.05, learning rate 0.0001, three epochs, cosine schedule and completion-only loss. The reported 16,384-row curriculum covers initials, marked repair, prefix repair and completion. The exact provider training revision and uploaded file digest have not been independently verified. The public conversion reference is [Qwen3.5-2B at 15852e8](https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc). The receipt cites adapter SHA-256 4181a3bb7c0b0cfcb526ee8314f6bfc6a01e1bc43ed5d7e5425022139657e939 and llama.cpp conversion revision 2d8a32502909ca065c41c4cf5f2fb1c427c047fc. The adapter itself is not included. Independent local checks verify the GGUF bytes and tokenizer, not a fresh merge.
+The published model is a text GGUF conversion of a Qwen3.5-2B specialist. Adaption AutoScientist run f80ceebb-01cc-4cdb-8aa3-99f8a770e1ce recorded LoRA rank 64, alpha 128, dropout 0.05, learning rate 0.0001, three epochs, cosine schedule and completion-only loss. The reported 16,384-row curriculum covers initials, marked repair, prefix repair and completion. The [training audit](https://github.com/10Stardust01/OwnWords/tree/main/second_pass/ownwords/v2/training) reconstructed the locked training-file digest from the selected dataset export. The exact provider training revision remains unverified. The public conversion reference is [Qwen3.5-2B at 15852e8](https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc). The receipt cites adapter SHA-256 4181a3bb7c0b0cfcb526ee8314f6bfc6a01e1bc43ed5d7e5425022139657e939 and llama.cpp conversion revision 2d8a32502909ca065c41c4cf5f2fb1c427c047fc. The adapter itself is not included. Independent local checks verify the GGUF bytes and tokenizer, not a fresh merge.
 
 The GGUF contains 284 tensors, 24 blocks and a 2,048-wide hidden state. Its tokenizer matches all 248,070 public token IDs and 247,587 merges checked. The embedded template equals the supplied template. Relative to the upstream standalone Jinja file the supplied version omits a no-user-query guard. Use one user turn, no tools and reasoning disabled. Chat EOS is 248046. The upstream text configuration uses 248044, which also serves as padding. Do not override the GGUF chat stop token. Eight rendered prompt and native-token probes matched the pinned reference.
 

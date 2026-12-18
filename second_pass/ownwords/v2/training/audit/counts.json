@@ -1,0 +1,75 @@
+{
+  "tally": {
+    "marked repair": 4096,
+    "prefix repair": 4096,
+    "initials": 4096,
+    "completion": 4096
+  },
+  "strictCaseFailures": {
+    "prefix repair": 1782,
+    "marked repair": 1783
+  },
+  "gate": {
+    "requests": 8192,
+    "legal": 4627,
+    "legalWithTargetCase": 8192
+  },
+  "marks": {
+    "1": 6151,
+    "2": 1666,
+    "3": 275,
+    "4": 100
+  },
+  "prompts": 16384,
+  "examples": 16384,
+  "enhanced": 0,
+  "drafts": 4152,
+  "repairs": 8192,
+  "tokens": 65038,
+  "changed": 10708,
+  "unchanged": 54330,
+  "cues": [
+    [
+      228,
+      245,
+      13,
+      30
+    ],
+    [
+      3839,
+      3851,
+      12,
+      24
+    ]
+  ],
+  "quantiles": {
+    "marked repair": [
+      19,
+      34,
+      63,
+      78,
+      180
+    ],
+    "prefix repair": [
+      19,
+      35,
+      63,
+      78,
+      180
+    ],
+    "initials": [
+      19,
+      34,
+      63,
+      78,
+      180
+    ],
+    "completion": [
+      2,
+      4,
+      7,
+      8,
+      15
+    ]
+  }
+}

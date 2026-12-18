@@ -1,0 +1,12 @@
+Curriculum and export rows 16384 16384
+Same row, same position 3
+Ordered reference JSONL SHA256 86d2a353fd24b02e90f094fdefccb0139dff7d07e4e2c67b88f8d60783f5fa19
+Ordered export normalized to JSONL SHA256 930ddad23418e763c4e9dc14a3aea701153ccb54cf07c31f68acfe8a1dbe8e2c
+Multiset intersection of prompt and answer 16048
+Multiset intersection of task and answer 16380
+initials pre-rewrite, export, identical pairs, identical task and answer 4096 4096 4096 4096
+repair pre-rewrite, export, identical pairs, identical task and answer 8192 8192 7856 8188
+completion pre-rewrite, export, identical pairs, identical task and answer 4096 4096 4096 4096
+Order restored per curriculum.py d0bd8116408da76f33b96b4ecb45089922bb967fb118f9ac903a9abc5adb177f
+TM2 lock digest d0bd8116408da76f33b96b4ecb45089922bb967fb118f9ac903a9abc5adb177f
+Same digest True

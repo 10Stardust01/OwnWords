@@ -3,12 +3,26 @@ const assert=require('node:assert/strict');
 const {fresh,historical,run,summary}=require('./paired.cjs');
 const {prompt}=require('../inference/neural-reader.cjs');
 (async()=>{
- const cases=fresh(30000);
+ const B=require('../core/bridge.cjs');
+ const legacy=fresh(30000);
+ const strictRejects=legacy.filter(c=>!B.legalCandidate(c.r,c.gold));
+ assert.equal(strictRejects.length,12);
+ assert.equal(strictRejects[0].id,'fresh-01/marked');
+ assert.equal(strictRejects[0].r.slots[3].prefix,'t');
+ const cases=fresh(30000,{casePreserving:true});
+ assert.equal(cases.find(c=>c.id==='fresh-01/marked').r.slots[3].prefix,'T');
+ assert(cases.every(c=>B.legalCandidate(c.r,c.gold)));
+ assert.deepEqual(cases.map(c=>c.id),legacy.map(c=>c.id));
  assert.equal(cases.length,96);
  assert.equal(new Set(cases.map(x=>x.group)).size,24);
  const old=historical(30000);
  assert.equal(old.cases.length+old.excluded.length,3888);
- assert(old.cases.length>3500);
+ // Account for every row in the older protocol and pin the stricter subset.
+ assert(old.cases.length+old.caseConflicts.length>3500);
+ assert.deepEqual(old.excluded,old.caseConflicts);
+ assert.equal(old.caseConflicts.length,1064);
+ assert.equal(old.cases.length,2824);
+ assert(old.cases.every(c=>B.legalCandidate(c.r,c.gold)));
  const cfg={base:{endpoint:'http://127.0.0.1:8001/v1/chat/completions',alias:'base',artifact:'a'.repeat(64)},adapted:{endpoint:'http://127.0.0.1:8002/v1/chat/completions',alias:'adapted',artifact:'b'.repeat(64)}};
  const lookup=new Map(cases.map(c=>[prompt(c.r),c.gold]));
  let calls=0;

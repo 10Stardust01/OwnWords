@@ -58,3 +58,26 @@ assert(B.verifyResponse(rc,comp,reader.artifact));assert.equal(comp.status,'ok')
 assert(local.receive(comp));assert(local.accept(comp.proposals[0].candidateId,rc.requestId,rc.revision));
 assert(local.snapshot().text.startsWith('I want ch'));
 console.log('Bridge, stale ticket, explicit confirmation and real local reader tests passed');
+
+for(const [left,word,expected] of [
+ ['Thanks!','you','Thanks! you'],['Hello,','what','Hello, what'],
+ ['I need help now.','you','I need help now. you'],['Please call me.','to','Please call me. to'],
+ ['Can you come?','to','Can you come? to'],['Could you bring water?','is','Could you bring water? is'],
+ ['“Yes!”','then','“Yes!” then'],['Hello,  ','you','Hello,  you'],
+ ["I can'", 't', "I can't"],['cost 3.1','14','cost 3.14'],['queen of spad','spades','queen of spades']
+]){
+ const writer=createController({artifact,model:'adapted',idFactory:()=>String(++seq)});
+ writer.edit(left);
+ const req=writer.request();
+ const reply=answer(req);
+ reply.proposals=[{...reply.proposals[0],text:word,candidateId:'test'}];
+ assert(writer.receive(reply),left);
+ assert.equal(writer.snapshot().text,left);
+ assert(writer.accept('test',req.requestId,req.revision));
+ assert.equal(writer.snapshot().text,expected);
+}
+for(const [left,word] of [['3.','14'],['https://example.','com'],['aa@bb.','org'],['x'.repeat(4093)+'!','ok']]){
+ assert.equal(B.completionText(left,word),null);
+ assert(!B.legalCandidate({...r3,text:left},word));
+}
+assert.equal(B.completionText('x'.repeat(4092)+'!','ok').length,4096);

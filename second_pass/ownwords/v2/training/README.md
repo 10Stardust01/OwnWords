@@ -31,6 +31,14 @@ Ignoring context, three short initial sequences each mapped to multiple replies.
 
 The [prospective comparison](../evaluation/TM2-REPORT.md) used Taskmaster-2. The separate keyboard simulations used TicketTalk. Those evaluations are distinct from this training sample.
 
+## Full curriculum cross-check
+
+After training, a separate audit matched the selected Adaption export to the public source histories. Restoring the curriculum’s documented source and task order and serializing the prompt and completion pairs produced the [locked primary training digest](../evaluation/tm2-prospective-lock-plan.json), `d0bd8116408da76f33b96b4ecb45089922bb967fb118f9ac903a9abc5adb177f`.
+
+Of 8,192 repair examples, 6,151 changed one word, 1,666 changed two, 275 changed three and 100 changed four. Across those examples, 54,330 of 65,038 corresponding word positions were identical (83.5%). Every changed index matched a marked position. Separators were preserved in all pairs. These are properties of the data. At inference the controller checks each proposed edit.
+
+The two repair tasks can share drafts. Counts describe example rows, including those paired views. The [audit scripts and aggregate counts](audit/README.md) explain how to check the full export and reproduce the case diagnostics without publishing any private rows.
+
 ## Reuse and attribution
 
 The source dialogues are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [notices](../release/NOTICE.txt) for credits and transformations. These are simulated tasks derived from crowdsourced conversations. They do not establish human communication speed or clinical outcomes.

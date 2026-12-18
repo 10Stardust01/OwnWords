@@ -113,6 +113,26 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
 #studio #model-status{margin:8px 0}#studio #model-setup details{margin-bottom:0}#studio main>*{min-width:0}
 @media(min-width:850px){#studio main{grid-template-columns:minmax(0,1.5fr) minmax(345px,1fr)}}
 @media(max-width:850px){#studio header .brand{display:none}#studio #engine{margin-left:0}#studio header{justify-content:space-between}#studio #draft{min-height:98px;height:106px}#studio .example{gap:5px}#studio .example button{font-size:14px;padding:6px 9px}}
+@media(max-width:850px){
+ #studio .backbar{padding:8px 12px;gap:6px}
+ #studio .backbar span{display:none}
+ #studio main{padding:0 10px 12px}
+ #studio header{gap:4px}
+ #studio #engine{font-size:14px;padding:6px 8px}
+ #studio .panel{margin:10px 0;padding:14px}
+ #studio #compose-title{font-size:23px;margin-bottom:10px}
+ #studio .example{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #studio .example button{padding:6px 4px;line-height:1.25}
+ #studio #guide,#studio #cue-info,#studio #status{margin:8px 0;line-height:1.4}
+ #studio #status{font-size:15px}
+ #studio #draft{height:92px;min-height:84px;font-size:22px}
+ #studio label{margin:8px 0 4px}
+ #studio #offers{gap:6px;margin:6px 0 10px}
+ #studio #offers button{min-height:50px;padding:9px 12px}
+ #studio #write-actions button{padding:8px 10px}
+ #studio #model-box{scroll-margin-top:14px}
+ #studio #model-load{width:100%}
+}
 </style>
 <body>
 <article id="overview">
@@ -121,16 +141,16 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
 <h1>Fewer keystrokes.<br>Every word yours.</h1>
 <p>When every keypress takes effort, even a short reply can be hard work. Start with initials, finish a word or fix one detail. You decide exactly what appears on screen.</p>
 <div class="cta"><button id="compose">Write a message</button><button id="model-open">Run OwnWords-2B</button><a href="#results">See the results</a></div>
-<p class="small">Use a keyboard or a single switch. No speech required.</p></div>
+<p class="small">Use a keyboard or a single switch. No speech required.</p><p class="small"><a href="https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference">See the model run on Kaggle</a> · No download needed</p></div>
 <div class="paths"><div class="caps">Try a live example</div>
 <a href="?try=complete" data-example="complete"><b>Finish a word</b><span>I need he<em>lp</em></span><i aria-hidden="true">›</i></a>
 <a href="?try=initials" data-example="initials"><b>Build from initials</b><span><em>Inh</em> becomes “I need help” as you type</span><i aria-hidden="true">›</i></a>
 <a href="?try=space" data-example="space"><b>Skip the spacebar</b><span>Pick “help”, then type <em>n</em> for “now”</span><i aria-hidden="true">›</i></a>
-<a href="?try=repair" data-example="repair" aria-label="Change one word. Replace with by without in the email example."><b>Change one word</b><span>Send the email <del>with</del> <em>without</em> the attachment.</span><i aria-hidden="true">›</i></a>
+<a href="?try=repair" data-example="repair"><b>Change one word</b><span>Send the email <del>with</del> <em>without</em> the attachment.</span><i aria-hidden="true">›</i></a>
 </div></div>
 <section class="replay"><div><div class="caps">OwnWords-2B · Recorded browser run</div><h2>Can it read past a typo?</h2><p>Only the marked word can change. See what the adapted model returned with just “s” as the cue.</p></div><div><div id="before">queen of <del>spadw</del></div><div id="after" role="status"></div><button id="reveal">Reveal model reply</button> <button id="live-test">Try this in the writer</button></div></section><div class="metrics"><div><strong>2.97×</strong><span>the exact recovery rate across 1,120 tasks</span></div><div><strong>5% → 73.93%</strong><span>word completion accuracy</span></div><div><strong>1,276</strong><span>fewer simulated keyboard actions across 500 conversations</span></div></div>
 <p><b>OwnWords-2B</b> is a specialized Qwen3.5-2B model trained on 16,384 examples with Adaption AutoScientist. Start writing instantly. Load the verified model for automatic suggestions as you pause. Choose “Keep model on this device” to reuse it. Your draft stays in this browser.</p>
-<div class="links"><a href="OwnWords-Judges-v6.1.zip" download>Download editor &amp; evidence</a><a href="https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Source-v6.1.zip">Browser source · v6</a><a href="https://github.com/10Stardust01/OwnWords/tree/feature/ownwords-guided-recovery">GitHub · core editor</a><a href="https://huggingface.co/Div0110/OwnWords-2B">Hugging Face</a><a href="https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m">Kaggle</a></div>
+<div class="links"><a href="OwnWords-Judges-v6.2.zip" download>Download editor &amp; evidence</a><a href="https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Source-v6.2.zip">Browser source · v6.2</a><a href="https://github.com/10Stardust01/OwnWords">GitHub · project</a><a href="https://huggingface.co/Div0110/OwnWords-2B">Hugging Face</a><a href="https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m">Kaggle</a></div>
 <div class="rowtitle" id="results"><span class="caps">01 &nbsp; / &nbsp; Model performance</span></div>
 <h2>647 exact matches, up from 218</h2>
 <p>Each of 280 Taskmaster-2 conversations supplied four related tasks. The selected model matched <b>57.77%</b> of references, up from <b>19.46%</b> for unadapted Qwen3.5-2B. The paired gain was 38.30 percentage points (95% interval 35.09–41.52).</p>
@@ -160,7 +180,7 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
 <p>In the writer, choose <b>Initials</b>, enter <b>Inh</b> and select <b>Build word by word</b>. Start with “I”. One tap starts “n” for “need”, another starts “h” for “help”. Finish each word yourself or use a suggestion.</p>
 <div class="pair"><div><span class="result">11.28%</span><h3>less simulated effort after entering initials</h3><p>On 248 new TicketTalk conversations, keeping the cue beat restarting with the same autocomplete and spacing. The paired 95% interval was 10.98–11.58%. Both strategies paid for entering initials and trying a guess.</p></div>
 <div><h3>When to use it</h3><p>For a new message, full text took the fewest actions. Already typed initials? Keeping them saved 23.15% in simulated effort compared with retyping from scratch.</p></div></div>
-<details><summary>How we measured initials recovery</summary><p>One local guess matched a whole reply. Each strategy starting from initials included the cost of entering the cue and trying a guess. Recovery used the original capitalization. This simulation assumes accurate choices and excludes switch travel and elapsed time.</p></details><div class="rowtitle" id="training"><span class="caps">04 &nbsp; / &nbsp; Training data</span></div><h2>Four ways to help a writer</h2><p>After training, I used Adaption Visualize to examine 5,000 examples from the 16,384-example curriculum. These are descriptive checks on a subset. The four training tasks each had 4,096 examples in the full curriculum.</p><div class="pair"><div><h3>Task coverage</h3><p style="font-size:16px;margin:12px 0">Completion · <b>1,269</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:84.6%"></span></span></p><p style="font-size:16px;margin:12px 0">Marked repair · <b>1,266</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:84.4%"></span></span></p><p style="font-size:16px;margin:12px 0">Initials · <b>1,256</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:83.73333333333333%"></span></span></p><p style="font-size:16px;margin:12px 0">Prefix repair · <b>1,209</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:80.6%"></span></span></p></div><div><h3>Median reply length</h3><p style="font-size:16px;margin:12px 0">Repairs combined · <b>35</b> characters<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:87.5%"></span></span></p><p style="font-size:16px;margin:12px 0">Initials · <b>34</b> characters<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:85.0%"></span></span></p><p style="font-size:16px;margin:12px 0">Completion · <b>4</b> characters<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:10.0%"></span></span></p></div></div><div class="pair"><div><h3>Positions marked per repair</h3><p style="font-size:16px;margin:12px 0">One · <b>1,847</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:92.35%"></span></span></p><p style="font-size:16px;margin:12px 0">Two · <b>508</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:25.4%"></span></span></p><p style="font-size:16px;margin:12px 0">Three · <b>87</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:4.35%"></span></span></p><p style="font-size:16px;margin:12px 0">Four or more · <b>33</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:1.65%"></span></span></p></div><div><h3>Initials with multiple replies</h3><p style="font-size:16px;margin:12px 0">1–3 letters · <b>6</b> rows<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:7.792207792207792%"></span></span></p><p style="font-size:16px;margin:12px 0">Longer cues · <b>0</b> rows<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:0.0%"></span></span></p></div></div><p>One position was marked in 1,847 of 2,475 repairs (74.6%). Even so, the typical repair reply spanned 35 characters. A short cue can require reproducing a whole sentence accurately. The editor checks the surrounding text before offering a change.</p><p>Ignoring context, three initials cues each mapped to multiple replies. They accounted for 6 of 77 short-cue rows and 0 of 1,179 longer rows. A short cue can fit several messages. The writer can choose a saved phrase or build the reply one word at a time.</p><details><summary>Open weights, sources and acknowledgments</summary><p><a href="credits.txt">Dictionary and browser runtime licenses</a> · SCOWL, wllama and Noble Hashes.</p><p><a href="https://huggingface.co/Div0110/OwnWords-2B">Hugging Face</a> &nbsp;·&nbsp; <a href="https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m">Kaggle</a>. Qwen3.5-2B, text-only Q4_K_M under Apache 2.0. The project used AI assistants for implementation, evaluation and documentation.</p>
+<details><summary>How we measured initials recovery</summary><p>One local guess matched a whole reply. Each strategy starting from initials included the cost of entering the cue and trying a guess. Recovery used the original capitalization. This simulation assumes accurate choices and excludes switch travel and elapsed time.</p></details><div class="rowtitle" id="training"><span class="caps">04 &nbsp; / &nbsp; Training data</span></div><h2>Four ways to help a writer</h2><p>After training, I used Adaption Visualize to examine 5,000 examples from the 16,384-example curriculum. These are descriptive checks on a subset. The four training tasks each had 4,096 examples in the full curriculum.</p><div class="pair"><div><h3>Task coverage</h3><p style="font-size:16px;margin:12px 0">Completion · <b>1,269</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:84.6%"></span></span></p><p style="font-size:16px;margin:12px 0">Marked repair · <b>1,266</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:84.4%"></span></span></p><p style="font-size:16px;margin:12px 0">Initials · <b>1,256</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:83.73333333333333%"></span></span></p><p style="font-size:16px;margin:12px 0">Prefix repair · <b>1,209</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:80.6%"></span></span></p></div><div><h3>Median reply length</h3><p style="font-size:16px;margin:12px 0">Repairs combined · <b>35</b> characters<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:87.5%"></span></span></p><p style="font-size:16px;margin:12px 0">Initials · <b>34</b> characters<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:85.0%"></span></span></p><p style="font-size:16px;margin:12px 0">Completion · <b>4</b> characters<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:10.0%"></span></span></p></div></div><div class="pair"><div><h3>Positions marked per repair</h3><p style="font-size:16px;margin:12px 0">One · <b>1,847</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:92.35%"></span></span></p><p style="font-size:16px;margin:12px 0">Two · <b>508</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:25.4%"></span></span></p><p style="font-size:16px;margin:12px 0">Three · <b>87</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:4.35%"></span></span></p><p style="font-size:16px;margin:12px 0">Four or more · <b>33</b> examples<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:1.65%"></span></span></p></div><div><h3>Initials with multiple replies</h3><p style="font-size:16px;margin:12px 0">1–3 letters · <b>6</b> rows<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:7.792207792207792%"></span></span></p><p style="font-size:16px;margin:12px 0">Longer cues · <b>0</b> rows<span style="display:block;background:#dae7df;height:8px;margin-top:4px"><span style="display:block;background:#126748;height:8px;width:0.0%"></span></span></p></div></div><p>One position was marked in 1,847 of 2,475 repairs (74.6%). Even so, the typical repair reply spanned 35 characters. A short cue can require reproducing a whole sentence accurately. The editor checks the surrounding text before offering a change.</p><p><b>Across all 8,192 training repairs</b>, 54,330 of 65,038 word positions stayed identical (83.5%). Every example kept the spaces and punctuation between words. These counts describe the training pairs. The editor checks each new suggestion independently.</p><p>Ignoring context, three initials cues each mapped to multiple replies. They accounted for 6 of 77 short-cue rows and 0 of 1,179 longer rows. A short cue can fit several messages. The writer can choose a saved phrase or build the reply one word at a time.</p><details><summary>Open weights, sources and acknowledgments</summary><p><a href="credits.txt">Dictionary and browser runtime licenses</a> · SCOWL, wllama and Noble Hashes.</p><p><a href="https://huggingface.co/Div0110/OwnWords-2B">Hugging Face</a> &nbsp;·&nbsp; <a href="https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m">Kaggle</a>. Qwen3.5-2B, text-only Q4_K_M under Apache 2.0. The project used AI assistants for implementation, evaluation and documentation.</p>
 <p>Local word statistics and simulated editing tasks derive from Keith Vertanen’s <a href="https://zenodo.org/records/23565608">English crowdsourced dialogues</a>. Benchmark tasks derive from <a href="https://github.com/google-research-datasets/Taskmaster">Google Taskmaster-2 and TicketTalk</a> by Bill Byrne, Karthik Krishnamoorthi, Saravanan Ganesh and the Taskmaster contributors. Sources under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details>
 <div class="rowtitle"><span class="caps">Your turn</span></div><h2>What would you like to say?</h2><p>Try a message you use often. Review it, save it for this session, then bring it back with just the initials.</p><button id="finish">Open the writer</button></article>
 <div id="studio" hidden><div class="backbar"><button id="back">Back to OwnWords</button><span>Private by default · English</span></div>
@@ -169,17 +189,17 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
 <section aria-labelledby="compose-title" class="panel">
 <h1 id="compose-title">What would you like to say?</h1>
 <div class="row example"><button id="need">Finish a reply</button><button id="memory-demo">Use initials</button><button id="example">Fix a word</button></div><p id="guide">Try an example or start your own message.</p><div class="row"><label for="mode">Write with</label><select id="mode"><option value="complete">Words</option><option value="initial">Initials</option></select></div>
-<div id="cue-tools" hidden><p id="cue-info" role="status"></p><div class="row"><button id="guess" type="button">Try one local guess</button><button id="build-words" type="button">Build word by word</button><button id="restart" type="button">Start full text instead</button></div></div>
+<div id="cue-tools" hidden><p id="cue-info" role="status"></p><div class="row"><button id="build-words" type="button" class="primary">Build word by word</button><button id="guess" type="button">Try one local guess</button><button id="restart" type="button">Start full text instead</button></div></div>
 <div id="word-guide" hidden><p id="remaining" role="status"></p><div class="row"><button type="button" id="advance-word"></button><button type="button" id="end-guide">Dismiss initials</button></div></div>
 <label for="context">What did they say? (optional)</label><input id="context" placeholder="Add a question or a little context" maxlength="1024" autocomplete="off">
 <label for="draft">Message</label><textarea id="draft" placeholder="Write your reply…" rows="3" maxlength="4096" spellcheck="false" autocomplete="off"></textarea>
-<div id="repair" class="row" aria-label="Words to replace"></div>
+<div id="repair" class="row" role="group" aria-label="Words to replace"></div>
 <div class="row" id="write-actions"><button id="undo">Undo</button><button id="mark">Repair words</button><button id="literal" hidden>Return to full text</button><button id="review" class="primary">Review message</button></div>
 <div class="row" id="assist-actions"><button id="spelling" hidden>Use my spelling</button><button id="ask" hidden>Check with local model</button><span id="assist-info"></span></div>
 </section>
-<section class="panel" aria-labelledby="suggestions-title"><h2 id="suggestions-title">Suggestions</h2><p id="status" role="status" aria-live="polite">Start typing. Suggestions are optional.</p><div id="offers" class="offers"></div>
+<section class="panel" aria-labelledby="suggestions-title"><h2 id="suggestions-title">Suggestions</h2><div id="instant"><p id="status" role="status" aria-live="polite">Start typing. Suggestions are optional.</p><div id="offers" class="offers"></div></div>
 <div id="model-box" style="border-top:1px solid #a5bcb3;margin-top:16px;padding-top:14px"><div class="model-heading">OwnWords-2B <span id="model-state">Off</span></div>
-<p id="model-status" role="status">Instant suggestions are on. Load the model for context-aware replies on this device.</p>
+<p id="model-status" role="status">Load the model for context-aware replies on this device.</p>
 <div id="model-answer" class="offers"></div>
 <button type="button" id="model-ask" hidden>Suggest now</button>
 <label class="opt"><input id="auto-run" type="checkbox" checked> Suggest when I pause</label>
@@ -203,6 +223,21 @@ function scenario(){
 }
 scenario();miss.onchange=scenario;
 const field=id=>document.getElementById(id);
+// Reuse the live controls so that pending offers, scan targets and IDs stay unique.
+const narrow=matchMedia('(max-width:850px)');
+function layoutWriter(){
+ const active=document.activeElement;
+ if(narrow.matches){
+  field('repair').after(field('instant'));
+  field('repair').after(field('cue-tools'));
+ }else{
+  field('suggestions-title').after(field('instant'));
+  field('word-guide').before(field('cue-tools'));
+ }
+ field('suggestions-title').textContent=narrow.matches?'Model and settings':'Suggestions';
+ if(active&&active!==document.body&&document.activeElement!==active)active.focus({preventScroll:true});
+}
+layoutWriter();narrow.addEventListener('change',layoutWriter);
 function openWriter(){
  report.hidden=true;studio.hidden=false;window.dispatchEvent(new Event('ownwords-view'));
  field('draft').focus();window.scrollTo(0,0);
@@ -237,7 +272,11 @@ field('live-test').onclick=()=>{
  field('context').value='hi';field('context').dispatchEvent(new Event('input'));
  field('draft').value='queen of spadw';field('draft').dispatchEvent(new Event('input'));
  field('mark').click();field('repair').querySelectorAll('button')[2]?.click();
- field('guide').textContent='Compare the instant options with the live model. Load OwnWords-2B below to run the same example on your device.';
+ field('guide').textContent='Compare the instant suggestions with the model’s correction for “queen of spadw”.';
+ if(narrow.matches)requestAnimationFrame(()=>{
+  const load=field('model-load');
+  if(!load.hidden){load.focus({preventScroll:true});field('model-box').scrollIntoView({block:'start'});}
+ });
 };
 
 function startExample(name){
@@ -256,7 +295,7 @@ function startExample(name){
  field('spacing').dispatchEvent(new Event('change'));
  field('draft').value=initials?'Inh':'I need he';
  field('draft').dispatchEvent(new Event('input'));
- field('guide').textContent=initials?'Choose Build word by word. Start the next word with “n”, finish “need”, then use “h” to start “help”.':spaced?'Pick “help”, then type “now” without pressing Space. Try punctuation after a word pick too.':'Choose “help” under Suggestions, then review the message. You decide when to show it.';
+ field('guide').textContent=initials?'Choose Build word by word to turn “Inh” into “I need help”.':spaced?'Pick “help”, then type “now” without pressing Space. Try punctuation after a word pick too.':'Choose “help” under Suggestions, then review the message. You decide when to show it.';
  field('draft').focus();
 }
 for(const link of report.querySelectorAll('[data-example]'))link.onclick=e=>{

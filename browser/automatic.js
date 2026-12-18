@@ -17,7 +17,14 @@ if($('model-load')){
  }
  wakeModel=()=>{
   resetModel();
-  if(!loaded)return;
+  if(!loaded){
+   if(!busy&&(policy.value==='off'||stat.dataset?.policyPaused)){
+    if(stat.dataset)stat.dataset.policyPaused=policy.value==='off'?'yes':'';
+    status(policy.value==='off'?'Suggestions are off. Turn them on in Prediction settings.':'Load the model for context-aware replies on this device.');
+   }
+   return;
+  }
+  if(policy.value==='off')return status('Suggestions are off. Turn them on in Prediction settings.');
   if(C.snapshot().memory.length)return status('Personal phrases active. Clear them to resume model suggestions.');
   if(!allowed()||!auto.checked)return status(auto.checked?'Ready when you write.':'Choose Suggest now for this draft.');
   status('Waiting for a pause…');
@@ -28,7 +35,7 @@ if($('model-load')){
  window.addEventListener('ownwords-view',wakeModel);
  dialog.addEventListener('close',wakeModel);
  async function shut(){
-  resetModel();controller?.abort();controller=null;busy=false;loaded=false;controls();status('Model off. Instant predictions stay available.');
+  resetModel();controller?.abort();controller=null;busy=false;loaded=false;controls();status(policy.value==='off'?'Suggestions are off.':'Model off. Instant predictions stay available.');
   try{await runtime?.unload()}catch{}
  }
  stop.onclick=shut;
@@ -84,7 +91,7 @@ if($('model-load')){
    if(job!==controller)return;
    if(!live())return;
    if(!B.legalCandidate(r,value))return status('No model suggestion matched this cue. Add another letter or use local predictions.');
-   const next=task==='complete'?B.completionBounds(r.text).left+value:value;
+   const next=task==='complete'?B.completionText(r.text,value):value;
    if(next===text)return status('The model returned the same draft.');
    const accept=button(next,e=>{
     if(!e.isTrusted||!live()||!B.legalCandidate(r,value))return;

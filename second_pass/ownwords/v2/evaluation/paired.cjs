@@ -17,7 +17,20 @@ function req(id,task,context,text,slots,deadlineMs){
 function slots(prefixes,locks,rejected){
  return prefixes.map((prefix,i)=>({id:String(i),lock:locks[i]??null,prefix,rejected:rejected[i]==null?[]:[rejected[i]]}));
 }
-function fresh(deadlineMs){
+// Lowercased hints are part of the original research prompts. Never
+// rewrite them in recorded replays or change the editor's case contract.
+function caseConflict(r,gold){
+ if(r.task!=='repair'||!B.validRequest(r)||B.legalCandidate(r,gold))return false;
+ const words=B.tokens(gold);
+ // Only for classifying an archived label. No adjusted cue is sent to a reader.
+ const slots=r.slots.map((s,i)=>{
+  if(s.lock!==null||!words[i])return s;
+  const prefix=words[i].slice(0,s.prefix.length);
+  return prefix.toLowerCase()===s.prefix.toLowerCase()?{...s,prefix}:s;
+ });
+ return B.legalCandidate({...r,slots},gold);
+}
+function fresh(deadlineMs,{casePreserving=false}={}){
  const out=[];
  for(const c of JSON.parse(fs.readFileSync(FRESH)).cases){
   const words=Array.from(c.target.matchAll(word)), w=words[c.slot];
@@ -26,13 +39,20 @@ function fresh(deadlineMs){
   const locks=words.map((x,i)=>i===c.slot?null:x[0]), reject=words.map((_,i)=>i===c.slot?c.wrong:null);
   const draft=c.target.slice(0,w.index)+c.wrong+c.target.slice(w.index+w[0].length);
   const hinted=init.map((x,i)=>i===c.slot?B.norm(w[0]).slice(0,2):x);
+  // Explicit opt-in for synthetic contract tests. Only the marked slot
+  // receives a case-preserving cue when constructing the new fixture.
+  const repairInit=init.slice();
+  if(casePreserving){
+   repairInit[c.slot]=w[0].slice(0,1);
+   hinted[c.slot]=w[0].slice(0,2);
+  }
   const add=(task,r,gold)=>out.push({id:r.requestId,group:c.id,tag:c.tag,task,r,gold});
   add('initial',req(c.id+'/initial','initial',c.context,'',slots(init,[],[]),deadlineMs),c.target);
-  add('marked',req(c.id+'/marked','repair',c.context,draft,slots(init,locks,reject),deadlineMs),c.target);
+  add('marked',req(c.id+'/marked','repair',c.context,draft,slots(repairInit,locks,reject),deadlineMs),c.target);
   add('prefix',req(c.id+'/prefix','repair',c.context,draft,slots(hinted,locks,reject),deadlineMs),c.target);
   add('complete',req(c.id+'/complete','complete',c.context,c.target.slice(0,w.index)+w[0].slice(0,Math.min(2,w[0].length-1)),[],deadlineMs),w[0]);
  }
- for(const x of out)if(!B.validRequest(x.r)||!B.legalCandidate(x.r,x.gold))throw Error('invalid fresh target '+x.id);
+ for(const x of out)if(!B.validRequest(x.r)||(!B.legalCandidate(x.r,x.gold)&&(casePreserving||!caseConflict(x.r,x.gold))))throw Error('invalid fresh target '+x.id);
  return out;
 }
 function historical(deadlineMs){
@@ -41,14 +61,18 @@ function historical(deadlineMs){
   if(hash(path.join(DATA,n))!==manifest.sha256[n])throw Error('historical hash mismatch '+n);
  const input=read(path.join(DATA,'test.inputs.jsonl')),gold=new Map(read(path.join(DATA,'test.gold.jsonl')).map(x=>[x.id,x.completion]));
  if(input.length!==gold.size||new Set(input.map(x=>x.id)).size!==input.length)throw Error('nonunique or unmatched historical data');
- const out=[],excluded=[];
+ const out=[],excluded=[],caseConflicts=[];
  for(const x of input){
   const g=gold.get(x.id);
   const r=req(x.id,x.task==='initial'?'initial':'repair',x.context,x.draft||'',slots(x.prefixes,x.locks,x.rejected),deadlineMs);
-  if(typeof g!=='string'||!B.validRequest(r)||!B.legalCandidate(r,g)||prompt(r)!==x.prompt){excluded.push(x.id);continue;}
+  if(typeof g!=='string'||!B.validRequest(r)||prompt(r)!==x.prompt){excluded.push(x.id);continue;}
+  if(!B.legalCandidate(r,g)){
+   if(caseConflict(r,g))caseConflicts.push(x.id);
+   excluded.push(x.id);continue;
+  }
   out.push({id:x.id,group:x.group,tag:'historical',task:x.task,r,gold:g});
  }
- return {cases:out,excluded};
+ return {cases:out,excluded,caseConflicts};
 }
 function auditTrain(cases,p){
  if(hash(p)!==TRAIN_HASH)throw Error('expected frozen training SHA-256');

@@ -1,3 +1,5 @@
+**Looking for OwnWords?** [Open the current release guide](../OWNWORDS_RELEASE_READINESS.md). This directory also preserves the earlier research handoff.
+
 # Second-pass research handoff
 
 Start with [the decision](DECISION.md) and open [demo.html](demo.html) offline. The demo replays actual suggestions on selected examples. It contains no live model, tracking, speech or send operation.

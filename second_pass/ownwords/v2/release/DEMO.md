@@ -1,10 +1,36 @@
-# OwnWords | local demonstration
+# OwnWords · Run the editor
 
-Open release/writer/editor.html for a local count predictor without any server. For hybrid inference use Node 24 and llama.cpp b13171. Keep the server executable with its original DLLs. Start in the Writer folder and use a verified model folder. For example, on Windows with a Vulkan build in C:\llama run
+[Open the editor](https://ownwords-2b.afloatdolphin9.chatgpt.site/) · [Run the model](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Download the editor and evidence](https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Judges-v6.2.zip)
 
-    node release/start.cjs ../HuggingFace C:/llama/llama-server.exe arc
+## Browser
 
-Use cpu instead of arc for the CPU build. Open http://127.0.0.1:18784/ once the terminal reports the writer address. Stop with Ctrl+C. Neither model weights nor llama.cpp binaries are inside Writer.zip. Verify packages against a trusted manifest. Do not use a shared server or real personal data for a demonstration.
+Open the [live writer](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=space) and choose **help**. Type **n** to begin the next word. To test automatic punctuation boundaries, type “Thanks!” and select the next word. Undo restores “Thanks!”. For the neural model, open [the typo example](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) and select **Load model**. The verified model runs on the device.
+
+## Desktop from a source checkout
+
+From the repository root with Node 24, run
+
+```sh
+node second_pass/ownwords/v2/ui/build.cjs .local/demo
+```
+
+Open `.local/demo/editor.html` for local predictions. To add neural assistance, download model.json, chat_template.jinja and OwnWords-2B-Q4_K_M.gguf from the same model revision into MODEL_DIR. Install a llama.cpp server with Qwen3.5 support, keeping its libraries together. Replace the two paths below.
+
+```sh
+node second_pass/ownwords/v2/release/start.cjs MODEL_DIR LLAMA_SERVER_PATH cpu .local/demo
+```
+
+## Desktop from the extracted kit
+
+Open `Writer/release/writer/editor.html` for local predictions. To run with the same model files, start in the extracted **Writer** folder.
+
+```sh
+node release/start.cjs MODEL_DIR LLAMA_SERVER_PATH cpu
+```
+
+For either launcher use `arc` for Intel Arc Vulkan. Open http://127.0.0.1:18784/ once the writer address appears. Stop the server with Ctrl+C. The kit includes neither model weights nor llama.cpp binaries.
+
+For continuous suggestions on desktop, choose **More suggestions** and turn on **Space before the next word**. The browser starts with both enabled. In Selective mode some low-confidence offers stay hidden.
 
 ## A one-word change that reverses the instruction
 

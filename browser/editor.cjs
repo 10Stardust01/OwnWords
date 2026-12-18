@@ -122,7 +122,7 @@ function schedule(requested=false,guess=false){
   $('build-words').disabled=!initial||composing;
   $('guess').disabled=!initial||policy.value==='off'||!contextOK;
   $('ask').hidden=true;
-  $('cue-info').textContent='Use capitals where needed. Try a saved phrase or a guess. Build word by word keeps your initials and starts with the first letter.';
+  $('cue-info').textContent='Use capitals where needed. Build word by word keeps your initials.';
   if(!initial||!ready()||policy.value==='off'||document.hidden){
    if(!draft.value)say('Type one initial per word.');
    return;

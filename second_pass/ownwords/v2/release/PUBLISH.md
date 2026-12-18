@@ -1,17 +1,25 @@
-# Publication procedure
+# OwnWords-2B · Public release and publication history
+
+[Hugging Face](https://huggingface.co/Div0110/OwnWords-2B) · [Kaggle version 1](https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m) · [Executed notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Release guide](../../../../OWNWORDS_RELEASE_READINESS.md)
+
+Both platforms distribute the same Q4_K_M weights. The Kaggle v1 download keeps its original development card. Its public overview and the current Hugging Face card also describe the [1,120-task comparison](../evaluation/TM2-REPORT.md). For model identity, compare the GGUF digest in [Verification](VERIFICATION.md). README files and their checksums can differ by host and revision.
+
+The 18 December check downloaded Kaggle version 1 anonymously. The [Visualize charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#training) describe a post-training subset. The [full curriculum check](../training/README.md) uses the selected run’s export. These analyses came after model selection.
 
 ## Completed 17 December 2026
 
 Coordination approved aada4fa in Issue 1. The participant separately approved public Apache 2.0 model distribution. These approvals supersede the historical pending fields in selection.json and private staging manifests. No changes to the selected artifact.
 
 - [Hugging Face](https://huggingface.co/Div0110/OwnWords-2B) initial upload 54ac29b6e6cc9c70175002d59dba9d07178057bb, prospective card and SHA256SUMS revision 6b881739dd603512666da534f96f838d45caf231. Verified anonymous API visibility and GGUF digest. Actual upload via authenticated web file chooser. CLI equivalent below.
-- [Kaggle](https://www.kaggle.com/models/divach0110/ownwords-2b) model 805163, [GGUF variation](https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m) 801517, version 1. Verified anonymous listing, updated overview and Apache 2.0. A relative path with parent traversals and then missing ExternalVariant metadata blocked earlier attempts. Both corrected. Whole-archive retrieval returned 404. Individual files worked through the authenticated Kaggle SDK using ApiDownloadModelInstanceVersionRequest.path. Each of the seven downloads matched the initial release byte for byte. Use the model page file browser or individual downloads. Version 1 retains the original selection card and matching checksums. The public overview adds prospective results.
-- Both GGUFs are 1,285,207,552 bytes. Initial SHA256SUMS digest 17a5dd67b0ab0aab47f65afeb57c5d6a1b1dfa96554a1acdbe122a6fb448c795. Final HF manifest c9a858bc782c9d96976ebf0154949f4c4a7cf38662d85bbf2e60f7465c2206d5. Use each host's own manifest.
+- [Kaggle](https://www.kaggle.com/models/divach0110/ownwords-2b) model 805163, [GGUF variation](https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m) 801517, version 1. Verified anonymous listing, updated overview and Apache 2.0. A relative path with parent traversals and then missing ExternalVariant metadata blocked earlier attempts. Both corrected. On 17 December the initial archive request returned 404. Individual files worked through the authenticated Kaggle SDK using ApiDownloadModelInstanceVersionRequest.path. Each of the seven downloads matched the initial release byte for byte. A later anonymous KaggleHub download on 18 December retrieved all seven files successfully. Version 1 retains the original selection card and matching checksums. The public overview adds prospective results.
+- Both GGUFs are 1,285,207,552 bytes. Initial SHA256SUMS digest 17a5dd67b0ab0aab47f65afeb57c5d6a1b1dfa96554a1acdbe122a6fb448c795. 17 December HF manifest c9a858bc782c9d96976ebf0154949f4c4a7cf38662d85bbf2e60f7465c2206d5. Use each host's own manifest.
 - The packaged launcher and existing live.cjs controller smoke test ran against the final model on Arc. Load 7237 ms, warmup 505 ms, repair 656 ms. Local offered “Send the email whether the attachment.” Neural recovered “Send the email without the attachment.” Explicit review, cancellation, stale rejection and session recall assertions passed. This check did not automate browser interaction.
 
-The commands below document first publication. Do not recreate existing listings. Archive a copy of the initial metadata before updating the overview. No proof of a Visualize run is recorded in the ledger. Avoid claiming one.
+## Maintaining the release
 
-The participant approved Apache 2.0 publication of the selected model, card and standard accompanying files on Hugging Face and Kaggle. Final HackCulture submission remains with the participant. Keep the GitHub research repository private. Publish neither the raw benchmark, generated text, adapters, account files nor private handoff metadata.
+For documentation changes, update the affected host’s card and its README checksum together. Verify the exact downloaded bytes against that revision. Keep the model file, template and source run unchanged. Check rendered links and rerun the [evidence verifier](VERIFICATION.md).
+
+The initial upload instructions remain below for reproducibility. The existing listings are public. Use the host’s update workflow for subsequent changes.
 
 ## Prepare and verify
 
@@ -42,7 +50,3 @@ Use the [official CLI](https://github.com/Kaggle/kaggle-cli/blob/main/docs/READM
     kaggle models instances create -p Kaggle
 
 Check returned URLs and wait for processing. Confirm the variation is public with version number, downloadable weights, attribution and usage. Check a clean download against SHA256SUMS. A model overview without the variation is incomplete. On interruption inspect the remote state before retrying. Keep the public overview and variation links together.
-
-## HackCulture review
-
-Use the verified public model URLs, the judge-accessible project URL and the supplied description. Attach only separately approved supporting material. Verify each URL signed out. The participant reviews all fields, submits once and retains the receipt. The competition text says submitted entries cannot be modified.

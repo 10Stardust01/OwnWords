@@ -12,7 +12,7 @@
 <div id="word-guide" hidden><p id="remaining" role="status"></p><div class="row"><button type="button" id="advance-word"></button><button type="button" id="end-guide">Dismiss initials</button></div></div>
 <label for="context">Previous conversation (optional)</label><input id="context" maxlength="1024" autocomplete="off">
 <label for="draft">Message</label><textarea id="draft" rows="3" maxlength="4096" spellcheck="false" autocomplete="off"></textarea>
-<div id="repair" class="row" aria-label="Words to replace"></div>
+<div id="repair" class="row" role="group" aria-label="Words to replace"></div>
 <div class="row" id="write-actions"><button id="undo">Undo</button><button id="mark">Repair words</button><button id="literal" hidden>Return to full text</button><button id="review" class="primary">Review message</button></div>
 <div class="row" id="assist-actions"><button id="spelling" hidden>Use my spelling</button><button id="ask" hidden>Check with local model</button><span id="assist-info"></span></div>
 </section>

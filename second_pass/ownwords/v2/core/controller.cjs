@@ -78,7 +78,7 @@ function createController({artifact,model='base',clock=()=>globalThis.performanc
   if(!s.request||s.review||s.display||s.request.requestId!==requestId||s.revision!==revision)return false;
   const p=s.offers.find(c=>c.candidateId===candidateId);
   if(!p||!B.legalCandidate(s.request,p.text))return false;
-  const next=s.task==='complete'?B.completionBounds(s.text).left+p.text:p.text;
+  const next=s.task==='complete'?B.completionText(s.text,p.text):p.text;
   return commitDraft(next);
  }
  function commitDraft(next){

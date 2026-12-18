@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),K=require('./four-way.cjs'),F=require('./format-eval.cjs'),B=require('../core/bridge.cjs');
 const {compare}=require('./compare-four.cjs');
-const samples=require('./paired.cjs').fresh(3000),repairs=samples.filter(x=>x.r.task==='repair');
+const samples=require('./paired.cjs').fresh(3000,{casePreserving:true}),repairs=samples.filter(x=>x.r.task==='repair');
 const retention=samples.filter(x=>x.r.task!=='repair');
 const s=process.argv[2]?K.suite(process.argv[2]):{plan:'mock',repairs,cases:[],retention,jobs:[...F.plan(repairs),...retention.map(c=>({key:c.id,hash:'test'}))]};
 if(!process.argv[2])s.cases=repairs;

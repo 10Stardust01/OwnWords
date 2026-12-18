@@ -1,3 +1,7 @@
+**OwnWords v1** · [Current editor and verification](../../OWNWORDS_RELEASE_READINESS.md) · [Shared controller and training](v2/README.md)
+
+This page describes the original offline predictor and its experiments.
+
 # OwnWords
 
 **Keep the words you chose. Spend the next letter where it helps.**

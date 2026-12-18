@@ -2,7 +2,7 @@
 
 ### Fewer keystrokes. Every word yours.
 
-[**Open the writer**](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=space) · [Run OwnWords-2B](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Hugging Face](https://huggingface.co/Div0110/OwnWords-2B) · [Kaggle](https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m) · [Results & charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#results)
+[**Open the writer**](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=space) · [Run OwnWords-2B](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Hugging Face](https://huggingface.co/Div0110/OwnWords-2B) · [Kaggle](https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m) · [Executed Kaggle notebook](https://www.kaggle.com/code/divach0110/ownwords-2b-reproducible-inference) · [Results & charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#results)
 
 **When you type one switch press at a time, a wrong guess shouldn’t make you start over.**
 
@@ -56,12 +56,14 @@ That raised a different question. **When a guess fails, why should the writer lo
 
 These local simulations answer different questions. Their percentages cannot be added. The current browser editor uses the later continuous policy. The original prospective model comparison remains unchanged. Human typing speed and clinical benefit have not been measured.
 
-After training, I used **Adaption Visualize** to examine 5,000 curriculum examples. Of 2,475 repairs, 1,847 marked just one position (74.6%). The median repair reply still spanned 35 characters. That gap illustrates why retaining the rest of a sentence matters. [Explore the charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#training)
+After training, I used **Adaption Visualize** to examine 5,000 curriculum examples. Of 2,475 repairs, 1,847 marked just one position (74.6%). The median repair reply still spanned 35 characters. A later audit of all 8,192 training repairs found that **83.5% of word positions stayed unchanged**. The editor checks every proposed repair against the writer’s locks. [Explore the charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#training)
 
 ## Run and verify
 
+[Release guide](OWNWORDS_RELEASE_READINESS.md) · [Demonstration walkthrough](second_pass/ownwords/v2/release/SUBMISSION.md) · [Publication record](second_pass/ownwords/v2/release/PUBLISH.md)
+
 - **Browser** · [Source, build commands and tests](browser/README.md) · [Verification notebook](browser/OwnWords-Verification.ipynb)
-- **Desktop** · [Download the editor and evidence](https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Judges-v6.1.zip) · [Native walkthrough](second_pass/ownwords/v2/release/DEMO.md)
+- **Desktop** · [Download the editor and evidence](https://ownwords-2b.afloatdolphin9.chatgpt.site/OwnWords-Judges-v6.2.zip) · [Native walkthrough](second_pass/ownwords/v2/release/DEMO.md)
 - **Study** · [Training](second_pass/ownwords/v2/training) · [Prospective report](second_pass/ownwords/v2/evaluation/TM2-REPORT.md) · [Pre-access amendment](second_pass/ownwords/v2/evaluation/TM2-AMENDMENT.md) · [Artifact checks](second_pass/ownwords/v2/release/VERIFICATION.md)
 
 From the extracted evidence kit, run `node Evidence/verify.cjs` with Node 24. Add `--gguf PATH_TO_GGUF` to verify the weights. The public checks validate the packaged aggregates and controller. They do not rerun the original neural evaluation. See `Evidence/README.md` for the separate replay commands.

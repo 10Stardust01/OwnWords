@@ -1,3 +1,10 @@
+# OwnWords-2B · Model development notes
+
+**For the released model, use the [current card](release/MODEL_CARD.md), [verification guide](release/VERIFICATION.md) and [public weights](https://huggingface.co/Div0110/OwnWords-2B).** The notes below record the 16 December candidate review. The release and prospective study followed on 17 December.
+
+<details>
+<summary>Original candidate notes and pre-release checklist</summary>
+
 # OwnWords 2B — candidate neural model card (internal release draft)
 
 Status: 16 December 2026. Proposed release candidate, not a public release or proof of final artifact verification. Do not publish this draft as-is until the license, weights, model hub versions and cold reload are verified.
@@ -43,3 +50,6 @@ Use only as optional suggestions, with literal typing available, local validatio
 Before making a model hub public: check adapter bytes and actual base compatibility; verify original model license and notices and training/export distribution rights; complete clean allowlist, model card metadata and attribution; provide exact load instructions for the verified artifact; reproduce a cold load and representative predictions; publish the same canonical weights to Hugging Face and Kaggle with immutable version identifiers and compare downloaded hashes. Keep credentials, raw private ledgers, prospective answers, internal logs and unrelated files out of both releases. The newer three-arm format experiment remains optional and untrained; the frozen Taskmaster-2 benchmark is not used for tuning.
 
 Evidence: [external audit](evaluation/2b-external-audit.json), [conversion receipt audit](evaluation/2b-deployment-smoke-audit.json), [boundary study](evaluation/BOUNDARY_STUDY.md), [release readiness](../../../OWNWORDS_RELEASE_READINESS.md). AI assistants contributed to implementation, research, review and documentation; participant review and submission responsibility remain explicit.
+
+
+</details>

@@ -4,11 +4,15 @@
 
 [**Open the writer**](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=space) · [Run OwnWords-2B](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=model) · [Hugging Face](https://huggingface.co/Div0110/OwnWords-2B) · [Kaggle](https://www.kaggle.com/models/divach0110/ownwords-2b/Gguf/q4-k-m) · [Results & charts](https://ownwords-2b.afloatdolphin9.chatgpt.site/#results)
 
+**When you type one switch press at a time, a wrong guess shouldn’t make you start over.**
+
+Say you want to write “I need help.” You enter [**Inh**](https://ownwords-2b.afloatdolphin9.chatgpt.site/?try=initials). If OwnWords guesses wrong, choose **Build word by word**. Keep the **I**, use **n** to start “need” and **h** to start “help”. You can finish each word yourself or pick a suggestion.
+
+Sometimes the whole sentence is right except for one word.
+
 > Send the email ~~with~~ **without** the attachment.
 
-One word reverses the instruction. For a writer who types one switch press at a time, every correction costs effort. A rewrite can cost something more important if it quietly changes the meaning.
-
-**OwnWords helps people write without speaking.** Start with initials, finish a word or mark a mistake. During repair, the editor locks every unmarked word, space and punctuation mark. Accepting a suggestion changes the draft. Showing the message takes a separate decision.
+Mark **with** and type **witho**. OwnWords locks every other word, space and punctuation mark. You choose whether to accept **without** and, separately, whether to show the message.
 
 **429 more exact answers across 1,120 tasks.** Adapting Qwen3.5-2B raised exact recovery from **19.46% to 57.77%**. The largest gain came in word completion, from **5.00% to 73.93%**.
 

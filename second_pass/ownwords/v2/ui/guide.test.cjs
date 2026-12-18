@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {advance}=require('./guide.cjs');
+const {joinNext}=require('./spacing.cjs');
+const cue=Array.from('Inh');
+assert.equal(advance(cue,'I'),' n');
+assert.equal(advance(cue,'I need'),' h');
+assert.equal(advance(cue,'I need '),'h');
+assert.equal(advance(cue,'I need help'),'');
+assert.equal(advance(cue,'I want'),'');
+assert.equal(advance(null,'I'),'');
+assert.equal(joinNext('help','helpn','n'),'help n');
+assert.equal(joinNext('help','help?','?'),'help?');
+assert.equal(joinNext('help','helpn',null),'helpn');
+console.log('Guide and spacing tests passed');

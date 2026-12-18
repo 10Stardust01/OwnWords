@@ -49,15 +49,15 @@ function completionBounds(s){
 function legalCandidate(r,value){
  if(!text(value)||!value.length||value.length>4096)return false;
  if(r.task==='complete'){
-  const {prefix}=completionBounds(r.text);
-  return lexical(value)&&value.startsWith(prefix)&&value!==prefix;
+  const {left,prefix}=completionBounds(r.text);
+  return left.length+value.length<=4096&&lexical(value)&&value.startsWith(prefix)&&value!==prefix;
  }
  if(!['initial','repair'].includes(r.task))return false;
  const ws=tokens(value);
  if(ws.length!==r.slots.length)return false;
  if(r.task==='repair'&&!same(separators(r.text),separators(value)))return false;
  return r.slots.every((s,i)=>s.lock!==null?ws[i]===s.lock:
-  norm(ws[i]).startsWith(norm(s.prefix))&&!s.rejected.some(x=>norm(x)===norm(ws[i])));
+  (r.task==='repair'?ws[i].startsWith(s.prefix):norm(ws[i]).startsWith(norm(s.prefix)))&&!s.rejected.some(x=>norm(x)===norm(ws[i])));
 }
 function verifyResponse(r,p,expectedArtifact){
  if(!validRequest(r)||!digest(expectedArtifact)||

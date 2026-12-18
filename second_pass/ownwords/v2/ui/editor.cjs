@@ -1,6 +1,20 @@
 'use strict';
 const {createController}=require('../core/controller.cjs');
 const B=require('../core/bridge.cjs');
+const {joinNext}=require('./spacing.cjs');
+let boundary=null;
+const {advance}=require('./guide.cjs');
+let guideCue=null;
+function paintGuide(){
+ const active=!!guideCue&&mode.value==='complete'&&!repairing;
+ $('word-guide').hidden=!active;
+ if(!active){$('remaining').textContent='';$('advance-word').disabled=true;return;}
+ const suffix=advance(guideCue,draft.value);
+ $('remaining').textContent='Your initials · '+guideCue.join(' ')+' · Finish each word before starting the next.';
+ $('advance-word').disabled=!suffix||!atTail()||composing;
+ $('advance-word').textContent=suffix?'Start next word with “'+suffix.trim()+'”':'Continue typing';
+}
+
 const {candidates}=require('./local-policy.cjs');
 // Loopback builds share the same fixed module bundle with a dedicated worker.
 // file:// cannot reliably create workers and keeps the synchronous count fallback.
@@ -39,10 +53,16 @@ function say(s){$('status').textContent=s;}
 const switchActions=new WeakMap();
 function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',action);switchActions.set(b,action);return b;}
 function clearOffers(){selection.reset();clearTimeout(timer);timer=null;waiting=null;offers.replaceChildren();}
-function invalidate(){clearOffers();C.invalidate();queued=false;flight?.abort();}
+function clearBoundary(){
+ if(boundary!==null){boundary=null;say('Automatic spacing cancelled. Use Space before the next word.');}
+}
+function invalidate(){clearBoundary();clearOffers();C.invalidate();queued=false;flight?.abort();}
 const atTail=()=>draft.selectionStart===draft.selectionEnd&&draft.selectionEnd===draft.value.length;
 function ready(){const s=C.snapshot();return valid&&contextOK&&!composing&&!dialog.open&&!s.display&&s.text===draft.value&&(repairing?s.task==='repair':mode.value==='initial'?s.task==='initial':s.task==='complete'&&atTail());}
-function edit(value,{record=true,resetRepair=false,appendBackground=false}={}){
+function edit(value,{record=true,resetRepair=false,appendBackground=false,afterPick=false}={}){
+ boundary=afterPick&&$('spacing').checked?value:null;
+ if(mode.value==='initial')guideCue=null;
+ $('cue-tools').hidden=mode.value!=='initial';
  clearOffers();if(!appendBackground)C.invalidate();
  if(record&&C.snapshot().text!==value){history.push(C.snapshot().text);history=history.slice(-100);}
  repairing=false;typeHint=null;$('repair').replaceChildren();$('literal').hidden=true;$('spelling').hidden=true;
@@ -72,10 +92,38 @@ function updateAssistance(){
  $('ask').hidden=!broker||!neural.checked||!!paused;
  $('assist-info').textContent=paused||'';
 }
-function schedule(requested=false){
+function schedule(requested=false,guess=false){
+ paintGuide();
  updateAssistance();
  clearTimeout(timer);timer=null;
- if(!ready()||policy.value==='off'||document.hidden)return;
+ if(boundary!==null&&boundary.length>=4095){boundary=null;say(draft.value.length===4095?'One character left. Automatic spacing paused.':'Message length limit reached.');return;}
+ if(boundary!==null){$('ask').hidden=true;say('Next letter starts a new word. Punctuation stays attached.');return;}
+ if(mode.value==='initial'){
+  const s=C.snapshot(), initial=valid&&s.task==='initial'&&s.text===draft.value;
+  $('build-words').disabled=!initial||composing;
+  $('guess').disabled=!initial||policy.value==='off'||!contextOK;
+  $('ask').hidden=true;
+  $('cue-info').textContent='Use capitals where needed. Try a saved phrase or a guess. Build word by word keeps your initials and starts with the first letter.';
+  if(!initial||!ready()||policy.value==='off'||document.hidden){
+   if(!draft.value)say('Type one initial per word.');
+   return;
+  }
+  // Only an exact, unambiguous saved cue can surface automatically.
+  // A novel expansion requires a deliberate request for this revision.
+  if(!guess){
+   const r=C.request({limit:1,deadlineMs:1500});
+   const matches=r.memory.filter(t=>B.legalCandidate(r,t));
+   if(matches.length!==1){
+    say(matches.length?'Several saved phrases match. Choose one under Personal phrases.':'No saved match. Keep typing or request a guess.');
+    return;
+   }
+   const response={...Object.fromEntries(B.ticketKeys.map(k=>[k,r[k]])),artifactSha256:artifact,status:'ok',proposals:[{candidateId:'saved',text:matches[0],logScore:null}],preference:null,elapsedMs:0};
+   selection.open(r,response,scanner.active()?Number($('scan-speed').value):0,.25);
+   return;
+  }
+ }
+ if(policy.value==='off'){say('Suggestions are off. You can keep typing.');return;}
+ if(!ready()||document.hidden)return;
  if(/[\u0000-\u001f\u007f]/u.test(draft.value)){say('Literal writing is available. Suggestions are paused for this text.');return;}
  const scanMs=scanner.active()?Number($('scan-speed').value):0;
  const revision=C.snapshot().revision;
@@ -111,19 +159,30 @@ function schedule(requested=false){
 }
 function renderOffers(r,source){
  offers.replaceChildren();
+ if(r.task==='initial'&&r.memory.includes(C.snapshot().offers[0]?.text))source='Saved';
  say(source+' suggestion available. Keep typing or choose it.');
  for(const v of C.snapshot().offers){
   const b=button(v.text,e=>{
    if(!e.isTrusted||!ready()||!C.accept(v.candidateId,r.requestId,r.revision)){invalidate();return say('Suggestion no longer available.');}
-   history.push(r.text);mode.value='complete';edit(C.snapshot().text,{record:false});draft.focus();draft.setSelectionRange(draft.value.length,draft.value.length);
+   history.push(r.text);history=history.slice(-100);mode.value='complete';edit(C.snapshot().text,{record:false,afterPick:r.task==='complete'});draft.focus();draft.setSelectionRange(draft.value.length,draft.value.length);
    $('guide').textContent='Check the draft. Undo restores your last version. Review before showing it.';
   });
+  if(r.task==='repair'){
+   const words=B.tokens(v.text),gaps=B.separators(v.text);
+   b.replaceChildren();
+   for(let i=0;i<words.length;i++){
+    const part=document.createElement(r.slots[i].lock===null?'mark':'span');
+    part.textContent=words[i];
+    b.append(document.createTextNode(gaps[i]),part);
+   }
+   b.append(document.createTextNode(gaps.at(-1)));
+  }
   b.setAttribute('aria-label',v.text+' ('+source+' suggestion)');
   offers.append(b);
  }
  }
 async function launchNeural(){
- if(!broker||!neural.checked||!ready()||['off','1'].includes(policy.value)||C.snapshot().memory.length||C.pending())return;
+ if(boundary!==null||!broker||!neural.checked||!ready()||['off','1'].includes(policy.value)||C.snapshot().memory.length||C.pending())return;
  if(flight){queued=true;return;}
  const r=C.beginBackground(broker.artifact);if(!r)return;
  const job=flight=new AbortController();
@@ -164,7 +223,7 @@ function mark(){
  if(mode.value!=='complete'||!valid||composing||C.snapshot().text!==draft.value)return;
  const source=C.snapshot().text,ws=B.tokens(source);
  if(!ws.length||ws.length>32||/[\u0000-\u001f\u007f]/u.test(source))return say('Repair is available for single-line messages of 1–32 words.');
- invalidate();repairing=true;$('literal').hidden=false;$('review').disabled=true;
+ invalidate();repairing=true;paintGuide();$('literal').hidden=false;$('review').disabled=true;
  const marked=new Set(),prefixes=new Map(),typed=new Set();
  typeHint=(key,event)=>{
   if(marked.size!==1)return say('Mark one word to edit its prefix, or return to full text.');
@@ -202,11 +261,38 @@ function mark(){
  }
  render();
 }
-draft.addEventListener('input',e=>{if(!composing){caret=draft.selectionStart+':'+draft.selectionEnd;edit(draft.value,{appendBackground:e.isTrusted&&e.inputType==='insertText'&&atTail()&&mode.value==='complete'});}else invalidate();});
+draft.addEventListener('input',e=>{
+ if(composing){invalidate();return;}
+ const append=e.isTrusted&&!e.isComposing&&e.inputType==='insertText'&&atTail()&&mode.value==='complete';
+ const next=joinNext(boundary,draft.value,append?e.data:null);
+ edit(next,{appendBackground:append&&next===draft.value});
+ caret=draft.selectionStart+':'+draft.selectionEnd;
+});
+$('spacing').addEventListener('change',()=>{invalidate();schedule();});
+$('guess').addEventListener('click',()=>{if(mode.value==='initial'&&ready()){invalidate();schedule(false,true);}});
+$('build-words').addEventListener('click',()=>{
+ if(mode.value!=='initial'||composing||dialog.open||!valid||C.snapshot().task!=='initial'||C.snapshot().text!==draft.value)return;
+ const cue=Array.from(draft.value.replace(/\s/g,''));
+ if(!cue.length)return;
+ guideCue=cue;mode.value='complete';edit(cue[0],{resetRepair:true});
+ draft.focus();draft.setSelectionRange(cue[0].length,cue[0].length);paintGuide();scanner.invalidate();
+});
+$('advance-word').addEventListener('click',()=>{
+ if(!guideCue||mode.value!=='complete'||!atTail()||repairing||dialog.open||composing||!valid||C.snapshot().text!==draft.value)return;
+ const suffix=advance(guideCue,draft.value);
+ if(!suffix)return;
+ edit(draft.value+suffix);draft.focus();draft.setSelectionRange(draft.value.length,draft.value.length);paintGuide();scanner.invalidate();
+});
+$('end-guide').addEventListener('click',()=>{guideCue=null;paintGuide();draft.focus();scanner.invalidate();});
+$('restart').addEventListener('click',()=>{
+ if(mode.value!=='initial'||composing||dialog.open)return;
+ if(!valid&&draft.value){history.push(draft.value);history=history.slice(-100);mode.value='complete';edit('',{record:false,resetRepair:true});draft.focus();scanner.invalidate();return;}
+ mode.value='complete';edit('',{resetRepair:true});draft.focus();scanner.invalidate();
+});
 draft.addEventListener('compositionstart',()=>{composing=true;invalidate();$('review').disabled=true;});
 draft.addEventListener('compositionend',()=>{composing=false;edit(draft.value);});
 let caret='';
-function selectionChanged(){const k=draft.selectionStart+':'+draft.selectionEnd;if(k===caret)return;caret=k;if(dialog.open||C.snapshot().display||repairing)return;invalidate();schedule();}
+function selectionChanged(){const k=draft.selectionStart+':'+draft.selectionEnd;if(k===caret)return;caret=k;if(boundary!==null&&atTail()&&draft.value===boundary)return;if(dialog.open||C.snapshot().display||repairing)return;invalidate();schedule();}
 draft.addEventListener('select',selectionChanged);document.addEventListener('selectionchange',selectionChanged);
 mode.addEventListener('change',()=>edit(draft.value,{resetRepair:true}));
 policy.addEventListener('change',()=>{invalidate();schedule();});
@@ -241,7 +327,7 @@ $('example').addEventListener('click',()=>{
  C.context([$('context').value]);contextOK=true;
  edit('Send the email with the attachment.',{record:false,resetRepair:true});
  mark();
- $('guide').textContent='You want to leave the attachment out. Mark “with”, then check the suggestion. Add letters or use the local model if needed.';
+ $('guide').textContent='You want to leave the attachment out. Select “Keep 4: with” to mark it. Extend the cue to “witho” or ask the local model.';
  $('repair').querySelectorAll('button')[3].focus();
  scanner.invalidate();
 });
@@ -253,6 +339,9 @@ function insert(value,event){
  let next,pos;
  if(value==='⌫'){const head=draft.value.slice(0,a),segments=[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(head)];pos=a===b?(segments.at(-1)?.index??0):a;next=draft.value.slice(0,pos)+draft.value.slice(b);}
  else{next=draft.value.slice(0,a)+value+draft.value.slice(b);pos=a+value.length;}
+ if(event?.isTrusted&&atTail()){
+  const spaced=joinNext(boundary,next,value);pos+=spaced.length-next.length;next=spaced;
+ }
  if(next.length>4096){say('Message length limit reached.');return;}
  edit(next,{appendBackground});draft.setSelectionRange(pos,pos);caret=pos+':'+pos;
 }
@@ -265,7 +354,7 @@ function moveCaret(direction){
  draft.setSelectionRange(pos,pos);selectionChanged();
 }
 function renderKeyboard(){
- const keys=keyPage==='symbols'?Array.from("0123456789@#$%&*()-_+=:;\"'/\\[]{}<>~`|^.,?!"):Array.from(keyPage==='upper'?'QWERTYUIOPASDFGHJKLZXCVBNM.,?!':'qwertyuiopasdfghjklzxcvbnm.,?!');
+ const keys=keyPage==='symbols'?Array.from("0123456789@#$%&*()-_+=:;\"’'/\\[]{}<>~`|^.,?!"):Array.from(keyPage==='upper'?'QWERTYUIOPASDFGHJKLZXCVBNM.,?!':'qwertyuiopasdfghjklzxcvbnm.,?!');
  keys.push(' ','⌫','\n');$('keyboard').replaceChildren();
  for(let i=0;i<keys.length;i+=8){const row=document.createElement('div');row.className='keyboard-group';row.setAttribute('aria-label','Keyboard group '+(1+i/8));for(const k of keys.slice(i,i+8))row.append(button(k===' '?'Space':k==='\n'?'New line':k,e=>insert(k,e)));$('keyboard').append(row);}
  $('case-key').textContent=keyPage==='upper'?'Lowercase':'Uppercase';$('symbol-key').textContent=keyPage==='symbols'?'Letters':'Numbers & symbols';
@@ -280,7 +369,7 @@ function phrases(){
  $('phrases').replaceChildren();
  for(const phrase of C.snapshot().memory){
   const li=document.createElement('li');li.textContent=phrase;
-  const use=button('Use',()=>{mode.value='complete';edit(phrase,{resetRepair:true});draft.focus();});
+  const use=button('Use',()=>{guideCue=null;mode.value='complete';edit(phrase,{resetRepair:true});draft.focus();});
   const remove=button('Remove',()=>{C.profile(C.snapshot().memory.filter(x=>x!==phrase));invalidate();phrases();schedule();});
   use.setAttribute('aria-label','Use saved phrase '+phrase);
   remove.setAttribute('aria-label','Remove saved phrase '+phrase);
@@ -291,7 +380,9 @@ $('clear-memory').addEventListener('click',()=>{C.profile([]);invalidate();phras
 $('review').addEventListener('click',()=>{
  if(repairing||composing||!valid||C.snapshot().text!==draft.value)return;
  clearOffers();queued=false;flight?.abort();review=C.openReview();if(!review)return;
- press=null;$('review-text').textContent=review.literal;$('save').checked=false;dialog.showModal();$('cancel').focus();scanner.invalidate();
+ clearBoundary();press=null;$('review-text').textContent=review.literal;$('save').checked=false;
+ $('save').disabled=/[\u0000-\u001f\u007f]/u.test(review.literal);
+ $('save-note').hidden=!$('save').disabled;dialog.showModal();$('cancel').focus();scanner.invalidate();
 });
 $('cancel').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{C.cancelReview();review=null;press=null;if(!C.snapshot().display)draft.focus();scanner.invalidate();});
@@ -314,7 +405,7 @@ show.addEventListener('click',e=>e.preventDefault());
 $('another').addEventListener('click',()=>{
  C.nextMessage();$('display').hidden=true;for(const section of document.querySelectorAll('main > section:not(#display),main > details'))section.hidden=false;
  $('guide').textContent='Start with an example or write your own message. Only you can show it.';
- mode.value='complete';history=[];$('context').value='';contextOK=true;keyPage='lower';renderKeyboard();edit('',{record:false});draft.focus();scanner.invalidate();
+ guideCue=null;mode.value='complete';history=[];$('context').value='';contextOK=true;keyPage='lower';renderKeyboard();edit('',{record:false});draft.focus();scanner.invalidate();
 });
 const scanner=createSwitchScanner({
  toggle:$('scan-toggle'),interval:$('scan-speed'),status:$('scan-status'),
@@ -324,6 +415,8 @@ const scanner=createSwitchScanner({
   if(C.snapshot().display)return [{id:'display',label:'Message',el:$('display'),items:[$('another')]}];
   const gs=[{id:'write-actions',label:'Writing actions',el:$('write-actions'),items:[$('undo'),$('mark'),$('literal'),$('review')]},
     {id:'assist-actions',label:'Repair options',el:$('assist-actions'),items:[spelling,$('ask')]},
+    {id:'cue-tools',label:'Initials',el:$('cue-tools'),items:[$('guess'),$('build-words'),$('restart')]},
+    {id:'word-guide',label:'Word guide',el:$('word-guide'),items:[$('advance-word'),$('end-guide')]},
     {id:'offers',label:'Suggestions',el:offers,items:[...offers.querySelectorAll('button')]},
     {id:'repair',label:'Repair words',el:$('repair'),items:[...$('repair').querySelectorAll('button')]}];
   gs.push({id:'keyboard-actions',label:'Keyboard controls',el:$('keyboard-actions'),items:[$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')]});
@@ -331,6 +424,7 @@ const scanner=createSwitchScanner({
   const details=$('phrases').closest('details');
   if(C.snapshot().memory.length)gs.push({id:'phrases',label:'Saved phrases',el:details,
    items:[details.querySelector('summary'),...$('phrases').querySelectorAll('button'),$('clear-memory')]});
+  gs.push({id:'spacing',label:'Spacing',el:$('spacing').closest('label'),items:[$('spacing')]});
   return gs;
  },
  activate:(el,e)=>{
@@ -339,7 +433,7 @@ const scanner=createSwitchScanner({
   if(el===spelling){useSpelling(e);return;}
   if(el===$('ask')||el===$('clear-memory')||el===$('phrases').closest('details').querySelector('summary')){el.click();return;}
   const action=switchActions.get(el);if(action){action(e);return;}
-  if([$('cancel'),$('save'),$('another'),$('undo'),$('mark'),$('literal'),$('review'),$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')].includes(el))el.click();
+  if([$('build-words'),$('advance-word'),$('end-guide'),$('guess'),$('restart'),$('spacing'),$('cancel'),$('save'),$('another'),$('undo'),$('mark'),$('literal'),$('review'),$('case-key'),$('symbol-key'),$('caret-left'),$('caret-right'),$('mode-key')].includes(el))el.click();
  }
 });
 let priorAccess='off';

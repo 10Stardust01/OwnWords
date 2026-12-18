@@ -25,3 +25,12 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-v
  .switch-settings{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 18px}
  .switch-settings p{font-size:.9rem;margin:0}.switch-settings p:last-child{flex:1;min-width:260px}
 }
+
+.spacing{display:flex;align-items:center;gap:.65rem;min-height:44px}
+#spacing{width:22px;height:22px;accent-color:var(--accent)}
+#spacing-note,#cue-info,#save-note{font-size:.93rem;color:#365953;margin:.2rem 0 .8rem}
+
+.offers button{white-space:pre-wrap;line-height:1.6}
+.offers mark{color:#163b2d;background:#c8eed3;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+#save{width:22px;height:22px;vertical-align:middle;accent-color:var(--accent)}
+#cue-tools{border-left:3px solid #387664;padding:.3rem .9rem;margin-top:.8rem}
